@@ -1,0 +1,3053 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#161B17">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="NISSUN FERME">
+    <title>NISSUN FERME — Bio &amp; Nature</title>
+    <link id="dynamic-favicon" rel="icon" type="image/jpeg" href="WhatsApp Image 2026-11-28 at 16.22.16.jpeg">
+    <link id="dynamic-apple-icon" rel="apple-touch-icon" href="WhatsApp Image 2026-11-28 at 16.22.16.jpeg">
+    <link id="dynamic-manifest" rel="manifest" href="">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        ferme: {
+                            bg: '#161B17',
+                            card: '#1F2620',
+                            border: '#2E3830',
+                            green: '#2E9E5B',
+                            greenHover: '#25874C',
+                            badgeBg: '#193C27',
+                            badgeText: '#5CD68D',
+                            pillDark: '#2A312B',
+                            navBg: '#141915'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+        body {
+            background-color: #101411;
+            color: #F3F5F3;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        #tab-order, #quick-order-form, #order-cart-list, #order-confirmation-card, #order-pending-payment-card {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start bg-[#101411]">
+
+    <!-- Conteneur Mobile-First -->
+    <div class="w-full max-w-md min-h-screen bg-ferme-bg border-x border-ferme-border/70 flex flex-col relative pb-24 shadow-2xl overflow-x-hidden">
+
+        <!-- En-tête permanent avec Logo naturel en haut à gauche + Bouton Compte -->
+        <header id="top-app-header" class="sticky top-0 z-30 bg-ferme-bg/95 backdrop-blur-md border-b border-ferme-border px-4 py-2.5 flex items-center justify-between">
+            <div onclick="handleBrandTap()" class="cursor-pointer select-none flex items-center gap-2.5">
+                <div class="w-11 h-11 rounded-full bg-[#242D2C] border border-[#E7B643]/50 shadow-md overflow-hidden flex items-center justify-center shrink-0">
+                    <img id="top-brand-logo-img" src="WhatsApp Image 2026-11-28 at 16.22.16.jpeg" alt="Logo NISSUN FERME" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <p id="top-brand-tagline" class="text-[9px] font-bold tracking-[0.28em] text-ferme-badgeText uppercase">BIO • NATURE</p>
+                    <h1 class="text-base font-light tracking-[0.22em] text-white leading-tight">
+                        <span id="top-brand-name">NISSUN</span>
+                        <span id="top-brand-subtitle" class="text-xs text-stone-400 font-normal">FERME</span>
+                    </h1>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="switchTab('account')"
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ferme-card border border-ferme-border text-xs font-medium text-stone-200 hover:border-ferme-green transition">
+                    <i data-lucide="user" class="w-3.5 h-3.5 text-ferme-badgeText"></i>
+                    <span id="header-account-label">Compte</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Zone Principale des Onglets -->
+        <main class="flex-1 flex flex-col">
+
+            <!-- ================= ONGLET 1 : ACCUEIL ================= -->
+            <section id="tab-home" class="flex-1 px-5 pt-5 pb-6 flex flex-col justify-between space-y-6">
+                <div id="home-brand-trigger" onclick="handleBrandTap()" class="text-center pt-1 pb-1 cursor-pointer select-none space-y-1.5">
+                    <p id="ui-brand-tagline" class="text-[11px] font-semibold tracking-[0.34em] text-ferme-badgeText uppercase">
+                        BIO &nbsp;•&nbsp; NATURE
+                    </p>
+                    <h2 id="ui-brand-name" class="text-4xl font-light tracking-[0.28em] text-white pl-[0.28em]">
+                        NISSUN
+                    </h2>
+                    <p id="ui-brand-subtitle" class="text-sm font-normal tracking-[0.42em] text-stone-400 pl-[0.42em] uppercase">
+                        FERME
+                    </p>
+                </div>
+
+                <div class="rounded-[28px] bg-ferme-card border border-ferme-border p-6 shadow-xl flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="w-11 h-[2.5px] rounded-full bg-ferme-green"></div>
+                        <div>
+                            <span id="ui-hero-badge" class="inline-block px-3.5 py-1.5 rounded-full bg-ferme-badgeBg text-ferme-badgeText text-xs font-semibold tracking-wide">
+                                Élevage 100 % naturel
+                            </span>
+                        </div>
+                        <h3 id="ui-hero-title" class="text-[26px] font-normal text-white leading-[1.24] tracking-tight">
+                            Du bio, sans accélérateurs chimiques
+                        </h3>
+                        <p id="ui-hero-desc" class="text-[15px] text-stone-300/90 font-normal leading-[1.6]">
+                            Nous élevons nos volailles lentement, au rythme de la nature. Chaque croissance est progressive, sans additifs : c'est ce qui donne une chair savoureuse et des œufs pleins de goût.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 pt-1">
+                        <button type="button" onclick="switchTab('shop')"
+                                class="w-full py-3.5 px-6 rounded-full bg-ferme-green hover:bg-ferme-greenHover text-white font-semibold text-sm tracking-wide transition shadow-md">
+                            Voir la boutique
+                        </button>
+                        <button type="button" onclick="switchTab('order')"
+                                class="w-full py-3.5 px-6 rounded-full bg-ferme-pillDark hover:bg-[#343D35] border border-ferme-border text-stone-100 font-semibold text-sm tracking-wide transition">
+                            Commander
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-3 pt-1">
+                    <h3 class="text-lg font-bold text-white tracking-tight">Notre croissance progressive</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-4 rounded-2xl bg-[#171D18] border border-[#263028] flex flex-col justify-between min-h-[112px]">
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="text-sm text-stone-300 font-normal">Produits</span>
+                                <i data-lucide="sprout" class="w-4 h-4 text-ferme-badgeText shrink-0"></i>
+                            </div>
+                            <p id="home-stat-total" class="text-3xl font-bold text-white mt-3">6</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-[#171D18] border border-[#263028] flex flex-col justify-between min-h-[112px]">
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="text-sm text-stone-300 font-normal">En stock</span>
+                            </div>
+                            <p id="home-stat-instock" class="text-3xl font-bold text-white mt-3">2</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-[#171D18] border border-[#263028] flex flex-col justify-between min-h-[112px]">
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="text-sm text-stone-300 font-normal leading-snug">En cours<br>d'élevage</span>
+                            </div>
+                            <p id="home-stat-raising" class="text-3xl font-bold text-white mt-3">4</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-[#171D18] border border-[#263028] flex flex-col justify-between min-h-[112px]">
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="text-sm text-stone-300 font-normal">Sans additifs</span>
+                                <i data-lucide="leaf" class="w-4 h-4 text-ferme-badgeText shrink-0"></i>
+                            </div>
+                            <p class="text-3xl font-bold text-white mt-3">100 %</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3 pt-1">
+                    <h3 class="text-lg font-bold text-white tracking-tight">À la une</h3>
+                    <div id="home-featured-card" class="space-y-6"></div>
+                </div>
+            </section>
+
+            <!-- ================= ONGLET 2 : BOUTIQUE ================= -->
+            <section id="tab-shop" class="hidden px-4 pt-4 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-lg font-bold text-white">Boutique Fermière</h2>
+                        <p class="text-xs text-stone-400">Produits élevés naturellement à Anyama &amp; Abidjan</p>
+                    </div>
+                    <button onclick="switchTab('order')" class="px-3.5 py-2 rounded-full bg-ferme-green text-white text-xs font-bold flex items-center gap-1.5 shadow-md">
+                        <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                        Panier (<span id="shop-cart-count">0</span>)
+                    </button>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="shop-search" maxlength="60" oninput="renderShop()" placeholder="Rechercher lapin, canard, poulet, brahma, caille..."
+                               class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-ferme-card border border-ferme-border text-sm text-white placeholder-stone-500 focus:outline-none focus:border-ferme-green">
+                    </div>
+
+                    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="shop-category-pills">
+                        <button type="button" onclick="setShopCategory('ALL')" data-cat="ALL" class="cat-pill px-3.5 py-1.5 rounded-full bg-ferme-green text-white text-xs font-semibold shrink-0">Tout</button>
+                        <button type="button" onclick="setShopCategory('Volailles')" data-cat="Volailles" class="cat-pill px-3.5 py-1.5 rounded-full bg-ferme-card border border-ferme-border text-stone-300 text-xs font-medium shrink-0">Volailles</button>
+                        <button type="button" onclick="setShopCategory('Lapins')" data-cat="Lapins" class="cat-pill px-3.5 py-1.5 rounded-full bg-ferme-card border border-ferme-border text-stone-300 text-xs font-medium shrink-0">Lapins</button>
+                        <button type="button" onclick="setShopCategory('Canards & Pintades')" data-cat="Canards & Pintades" class="cat-pill px-3.5 py-1.5 rounded-full bg-ferme-card border border-ferme-border text-stone-300 text-xs font-medium shrink-0">Canards &amp; Pintades</button>
+                        <button type="button" onclick="setShopCategory('Œufs & Huiles')" data-cat="Œufs & Huiles" class="cat-pill px-3.5 py-1.5 rounded-full bg-ferme-card border border-ferme-border text-stone-300 text-xs font-medium shrink-0">Œufs &amp; Huiles</button>
+                    </div>
+                </div>
+
+                <div id="shop-products-list" class="grid grid-cols-2 gap-3"></div>
+            </section>
+
+            <!-- ================= ONGLET 3 : COMMANDER ================= -->
+            <section id="tab-order" class="hidden px-4 pt-4 space-y-4">
+                <div>
+                    <h2 class="text-lg font-bold text-white">Passer une Commande</h2>
+                    <p class="text-xs text-stone-400">Vérifiez vos articles et indiquez votre lieu de livraison à Abidjan</p>
+                </div>
+
+                <form id="quick-order-form" onsubmit="submitOrderDirectly(event)" class="space-y-4">
+                    <div class="p-4 rounded-3xl bg-ferme-card border border-ferme-border space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                <i data-lucide="shopping-bag" class="w-4 h-4 text-ferme-badgeText"></i>
+                                Votre sélection
+                            </h3>
+                            <button type="button" onclick="clearOrderCart()" class="text-[11px] text-rose-400 font-semibold hover:underline">Vider</button>
+                        </div>
+
+                        <div id="order-cart-list" class="space-y-2.5"></div>
+
+                        <div class="pt-2 border-t border-ferme-border flex gap-2">
+                            <select id="order-add-product-select" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white focus:outline-none focus:border-ferme-green"></select>
+                            <button type="button" onclick="addSelectedProductFromDropdown()"
+                                    class="px-3.5 py-2.5 rounded-xl bg-ferme-green text-white text-xs font-bold shrink-0">
+                                + Ajouter
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-3xl bg-ferme-card border border-ferme-border space-y-3">
+                        <h3 class="text-sm font-bold text-white">Lieu &amp; Coordonnées de livraison</h3>
+
+                        <div>
+                            <label for="order-client-name" class="block text-xs font-medium text-stone-300 mb-1">Nom complet</label>
+                            <input type="text" id="order-client-name" maxlength="80" required placeholder="Ex. Kouassi Jean"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-ferme-bg border border-ferme-border text-sm text-white placeholder-stone-500 focus:outline-none focus:border-ferme-green">
+                        </div>
+
+                        <div>
+                            <label for="order-client-phone" class="block text-xs font-medium text-stone-300 mb-1">Téléphone / WhatsApp (10 chiffres CI)</label>
+                            <input type="tel" id="order-client-phone" maxlength="20" required placeholder="Ex. 07 00 00 00 00"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-ferme-bg border border-ferme-border text-sm text-white placeholder-stone-500 focus:outline-none focus:border-ferme-green">
+                        </div>
+
+                        <div class="relative">
+                            <label for="order-location-input" class="block text-xs font-medium text-stone-300 mb-1">
+                                Commune, quartier ou repère (13 communes d'Abidjan)
+                            </label>
+                            <input type="text" id="order-location-input" maxlength="80" required autocomplete="off"
+                                   onfocus="showAbidjanSuggestions('order')"
+                                   oninput="onLocationInputChanged('order')"
+                                   placeholder="Saisir Cocody, Yopougon, N'Dotré, Riviera..."
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-ferme-bg border border-ferme-border text-sm text-white placeholder-stone-500 focus:outline-none focus:border-ferme-green">
+                            <div id="order-location-suggestions"
+                                 class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 max-h-60 overflow-y-auto rounded-2xl bg-[#1A211B] border border-ferme-green/60 shadow-2xl divide-y divide-ferme-border"></div>
+                        </div>
+
+                        <div>
+                            <label for="order-location-detail" class="block text-xs font-medium text-stone-300 mb-1">
+                                Précision exacte du lieu (rue, carrefour, repère)
+                            </label>
+                            <input type="text" id="order-location-detail" maxlength="120" placeholder="Ex. Carrefour pharmacie, portail vert..."
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-ferme-bg border border-ferme-border text-sm text-white placeholder-stone-500 focus:outline-none focus:border-ferme-green">
+                        </div>
+
+                        <div class="space-y-2 pt-1">
+                            <span class="block text-xs font-medium text-stone-300">Mode de paiement (cochez votre choix)</span>
+                            <div class="grid grid-cols-1 gap-2" id="payment-options-group">
+                                <label class="payment-option-card flex items-center justify-between p-3 rounded-2xl bg-ferme-bg border border-ferme-green cursor-pointer transition">
+                                    <div class="flex items-center gap-2.5">
+                                        <input type="radio" name="order-payment-radio" value="Paiement à la livraison (Espèces)" checked
+                                               onchange="syncPaymentSelectionUI()" class="w-4 h-4 accent-[#2E9E5B]">
+                                        <span class="text-xs font-semibold text-white">Paiement à la livraison (Espèces)</span>
+                                    </div>
+                                    <i data-lucide="banknote" class="w-4 h-4 text-ferme-badgeText"></i>
+                                </label>
+
+                                <label class="payment-option-card flex items-center justify-between p-3 rounded-2xl bg-ferme-bg border border-ferme-border cursor-pointer transition">
+                                    <div class="flex items-center gap-2.5">
+                                        <input type="radio" name="order-payment-radio" value="Wave Côte d'Ivoire"
+                                               onchange="syncPaymentSelectionUI()" class="w-4 h-4 accent-[#2E9E5B]">
+                                        <span class="text-xs font-semibold text-white">Wave Côte d'Ivoire</span>
+                                    </div>
+                                    <i data-lucide="smartphone" class="w-4 h-4 text-sky-400"></i>
+                                </label>
+
+                                <label class="payment-option-card flex items-center justify-between p-3 rounded-2xl bg-ferme-bg border border-ferme-border cursor-pointer transition">
+                                    <div class="flex items-center gap-2.5">
+                                        <input type="radio" name="order-payment-radio" value="Orange Money"
+                                               onchange="syncPaymentSelectionUI()" class="w-4 h-4 accent-[#2E9E5B]">
+                                        <span class="text-xs font-semibold text-white">Orange Money</span>
+                                    </div>
+                                    <i data-lucide="wallet" class="w-4 h-4 text-orange-400"></i>
+                                </label>
+
+                                <label class="payment-option-card flex items-center justify-between p-3 rounded-2xl bg-ferme-bg border border-ferme-border cursor-pointer transition">
+                                    <div class="flex items-center gap-2.5">
+                                        <input type="radio" name="order-payment-radio" value="MTN MoMo"
+                                               onchange="syncPaymentSelectionUI()" class="w-4 h-4 accent-[#2E9E5B]">
+                                        <span class="text-xs font-semibold text-white">MTN MoMo</span>
+                                    </div>
+                                    <i data-lucide="credit-card" class="w-4 h-4 text-amber-400"></i>
+                                </label>
+                            </div>
+
+                            <div id="prepay-mobile-money-box" class="hidden p-3.5 rounded-2xl bg-ferme-badgeBg/40 border border-ferme-green/60 space-y-2.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <span class="inline-block px-2 py-0.5 rounded-full bg-ferme-green text-white text-[10px] font-bold uppercase tracking-wide">
+                                            Paiement avant validation
+                                        </span>
+                                        <p id="prepay-provider-title" class="text-xs font-bold text-white mt-1">
+                                            Redirection vers votre compte de paiement
+                                        </p>
+                                    </div>
+                                    <button type="button" onclick="copyFarmPaymentNumber()"
+                                            class="px-2.5 py-1.5 rounded-xl bg-ferme-bg border border-ferme-green/60 text-[10px] font-bold text-ferme-badgeText hover:bg-ferme-green hover:text-white transition shrink-0">
+                                        Copier n°
+                                    </button>
+                                </div>
+
+                                <div class="p-2.5 rounded-xl bg-ferme-bg border border-ferme-border flex items-center justify-between text-xs">
+                                    <div>
+                                        <p class="text-[10px] text-stone-400">Numéro de dépôt NISSUN FERME</p>
+                                        <p id="prepay-farm-number" class="font-extrabold text-white tracking-wide mt-0.5">+225 05 95 86 05 81</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[10px] text-stone-400">Montant à régler</p>
+                                        <p id="prepay-amount-display" class="font-extrabold text-ferme-badgeText mt-0.5">0 FCFA</p>
+                                    </div>
+                                </div>
+
+                                <p class="text-[11px] text-stone-300 leading-relaxed">
+                                    En appuyant sur le bouton ci-dessous, vous serez d'abord redirigé vers votre compte de paiement. <strong class="text-white">La commande sera validée uniquement après confirmation de votre paiement.</strong>
+                                </p>
+
+                                <div>
+                                    <label for="order-payment-sender" class="block text-[11px] font-semibold text-stone-200 mb-1">
+                                        Numéro payeur ou ID de transaction SMS (contrôle sécurité)
+                                    </label>
+                                    <input type="text" id="order-payment-sender" maxlength="40" placeholder="Ex. 07 00 00 00 00 ou ID SMS"
+                                           class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white placeholder-stone-500 focus:outline-none focus:border-ferme-green">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="order-estimate-row" class="hidden p-4 rounded-3xl bg-ferme-badgeBg/50 border border-ferme-green/40 space-y-2">
+                        <div class="flex justify-between text-xs text-stone-300">
+                            <span>Sous-total produits</span>
+                            <span id="order-subtotal-display" class="font-bold text-white">0 FCFA</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-stone-300">
+                            <span>Livraison (<span id="order-zone-label">Lieu à choisir</span>)</span>
+                            <span id="order-fee-display" class="font-bold text-ferme-badgeText">À choisir</span>
+                        </div>
+                        <div class="pt-2 border-t border-ferme-green/30 flex justify-between items-center">
+                            <span class="text-sm font-bold text-white">Total à payer</span>
+                            <span id="order-total-display" class="text-base font-extrabold text-ferme-badgeText">0 FCFA</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <button type="submit" id="order-submit-btn"
+                                class="w-full py-3.5 rounded-full bg-ferme-green hover:bg-ferme-greenHover text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg transition">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span id="order-submit-btn-label">Valider la commande</span>
+                        </button>
+                        <button type="button" onclick="sendOrderToWhatsApp()"
+                                class="w-full py-3 rounded-full bg-ferme-pillDark border border-ferme-border text-ferme-badgeText font-semibold text-xs flex items-center justify-center gap-2 hover:bg-ferme-card transition">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            Commander via WhatsApp
+                        </button>
+                    </div>
+                </form>
+
+                <div id="order-pending-payment-card" class="hidden p-5 rounded-3xl bg-ferme-card border border-amber-400/70 space-y-4">
+                    <div class="text-center space-y-2">
+                        <div class="w-12 h-12 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center mx-auto">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider">
+                            En attente de votre paiement
+                        </span>
+                        <h3 id="pending-pay-title" class="text-base font-bold text-white">
+                            Finalisez le paiement sur votre compte
+                        </h3>
+                        <p class="text-xs text-stone-300 leading-relaxed">
+                            Votre commande n'est <strong class="text-amber-300">pas encore validée</strong>. Effectuez le règlement de <strong id="pending-pay-amount" class="text-ferme-badgeText">0 FCFA</strong> vers le <strong id="pending-pay-farm-num" class="text-white">+225 05 95 86 05 81</strong> puis confirmez ci-dessous.
+                        </p>
+                    </div>
+
+                    <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border space-y-1.5 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-stone-400">Mode choisi :</span>
+                            <span id="pending-pay-method" class="font-bold text-white">Wave Côte d'Ivoire</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-stone-400">Numéro de la ferme :</span>
+                            <button type="button" onclick="copyFarmPaymentNumber()" class="font-bold text-ferme-badgeText underline">
+                                Copier le numéro
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5 pt-1">
+                        <button type="button" onclick="reopenPendingPaymentAccount()"
+                                class="w-full py-3 px-4 rounded-full bg-ferme-pillDark border border-ferme-border text-white font-semibold text-xs flex items-center justify-center gap-2 hover:bg-ferme-bg transition">
+                            <i data-lucide="external-link" class="w-4 h-4 text-ferme-badgeText"></i>
+                            <span id="pending-reopen-btn-label">Rouvrir mon compte de paiement</span>
+                        </button>
+
+                        <button type="button" onclick="finalizePendingOrderAfterPayment()"
+                                class="w-full py-3.5 px-4 rounded-full bg-ferme-green hover:bg-ferme-greenHover text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            J'ai terminé mon paiement — Valider la commande
+                        </button>
+
+                        <button type="button" onclick="cancelPendingOrderPayment()"
+                                class="w-full py-2 text-[11px] text-stone-400 hover:text-white underline">
+                            ← Retourner modifier ma commande
+                        </button>
+                    </div>
+                </div>
+
+                <div id="order-confirmation-card" class="hidden p-4 rounded-3xl bg-ferme-card border border-ferme-green space-y-3.5">
+                    <div class="text-center space-y-1.5">
+                        <div class="w-11 h-11 rounded-full bg-ferme-badgeBg text-ferme-badgeText flex items-center justify-center mx-auto">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Merci pour votre commande chez Nissun Ferme ! Nous préparons votre panier avec soin, à très bientôt.</h3>
+                        <p id="order-confirmation-text" class="text-[11px] text-stone-300 leading-relaxed"></p>
+                    </div>
+                    <div id="order-confirmation-receipt" class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border/90 text-left space-y-2.5"></div>
+                    <div class="space-y-2">
+                        <a id="order-confirmed-wa-link" href="#" target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3 px-4 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-[#101411] font-bold text-xs flex items-center justify-center gap-2 shadow-md transition">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            Envoyer sur WhatsApp (0595860581)
+                        </a>
+                        <button type="button" onclick="resetQuickOrderForm()"
+                                class="w-full py-2.5 px-5 rounded-full bg-ferme-green text-white text-xs font-bold">
+                            Passer une autre commande
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= ONGLET 4 : MON COMPTE CLIENT ================= -->
+            <section id="tab-account" class="hidden px-4 pt-4 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-lg font-bold text-white">Mon Compte</h2>
+                        <p class="text-xs text-stone-400">Enregistrez votre adresse de livraison à Abidjan</p>
+                    </div>
+                    <button id="admin-shortcut-btn" onclick="openAdminTab()"
+                            class="hidden px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold">
+                        Admin →
+                    </button>
+                </div>
+
+                <form onsubmit="saveClientProfile(event)" class="p-4 rounded-3xl bg-ferme-card border border-ferme-border space-y-3">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                        <i data-lucide="user-check" class="w-4 h-4 text-ferme-badgeText"></i>
+                        Mes informations personnelles
+                    </h3>
+
+                    <div>
+                        <label for="client-profile-name" class="block text-xs font-medium text-stone-300 mb-1">Nom complet</label>
+                        <input type="text" id="client-profile-name" maxlength="80" required placeholder="Votre nom et prénom"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-ferme-bg border border-ferme-border text-sm text-white placeholder-stone-500 disabled:opacity-75 disabled:cursor-not-allowed focus:outline-none focus:border-ferme-green">
+                    </div>
+
+                    <div>
+                        <label for="client-profile-phone" class="block text-xs font-medium text-stone-300 mb-1">Téléphone / WhatsApp</label>
+                        <input type="tel" id="client-profile-phone" maxlength="30" required placeholder="Ex. 07 00 00 00 00"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-ferme-bg border border-ferme-border text-sm text-white placeholder-stone-500 disabled:opacity-75 disabled:cursor-not-allowed focus:outline-none focus:border-ferme-green">
+                    </div>
+
+                    <div class="relative">
+                        <label for="client-profile-location" class="block text-xs font-medium text-stone-300 mb-1">
+                            Lieu de livraison (13 communes d'Abidjan, quartiers ou repères)
+                        </label>
+                        <input type="text" id="client-profile-location" maxlength="80" required autocomplete="off"
+                               onfocus="showAbidjanSuggestions('profile')"
+                               oninput="onLocationInputChanged('profile')"
+                               placeholder="Saisir ou choisir parmi les 13 communes..."
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-ferme-bg border border-ferme-border text-sm text-white placeholder-stone-500 disabled:opacity-75 disabled:cursor-not-allowed focus:outline-none focus:border-ferme-green">
+                        <div id="profile-location-suggestions"
+                             class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 max-h-60 overflow-y-auto rounded-2xl bg-[#1A211B] border border-ferme-green/60 shadow-2xl divide-y divide-ferme-border"></div>
+                    </div>
+
+                    <div>
+                        <label for="client-profile-location-detail" class="block text-xs font-medium text-stone-300 mb-1">
+                            Précision exacte du lieu
+                        </label>
+                        <input type="text" id="client-profile-location-detail" maxlength="120" placeholder="Ex. Rue, carrefour, repère visible..."
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-ferme-bg border border-ferme-border text-sm text-white placeholder-stone-500 disabled:opacity-75 disabled:cursor-not-allowed focus:outline-none focus:border-ferme-green">
+                    </div>
+
+                    <button type="submit" id="save-profile-btn"
+                            class="w-full py-3 rounded-full bg-ferme-green hover:bg-ferme-greenHover text-white font-semibold text-xs transition">
+                        Enregistrer mon profil
+                    </button>
+
+                    <div id="edit-profile-action" class="hidden pt-1 text-right">
+                        <button type="button" onclick="enableClientProfileEdit()"
+                                class="text-[11px] font-medium text-ferme-badgeText hover:underline">
+                            Modifier mes informations
+                        </button>
+                    </div>
+                </form>
+
+                <div class="p-4 rounded-3xl bg-ferme-card border border-ferme-border space-y-3">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                        <i data-lucide="history" class="w-4 h-4 text-ferme-badgeText"></i>
+                        Mes dernières commandes
+                    </h3>
+                    <div id="client-orders-list" class="space-y-2.5"></div>
+                </div>
+            </section>
+
+            <!-- ================= ONGLET 5 : CONTACT & MESSAGERIE DIRECTE ================= -->
+            <section id="tab-contact" class="hidden px-4 pt-4 space-y-4">
+                <div>
+                    <h2 class="text-lg font-bold text-white">Contact &amp; Messagerie directe</h2>
+                    <p id="ui-contact-subtitle" class="text-xs text-stone-400">Ferme située à Anyama • Livraison dans les 13 communes d'Abidjan</p>
+                </div>
+
+                <div class="p-4 rounded-3xl bg-ferme-card border border-ferme-border space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-full bg-ferme-badgeBg text-ferme-badgeText flex items-center justify-center">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-white">Discussion directe Ferme</p>
+                                <p id="ui-contact-phone-display" class="text-[11px] text-ferme-badgeText">+225 05 95 86 05 81</p>
+                            </div>
+                        </div>
+                        <a id="ui-contact-call-link" href="tel:+2250595860581"
+                           class="px-3 py-1.5 rounded-full bg-ferme-bg border border-ferme-border text-[11px] font-semibold text-white hover:border-ferme-green">
+                            Appeler
+                        </a>
+                    </div>
+
+                    <div id="direct-chat-messages" class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border space-y-2 max-h-48 overflow-y-auto">
+                        <div class="p-2.5 rounded-2xl bg-ferme-card text-xs text-stone-200 max-w-[85%]">
+                            Bonjour ! Bienvenue chez <strong class="text-ferme-badgeText">NISSUN FERME</strong>. Comment pouvons-nous vous aider aujourd'hui ?
+                        </div>
+                    </div>
+
+                    <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+                        <button type="button" onclick="sendQuickChatPreset('Bonjour, quels produits sont disponibles aujourd\'hui ?')"
+                                class="px-3 py-1 rounded-full bg-ferme-bg border border-ferme-border text-[10px] text-stone-300 shrink-0 hover:border-ferme-green">
+                            Disponibilités du jour
+                        </button>
+                        <button type="button" onclick="sendQuickChatPreset('Bonjour, je souhaite connaître les tarifs de livraison vers mon quartier.')"
+                                class="px-3 py-1 rounded-full bg-ferme-bg border border-ferme-border text-[10px] text-stone-300 shrink-0 hover:border-ferme-green">
+                            Tarifs livraison
+                        </button>
+                    </div>
+
+                    <form onsubmit="sendDirectChatMessage(event)" class="flex gap-2">
+                        <input type="text" id="direct-chat-input" maxlength="300" required placeholder="Écrivez votre message ici..."
+                               class="flex-1 px-3.5 py-2.5 rounded-full bg-ferme-bg border border-ferme-border text-xs text-white placeholder-stone-500 focus:outline-none focus:border-ferme-green">
+                        <button type="submit" class="px-4 py-2.5 rounded-full bg-ferme-green hover:bg-ferme-greenHover text-white text-xs font-semibold shrink-0">
+                            Envoyer
+                        </button>
+                    </form>
+                </div>
+
+                <div class="p-4 rounded-3xl bg-ferme-card border border-ferme-border space-y-2.5">
+                    <h3 class="text-sm font-bold text-white">Nos engagements qualité</h3>
+                    <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border">
+                        <p id="ui-quality-1-title" class="font-semibold text-white text-xs">100 % Sans accélérateurs chimiques</p>
+                        <p id="ui-quality-1-desc" class="text-[11px] text-stone-400 mt-0.5">Croissance lente, alimentation naturelle aux céréales et fourrage frais.</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border">
+                        <p id="ui-quality-2-title" class="font-semibold text-white text-xs">Partenaires &amp; Restaurants d'Abidjan</p>
+                        <p id="ui-quality-2-desc" class="text-[11px] text-stone-400 mt-0.5">Approvisionnement régulier à Anyama, Cocody, Riviera, Marcory et Yopougon.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= ONGLET 6 : ADMINISTRATION PRIVÉE ================= -->
+            <section id="tab-admin" class="hidden px-4 pt-4 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Contrôle Total • Session Protégée</span>
+                        <h2 class="text-lg font-bold text-white">Administration Ferme</h2>
+                        <p id="admin-session-badge" class="text-[10px] text-ferme-badgeText mt-0.5">Connecté</p>
+                    </div>
+                    <button onclick="lockAdminSession()" class="px-3 py-1.5 rounded-full bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i> Verrouiller
+                    </button>
+                </div>
+
+                <div id="admin-order-alert-banner" class="hidden p-3.5 rounded-2xl bg-ferme-badgeBg border border-ferme-green flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-8 h-8 rounded-full bg-ferme-green text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="bell-ring" class="w-4 h-4"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p id="admin-alert-title" class="text-xs font-bold text-white truncate">Nouvelle commande confirmée !</p>
+                            <p id="admin-alert-sub" class="text-[11px] text-ferme-badgeText truncate">Prête à être suivie sur le 0595860581</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="acknowledgeAdminOrderNotifications()"
+                            class="px-3 py-1.5 rounded-full bg-ferme-bg border border-ferme-green/60 text-[10px] font-bold text-white shrink-0">
+                        Marquer lu
+                    </button>
+                </div>
+
+                <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                    <button type="button" onclick="switchAdminSection('catalog')" data-admin-sec="catalog"
+                            class="admin-sub-btn px-3 py-2 rounded-full bg-ferme-green text-white text-[11px] font-semibold shrink-0">
+                        Catalogue &amp; Commandes
+                    </button>
+                    <button type="button" onclick="switchAdminSection('appearance')" data-admin-sec="appearance"
+                            class="admin-sub-btn px-3 py-2 rounded-full bg-ferme-card border border-ferme-border text-stone-300 text-[11px] font-medium shrink-0">
+                        Logo &amp; Accueil
+                    </button>
+                    <button type="button" onclick="switchAdminSection('delivery')" data-admin-sec="delivery"
+                            class="admin-sub-btn px-3 py-2 rounded-full bg-ferme-card border border-ferme-border text-stone-300 text-[11px] font-medium shrink-0">
+                        Tarifs Communes
+                    </button>
+                    <button type="button" onclick="switchAdminSection('contact')" data-admin-sec="contact"
+                            class="admin-sub-btn px-3 py-2 rounded-full bg-ferme-card border border-ferme-border text-stone-300 text-[11px] font-medium shrink-0">
+                        Contact &amp; PIN
+                    </button>
+                </div>
+
+                <div id="admin-sec-catalog" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-2xl bg-ferme-card border border-ferme-border">
+                            <p class="text-[11px] text-stone-400">Utilisateurs uniques</p>
+                            <p id="admin-stat-users" class="text-xl font-extrabold text-ferme-badgeText mt-1">1</p>
+                            <p class="text-[10px] text-stone-500 mt-0.5">Visites totales : <span id="admin-stat-visits">1</span></p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-ferme-card border border-ferme-border">
+                            <p class="text-[11px] text-stone-400">Commandes reçues</p>
+                            <p id="admin-stat-orders" class="text-xl font-extrabold text-white mt-1">0</p>
+                            <p class="text-[10px] text-stone-500 mt-0.5">Produits catalogue : <span id="admin-stat-products">0</span></p>
+                        </div>
+                    </div>
+
+                    <form id="admin-product-form" onsubmit="saveAdminProduct(event)" class="p-4 rounded-3xl bg-ferme-card border border-ferme-border space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 id="admin-form-title" class="text-sm font-bold text-white">Ajouter un produit</h3>
+                            <button type="button" id="admin-cancel-edit-btn" onclick="resetAdminProductForm()" class="hidden text-xs text-stone-400 hover:text-white">Annuler</button>
+                        </div>
+                        <input type="hidden" id="admin-prod-id">
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div class="col-span-2">
+                                <label class="block text-xs font-medium text-stone-300 mb-1">Nom du produit</label>
+                                <input type="text" id="admin-prod-name" maxlength="80" required placeholder="Ex. Poulet local fermier"
+                                       class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white focus:outline-none focus:border-ferme-green">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-stone-300 mb-1">Catégorie</label>
+                                <select id="admin-prod-category" class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
+                                    <option value="Volailles">Volailles</option>
+                                    <option value="Lapins">Lapins</option>
+                                    <option value="Canards & Pintades">Canards &amp; Pintades</option>
+                                    <option value="Œufs & Huiles">Œufs &amp; Huiles</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-stone-300 mb-1">Prix (FCFA)</label>
+                                <input type="number" id="admin-prod-price" required min="100" max="1000000" step="50" placeholder="5500"
+                                       class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-stone-300 mb-1">Poids / Unité</label>
+                                <input type="text" id="admin-prod-unit" maxlength="40" required placeholder="1,8 kg"
+                                       class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-stone-300 mb-1">Statut</label>
+                                <select id="admin-prod-status" class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
+                                    <option value="En stock">En stock</option>
+                                    <option value="En cours d'élevage">En cours d'élevage</option>
+                                    <option value="Sur commande">Sur commande</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-stone-300 mb-1">Photo (URL ou galerie)</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="admin-prod-image" placeholder="https://..."
+                                       class="flex-1 px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
+                                <label class="px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs font-semibold text-ferme-badgeText cursor-pointer shrink-0">
+                                    Galerie
+                                    <input type="file" accept="image/jpeg,image/png,image/webp" onchange="handleAdminImageUpload(event)" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-stone-300 mb-1">Description</label>
+                            <textarea id="admin-prod-desc" rows="2" maxlength="250" placeholder="Élevage naturel sans additifs..."
+                                      class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-full bg-ferme-green text-white font-bold text-xs">
+                            Enregistrer le produit
+                        </button>
+                    </form>
+
+                    <div class="space-y-2.5">
+                        <h3 class="text-sm font-bold text-white">Catalogue produits (Grille Admin)</h3>
+                        <div id="admin-products-grid" class="grid grid-cols-2 gap-2.5"></div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <h3 class="text-sm font-bold text-white">Commandes récentes</h3>
+                        <div id="admin-orders-list" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <form id="admin-appearance-form" onsubmit="saveAdminAppSettings(event)" class="hidden p-4 rounded-3xl bg-ferme-card border border-ferme-border space-y-3">
+                    <h3 class="text-sm font-bold text-white">Logo &amp; Écran d'Accueil</h3>
+
+                    <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="set-logo-url" class="block text-xs font-semibold text-white">Modifier le logo manuellement</label>
+                            <button type="button" onclick="clearManualLogoField()" class="text-[11px] text-stone-400 hover:text-white underline">
+                                Effacer le champ
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-16 h-16 rounded-full bg-[#242D2C] border border-[#E7B643]/60 overflow-hidden flex items-center justify-center shrink-0">
+                                <img id="admin-logo-preview" src="WhatsApp Image 2026-11-28 at 16.22.16.jpeg" alt="Aperçu logo" class="w-full h-full object-contain">
+                            </div>
+                            <div class="flex-1 space-y-1.5">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <label class="px-3 py-1.5 rounded-full bg-ferme-green text-white text-[11px] font-semibold cursor-pointer">
+                                        Galerie
+                                        <input type="file" accept="image/jpeg,image/png,image/webp" onchange="handleAdminLogoUpload(event)" class="hidden">
+                                    </label>
+                                    <button type="button" onclick="resetAdminLogoToDefault()" class="px-3 py-1.5 rounded-full bg-ferme-card border border-ferme-border text-[11px] text-amber-300">
+                                        Logo par défaut
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5 pt-1">
+                            <label for="set-logo-url" class="block text-[11px] text-stone-400">
+                                Saisissez manuellement le nom de fichier, chemin ou lien URL du logo :
+                            </label>
+                            <div class="flex gap-2">
+                                <input type="text" id="set-logo-url" oninput="previewLogoFromUrl()" placeholder="Ex. mon-logo.png ou https://..."
+                                       class="flex-1 px-3 py-2 rounded-xl bg-ferme-card border border-ferme-border text-xs text-white focus:outline-none focus:border-ferme-green">
+                                <button type="button" onclick="saveManualLogoOnly()"
+                                        class="px-3.5 py-2 rounded-xl bg-ferme-green hover:bg-ferme-greenHover text-white text-[11px] font-semibold shrink-0">
+                                    Valider logo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-medium text-stone-300 mb-1">Nom principal</label>
+                            <input type="text" id="set-brand-name" maxlength="30" required class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-stone-300 mb-1">Sous-titre</label>
+                            <input type="text" id="set-brand-subtitle" maxlength="30" required class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-stone-300 mb-1">Slogan supérieur</label>
+                        <input type="text" id="set-brand-tagline" maxlength="30" required class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-stone-300 mb-1">Badge de la carte d'accueil</label>
+                        <input type="text" id="set-hero-badge" maxlength="50" required class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-stone-300 mb-1">Titre principal d'accueil</label>
+                        <input type="text" id="set-hero-title" maxlength="90" required class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-stone-300 mb-1">Texte de présentation</label>
+                        <textarea id="set-hero-desc" rows="3" maxlength="300" required class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-full bg-ferme-green text-white font-bold text-xs">
+                        Appliquer le Logo &amp; l'Accueil
+                    </button>
+                </form>
+
+                <form id="admin-delivery-form" onsubmit="saveAdminDeliveryFees(event)" class="hidden p-4 rounded-3xl bg-ferme-card border border-ferme-border space-y-3">
+                    <div>
+                        <h3 class="text-sm font-bold text-white">Frais de livraison par commune (FCFA)</h3>
+                        <p class="text-[11px] text-stone-400">2 000 FCFA pour Anyama, Bingerville, Songon (et N'Dotré) • 1 500 FCFA pour les autres communes.</p>
+                    </div>
+                    <div id="admin-communes-fees-list" class="space-y-2"></div>
+                    <button type="submit" class="w-full py-3 rounded-full bg-ferme-green text-white font-bold text-xs">
+                        Enregistrer les tarifs
+                    </button>
+                </form>
+
+                <form id="admin-contact-form" onsubmit="saveAdminContactAndSecurity(event)" class="hidden p-4 rounded-3xl bg-ferme-card border border-ferme-border space-y-3">
+                    <h3 class="text-sm font-bold text-white">Contact, WhatsApp &amp; Sécurité</h3>
+
+                    <div>
+                        <label class="block text-xs font-medium text-stone-300 mb-1">Numéro WhatsApp (sans +, ex. 2250595860581)</label>
+                        <input type="text" id="set-wa-number" maxlength="15" required class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-stone-300 mb-1">Téléphone affiché aux clients</label>
+                        <input type="text" id="set-phone-display" maxlength="25" required class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-stone-300 mb-1">Sous-titre page Contact</label>
+                        <input type="text" id="set-contact-subtitle" maxlength="120" required class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
+                    </div>
+
+                    <div class="pt-2 border-t border-ferme-border space-y-2">
+                        <p class="text-xs font-bold text-white">Engagements qualité (Page Contact)</p>
+                        <input type="text" id="set-q1-title" maxlength="80" class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
+                        <textarea id="set-q1-desc" rows="2" maxlength="200" class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white"></textarea>
+                        <input type="text" id="set-q2-title" maxlength="80" class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
+                        <textarea id="set-q2-desc" rows="2" maxlength="200" class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white"></textarea>
+                    </div>
+
+                    <div class="pt-2 border-t border-ferme-border">
+                        <label class="block text-xs font-medium text-amber-300 mb-1">Nouveau Code PIN Administrateur (mode local de secours, 4 à 8 chiffres)</label>
+                        <input type="password" id="set-admin-pin" inputmode="numeric" minlength="4" maxlength="8" placeholder="Laisser vide pour garder l'actuel"
+                               class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-amber-500/40 text-xs font-bold tracking-widest text-white">
+                        <p class="text-[10px] text-stone-400 mt-1">En mode Supabase actif, l'accès Admin utilise votre compte Email + Mot de passe Supabase Auth.</p>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-full bg-ferme-green text-white font-bold text-xs">
+                        Sauvegarder les paramètres
+                    </button>
+                </form>
+            </section>
+        </main>
+
+        <!-- Barre de Navigation Inférieure -->
+        <div class="fixed bottom-3 left-0 right-0 z-30 flex justify-center px-2 pointer-events-none">
+            <nav class="pointer-events-auto w-full max-w-[420px] bg-[#181D19]/95 backdrop-blur-md border border-ferme-border/80 rounded-full p-1.5 grid grid-cols-5 items-center gap-1 shadow-2xl">
+                <button onclick="switchTab('home')" data-tab="home" class="nav-btn h-14 rounded-full flex flex-col items-center justify-center gap-1 bg-ferme-badgeBg text-ferme-badgeText transition min-w-0">
+                    <i data-lucide="leaf" class="w-5 h-5 shrink-0"></i>
+                    <span class="text-[10px] font-semibold truncate max-w-full">Accueil</span>
+                </button>
+                <button onclick="switchTab('shop')" data-tab="shop" class="nav-btn h-14 rounded-full flex flex-col items-center justify-center gap-1 text-stone-400 transition min-w-0">
+                    <i data-lucide="shopping-basket" class="w-5 h-5 shrink-0"></i>
+                    <span class="text-[10px] font-medium truncate max-w-full">Boutique</span>
+                </button>
+                <button onclick="switchTab('order')" data-tab="order" class="nav-btn relative h-14 rounded-full flex flex-col items-center justify-center gap-1 text-stone-400 transition min-w-0">
+                    <i data-lucide="clipboard-list" class="w-5 h-5 shrink-0"></i>
+                    <span class="text-[10px] font-medium truncate max-w-full">Command...</span>
+                    <span id="nav-cart-badge" class="hidden absolute top-1 right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-ferme-green text-white text-[9px] font-bold flex items-center justify-center">0</span>
+                </button>
+                <button onclick="switchTab('contact')" data-tab="contact" class="nav-btn h-14 rounded-full flex flex-col items-center justify-center gap-1 text-stone-400 transition min-w-0">
+                    <i data-lucide="phone" class="w-5 h-5 shrink-0"></i>
+                    <span class="text-[10px] font-medium truncate max-w-full">Contact</span>
+                </button>
+
+                <button type="button" onclick="openDirectMessenger()" aria-label="Messagerie directe"
+                        class="w-13 h-13 mx-auto rounded-full bg-white text-[#141915] flex items-center justify-center shadow-lg hover:scale-105 transition shrink-0">
+                    <i data-lucide="message-circle" class="w-6 h-6 stroke-[2]"></i>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Modale Installation sur téléphone client -->
+        <div id="install-app-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="w-full max-w-xs p-5 rounded-3xl bg-ferme-card border border-ferme-border space-y-4 text-center">
+                <div class="flex justify-end">
+                    <button type="button" onclick="closeInstallAppModal()" class="text-stone-400 hover:text-white">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="w-24 h-24 rounded-full mx-auto bg-[#242D2C] border-2 border-[#E7B643]/70 shadow-xl overflow-hidden flex items-center justify-center">
+                    <img id="install-modal-logo-img" src="WhatsApp Image 2026-11-28 at 16.22.16.jpeg" alt="Icône NISSUN FERME" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-1">
+                    <h3 id="install-modal-title" class="text-base font-bold text-white">Télécharger NISSUN FERME</h3>
+                    <p class="text-xs text-stone-300 leading-relaxed">
+                        Installez l'application directement sur l'écran d'accueil de votre téléphone avec son icône officielle.
+                    </p>
+                </div>
+                <div id="install-native-btn-wrap" class="hidden">
+                    <button type="button" onclick="triggerNativeInstallPrompt()"
+                            class="w-full py-3 rounded-full bg-ferme-green hover:bg-ferme-greenHover text-white font-bold text-xs shadow-lg">
+                        Installer maintenant
+                    </button>
+                </div>
+                <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border text-left space-y-1.5 text-[11px] text-stone-300">
+                    <p><strong class="text-ferme-badgeText">• Android (Chrome) :</strong> Appuyez sur le menu <strong class="text-white">⋮</strong> en haut à droite puis <strong class="text-white">« Ajouter à l'écran d'accueil »</strong>.</p>
+                    <p><strong class="text-ferme-badgeText">• iPhone (Safari) :</strong> Appuyez sur <strong class="text-white">Partager</strong> puis <strong class="text-white">« Sur l'écran d'accueil »</strong>.</p>
+                </div>
+                <button type="button" onclick="closeInstallAppModal()" class="w-full py-2.5 rounded-full bg-ferme-pillDark border border-ferme-border text-xs font-semibold text-white">
+                    Compris
+                </button>
+            </div>
+        </div>
+
+        <!-- Modale Connexion Administrateur -->
+        <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="w-full max-w-xs p-5 rounded-3xl bg-ferme-card border border-ferme-border space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-ferme-badgeText"></i> Accès Administrateur
+                    </h3>
+                    <button onclick="closeAdminPinModal()" class="text-stone-400 hover:text-white">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div id="admin-supabase-auth-fields" class="space-y-2.5">
+                    <p class="text-[11px] text-stone-400">Connectez-vous avec votre compte Administrateur Supabase.</p>
+                    <input type="email" id="admin-auth-email" autocomplete="username" placeholder="Email Admin (ex. vous@gmail.com)"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white placeholder-stone-500 focus:outline-none focus:border-ferme-green">
+                    <input type="password" id="admin-auth-password" autocomplete="current-password" placeholder="Mot de passe Admin"
+                           onkeydown="if(event.key==='Enter'){event.preventDefault();verifyAdminPin();}"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white placeholder-stone-500 focus:outline-none focus:border-ferme-green">
+                </div>
+
+                <div id="admin-local-pin-fields" class="hidden space-y-2">
+                    <p class="text-xs text-stone-400">Saisissez votre code PIN personnel pour gérer la ferme.</p>
+                    <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="8" placeholder="Code PIN"
+                           onkeydown="if(event.key==='Enter'){event.preventDefault();verifyAdminPin();}"
+                           class="w-full px-4 py-3 rounded-xl bg-ferme-bg border border-ferme-border text-center text-base font-bold tracking-widest text-white focus:outline-none focus:border-ferme-green">
+                </div>
+
+                <p id="admin-pin-lock-msg" class="hidden text-xs text-rose-400 text-center font-medium"></p>
+                <button type="button" id="admin-unlock-btn" onclick="verifyAdminPin()" class="w-full py-3 rounded-full bg-ferme-green text-white font-bold text-xs">
+                    Déverrouiller
+                </button>
+            </div>
+        </div>
+
+        <!-- Modale Détails Complets d'une Commande (Admin) -->
+        <div id="order-details-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="w-full max-w-sm p-5 rounded-3xl bg-ferme-card border border-ferme-border space-y-4 max-h-[85vh] overflow-y-auto">
+                <div class="flex items-center justify-between border-b border-ferme-border pb-3">
+                    <h3 class="text-sm font-bold text-white">Détails complets de la commande</h3>
+                    <button onclick="closeOrderDetailsModal()" class="text-stone-400 hover:text-white">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div id="order-details-body" class="space-y-2.5 text-xs text-stone-300"></div>
+                <button onclick="closeOrderDetailsModal()" class="w-full py-2.5 rounded-full bg-ferme-bg border border-ferme-border text-xs font-bold text-white">
+                    Fermer
+                </button>
+            </div>
+        </div>
+
+        <!-- Notification Toast -->
+        <div id="toast-box" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-ferme-green text-white text-xs font-semibold shadow-xl"></div>
+    </div>
+
+    <script>
+        const STORAGE_KEY_PRODUCTS = 'nissun_ferme_products_v3';
+        const STORAGE_KEY_ORDERS = 'nissun_ferme_orders_v3';
+        const STORAGE_KEY_CLIENT_PROFILE = 'nissun_ferme_client_profile_v3';
+        const STORAGE_KEY_ANALYTICS = 'nissun_ferme_analytics_v3';
+        const STORAGE_KEY_SETTINGS = 'nissun_ferme_settings_v4';
+        const STORAGE_KEY_LOCKOUT = 'nissun_ferme_lockout_v1';
+
+        const SUPABASE_URL = 'https://uqhhuoghuihfclujrgtl.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_2fXz4o5gXSq6aduUexZ4cg_4JdolsdP';
+        let supabaseClient = null;
+        let supabaseAdminSession = null;
+        let supabaseSchemaReady = false;
+
+        function initSupabaseClient() {
+            try {
+                if (window.supabase && typeof window.supabase.createClient === 'function' && SUPABASE_URL && SUPABASE_ANON_KEY) {
+                    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+                        auth: { persistSession: true, autoRefreshToken: true }
+                    });
+                }
+            } catch (err) {
+                supabaseClient = null;
+            }
+        }
+
+        async function syncSupabaseStateOnLoad() {
+            initSupabaseClient();
+            if (!supabaseClient) return;
+            try {
+                const { data: sessionData } = await supabaseClient.auth.getSession();
+                supabaseAdminSession = sessionData && sessionData.session ? sessionData.session : null;
+                if (supabaseAdminSession) {
+                    isAdminUnlocked = true;
+                    resetAdminIdleTimer();
+                    document.getElementById('admin-shortcut-btn')?.classList.remove('hidden');
+                }
+
+                const { data: remoteSettings, error: setErr } = await supabaseClient
+                    .from('app_settings')
+                    .select('*')
+                    .eq('id', 1)
+                    .maybeSingle();
+
+                if (!setErr) {
+                    supabaseSchemaReady = true;
+                    if (remoteSettings) {
+                        appSettings = {
+                            ...appSettings,
+                            brandTagline: remoteSettings.brand_tagline || appSettings.brandTagline,
+                            brandName: remoteSettings.brand_name || appSettings.brandName,
+                            brandSubtitle: remoteSettings.brand_subtitle || appSettings.brandSubtitle,
+                            heroBadge: remoteSettings.hero_badge || appSettings.heroBadge,
+                            heroTitle: remoteSettings.hero_title || appSettings.heroTitle,
+                            heroDesc: remoteSettings.hero_desc || appSettings.heroDesc,
+                            waNumber: remoteSettings.wa_number || appSettings.waNumber,
+                            phoneDisplay: remoteSettings.phone_display || appSettings.phoneDisplay,
+                            contactSubtitle: remoteSettings.contact_subtitle || appSettings.contactSubtitle,
+                            communeFees: (remoteSettings.commune_fees && typeof remoteSettings.commune_fees === 'object')
+                                ? { ...DEFAULT_COMMUNE_FEES, ...remoteSettings.commune_fees }
+                                : appSettings.communeFees
+                        };
+                        saveAppSettingsState();
+                        rebuildAbidjanSearchIndex();
+                    }
+                }
+
+                const { data: remoteProducts, error: prodErr } = await supabaseClient
+                    .from('products')
+                    .select('*')
+                    .order('id', { ascending: true });
+
+                if (!prodErr && Array.isArray(remoteProducts)) {
+                    supabaseSchemaReady = true;
+                    if (remoteProducts.length > 0) {
+                        products = remoteProducts.map(r => ({
+                            id: r.id,
+                            name: r.name,
+                            category: r.category,
+                            price: Number(r.price),
+                            unit: r.unit,
+                            status: r.status,
+                            desc: r.description || '',
+                            image: r.image || '',
+                            visible: r.visible !== false,
+                            addedAt: r.added_at || 'Supabase'
+                        }));
+                        saveProductsState();
+                    }
+                }
+
+                if (supabaseAdminSession) {
+                    const { data: remoteOrders, error: ordErr } = await supabaseClient
+                        .from('orders')
+                        .select('*')
+                        .order('created_at', { ascending: false });
+
+                    if (!ordErr && Array.isArray(remoteOrders)) {
+                        orderHistory = remoteOrders.map(o => ({
+                            id: o.id,
+                            date: o.date_label,
+                            client: o.client_name,
+                            phone: o.client_phone,
+                            zone: o.zone,
+                            locationDetail: o.location_detail || '',
+                            location: o.full_location,
+                            payment: o.payment_method,
+                            items: Array.isArray(o.items) ? o.items : [],
+                            subtotal: Number(o.subtotal),
+                            fee: Number(o.delivery_fee),
+                            total: Number(o.total)
+                        }));
+                        saveOrdersState();
+                    }
+                }
+            } catch (err) {
+                // Mode local conservé si le script SQL n'a pas encore été exécuté
+            }
+        }
+
+        const NATURAL_LOGO_IMAGE_SRC = 'WhatsApp Image 2026-11-28 at 16.22.16.jpeg';
+        const FALLBACK_NISSUN_LOGO = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
+            '<circle cx="100" cy="100" r="96" fill="#242D2C" stroke="#E7B643" stroke-width="5"/>' +
+            '<path d="M100 38 C76 54, 68 78, 84 95 C92 78, 98 62, 100 38 Z" fill="#2E9E5B"/>' +
+            '<path d="M100 38 C124 54, 132 78, 116 95 C108 78, 102 62, 100 38 Z" fill="#5CD68D"/>' +
+            '<text x="100" y="126" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="24" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">NISSUN</text>' +
+            '<text x="100" y="148" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="14" fill="#5CD68D" text-anchor="middle" letter-spacing="3">FERME</text>' +
+            '</svg>'
+        );
+
+        try { if (window.top !== window.self) { window.top.location = window.self.location; } } catch (e) {}
+
+        async function hashAdminPin(pinText) {
+            const clean = String(pinText || '').trim();
+            if (window.crypto && window.crypto.subtle) {
+                const buf = new TextEncoder().encode('NISSUN_FERME_CI:' + clean);
+                const digest = await window.crypto.subtle.digest('SHA-256', buf);
+                return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+            let h = 2166136261;
+            const s = 'NISSUN_FERME_CI:' + clean;
+            for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+            return (h >>> 0).toString(16);
+        }
+
+        function validateCIPhone(rawPhone) {
+            const digits = String(rawPhone || '').replace(/\D/g, '');
+            if (digits.length === 10 && /^(01|05|07)/.test(digits)) {
+                return { valid: true, formatted: digits.replace(/(\d{2})(?=\d)/g, '$1 ').trim() };
+            }
+            if (digits.length === 13 && digits.startsWith('225') && /^(01|05|07)/.test(digits.slice(3))) {
+                return { valid: true, formatted: digits.slice(3).replace(/(\d{2})(?=\d)/g, '$1 ').trim() };
+            }
+            return { valid: false, formatted: rawPhone };
+        }
+
+        const DEFAULT_COMMUNE_FEES = {
+            "Abobo": 1500, "Adjamé": 1500, "Anyama": 2000, "Attécoubé": 1500,
+            "Bingerville": 2000, "Cocody": 1500, "Koumassi": 1500, "Marcory": 1500,
+            "Le Plateau": 1500, "Port-Bouët": 1500, "Songon": 2000, "Treichville": 1500,
+            "Yopougon": 1500
+        };
+
+        const TWO_THOUSAND_ZONES = ["anyama", "bingerville", "n'dotre", "ndotre", "n'dotré", "songon"];
+
+        const DEFAULT_APP_SETTINGS = {
+            logoUrl: NATURAL_LOGO_IMAGE_SRC,
+            brandTagline: 'BIO • NATURE',
+            brandName: 'NISSUN',
+            brandSubtitle: 'FERME',
+            heroBadge: 'Élevage 100 % naturel',
+            heroTitle: 'Du bio, sans accélérateurs chimiques',
+            heroDesc: "Nous élevons nos volailles lentement, au rythme de la nature. Chaque croissance est progressive, sans additifs : c'est ce qui donne une chair savoureuse et des œufs pleins de goût.",
+            waNumber: '2250595860581',
+            phoneDisplay: '+225 05 95 86 05 81',
+            contactSubtitle: "Ferme située à Anyama • Livraison dans les 13 communes d'Abidjan",
+            q1Title: '100 % Sans accélérateurs chimiques',
+            q1Desc: 'Croissance lente, alimentation naturelle aux céréales et fourrage frais.',
+            q2Title: "Partenaires & Restaurants d'Abidjan",
+            q2Desc: 'Approvisionnement régulier à Anyama, Cocody, Riviera, Marcory et Yopougon.',
+            adminPinHash: '',
+            communeFees: { ...DEFAULT_COMMUNE_FEES }
+        };
+
+        let appSettings = { ...DEFAULT_APP_SETTINGS, communeFees: { ...DEFAULT_COMMUNE_FEES } };
+        let isAdminUnlocked = false;
+        let adminIdleTimer = null;
+        let brandTapCount = 0;
+        let brandTapTimer = null;
+        let selectedShopCategory = 'ALL';
+        let deferredInstallPrompt = null;
+        let unreadAdminOrdersCount = 0;
+        let pendingPrepaidOrder = null;
+
+        let products = [];
+        let orderHistory = [];
+        let orderCart = [];
+        let clientProfile = { name: '', phone: '', location: '', locationDetail: '' };
+        let appAnalytics = { visitors: [], totalVisits: 0 };
+
+        function resetAdminIdleTimer() {
+            if (!isAdminUnlocked) return;
+            clearTimeout(adminIdleTimer);
+            adminIdleTimer = setTimeout(() => {
+                if (isAdminUnlocked) {
+                    lockAdminSession();
+                    showToast("Session Admin verrouillée après 15 min d'inactivité");
+                }
+            }, 15 * 60 * 1000);
+        }
+        ['click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, resetAdminIdleTimer, { passive: true }));
+
+        const ABIDJAN_COMMUNES_DATA = [
+            {
+                commune: "Abobo", fee: 1500,
+                quartiers: ["Abobo-Baoulé", "Abobo-Té", "Avocatier", "Anador", "N'Dotré", "PK 18", "Samaké", "Sagbé", "Derrière-Rails", "Kennedy", "Clouetcha", "Plaque 1 et 2", "Belle-Ville", "Bocabo", "Biabou", "Akéikoi", "Agbékoi", "Anonkoua-Kouté", "Dokui (partie nord)", "Banco Nord", "Sogefiha", "Houphouët-Boigny", "Colatier", "Agnissankoi"],
+                reperes: ["Rond-point de la Mairie d'Abobo", "Gare routière d'Abobo", "Grand Marché d'Abobo", "Musée des Cultures Contemporaines Adama Toungara (MuCAT)", "Hôpital Général d'Abobo (Nord et Sud)", "Camp Commando", "Zoo d'Abidjan", "Échangeur d'Abobo-Gare", "Échangeur d'Anyama/N'Dotré"]
+            },
+            {
+                commune: "Adjamé", fee: 1500,
+                quartiers: ["Adjamé-Centre", "Williamsville", "Bracodi", "Fraternité", "Liberté", "Habitat Extension", "220 Logements", "Mirador", "Paillet", "Indénié", "Ébrié", "Saint-Michel", "Marie-Thérèse", "Dallas", "Bromakoté", "Belleville", "Gbokoué", "Quartier Latin", "Agban-Village", "Banco"],
+                reperes: ["Grand Marché d'Adjamé", "Forum des marchés", "Marché Gouro", "Roxy", "Centre commercial Abrogoua (Black Market)", "Grande Mosquée d'Adjamé", "Gare routière internationale UTB", "Camp de Gendarmerie d'Agban", "Échangeur de l'Indénié", "Boulevard Nangui Abrogoua", "Université Nangui Abrogoua (UNA)"]
+            },
+            {
+                commune: "Anyama", fee: 2000,
+                quartiers: ["Anyama-Centre", "Anyama-Gare", "Ancienne Gendarmerie", "Belleville", "Zossonkoi", "Schneider", "Ran", "Cité blanche", "Résidentiel", "Christiankoi", "Yapokoi", "Ebimpé", "Akoupé-Zeudji", "Attinguié", "Thomasset", "Azaguié-Blida", "M'Pouto", "Ahouabo", "Brofodoumé"],
+                reperes: ["Stade Olympique Alassane Ouattara d'Ebimpé", "Gare ferroviaire SITARAIL d'Anyama", "Grand Marché d'Anyama", "Usines d'anacarde et de transformation agro-industrielle", "Axe autoroutier Abidjan-Yamoussoukro (sortie Nord)"]
+            },
+            {
+                commune: "Attécoubé", fee: 1500,
+                quartiers: ["Attécoubé-Centre (Village)", "Agban-Attié", "Santé", "Santé-3", "Locodjro", "Mossikro", "Sebroko", "Boribana", "Abobo-Doumé", "Jérusalem", "Jean-Paul II", "Cité Fairmont", "Djéné-Ecaré", "Cantonnement Forestier", "Bidjanté", "Fromager", "Énergie", "Béago"],
+                reperes: ["Parc National du Banco", "Gare lagunaire d'Abobo-Doumé", "Mairie d'Attécoubé", "Maison d'Arrêt et de Correction d'Abidjan (MACA)", "Pont HKB (accès nord)", "Base navale de Locodjro"]
+            },
+            {
+                commune: "Bingerville", fee: 2000,
+                quartiers: ["Bingerville-Centre", "Blanchon", "Gbagba", "Adjamé-Bingerville", "Akandjé", "Bregbo", "Eloka", "M'Batto-Bouaké", "Santai", "Sebia-Yao", "Anna", "Achokoi", "Feh-Kessé", "Cité Marina", "Cité Promogim", "Cité Synacassci", "Sicogi", "Savane"],
+                reperes: ["Jardin Botanique de Bingerville", "Palais de l'ancien Gouverneur (Orphelinat de Bingerville)", "École Militaire Préparatoire Technique (EMPT)", "Hôpital Mère-Enfant Dominique Ouattara", "Pôle Scientifique et d'Innovation (UFHB)", "Lagune Ébrié (baie de Bingerville)"]
+            },
+            {
+                commune: "Cocody", fee: 1500,
+                quartiers: ["Cocody-Centre", "Ambassades", "Danga", "Blockhauss", "Blum", "Lycée Technique", "Cité des Arts", "Mermoz", "Sogefiha", "Saint-Jean", "Val Doyen", "Gobelet", "Corniche", "Indénié", "Deux-Plateaux Vallon", "Deux-Plateaux ENA", "Deux-Plateaux Aghien", "Deux-Plateaux Perles", "Deux-Plateaux 7e Tranche", "Deux-Plateaux 8e Tranche", "Deux-Plateaux 9e Tranche", "Deux-Plateaux Polyclinique", "Deux-Plateaux Las Palmas", "Dokui Sud", "Latrille", "Angré Château", "Angré Djibi", "Angré Star 1 à 14", "Angré Gestoci", "Angré Petro-Ivoire", "Angré Caféiers", "Angré Mahou", "Angré Bessikoi", "Angré Nouveau CHU", "Riviera 1", "Riviera 2", "Riviera 3", "Riviera 4", "Riviera Golf", "Riviera Anono", "Riviera Palmeraie", "Riviera Bonoumin", "Riviera Attoban", "Riviera M'Pouto", "Riviera M'Badon", "Riviera Faya", "Abatta", "Akouédo", "Djorogobité 1 & 2", "Lauriers"],
+                reperes: ["Université Félix Houphouët-Boigny (UFHB)", "Sofitel Abidjan Hôtel Ivoire", "Palais des Congrès", "CHU de Cocody", "CHU d'Angré", "Polyclinique Internationale Sainte-Anne-Marie (PISAM)", "Siège de la RTI", "École Nationale d'Administration (ENA)", "Lycée Français Blaise Pascal", "Lycée International Jean Mermoz", "Carrefour de la Vie", "Carrefour Solibra", "Pont Henri Konan Bédié (HKB)", "Abidjan Mall", "Playce Palmeraie", "Ivoire Golf Club"]
+            },
+            {
+                commune: "Koumassi", fee: 1500,
+                quartiers: ["Koumassi-Centre", "Remblais", "Grand Campement", "Prodomo", "Sicogi", "Sopim", "Sogefiha", "Inch'Allah", "Zoé Bruno", "Divo", "Pangolin", "Houphouët-Boigny", "Akromiabla", "Aklomiabla", "Soweto", "Fanny", "Campement", "Zone Industrielle de Koumassi", "05 (Zéro-Cinq)", "Boston", "Biafra", "Eugène Aka Aouélé"],
+                reperes: ["Grand Carrefour de Koumassi (Échangeur de l'Amitié Ivoiro-Japonaise)", "Zone Industrielle de Koumassi", "Marché de Koumassi", "Hôpital Général de Koumassi", "Place Inch'Allah", "Boulevard du 7 Décembre", "Boulevard du Gabon"]
+            },
+            {
+                commune: "Marcory", fee: 1500,
+                quartiers: ["Marcory-Centre", "Marcory Résidentiel", "Zone 4 (Zone 4C)", "Biétry", "Anoumabo", "Aliodan", "Hibiscus", "Champrosay", "Sans-Fil", "Sicogi", "Jean-Baptiste Mockey", "Konan Raphaël", "Sainte-Thérèse", "Quartier Marie-Koré", "Gnanzoua", "Adeimin", "Remblais-Marcory", "Zone Industrielle de Marcory"],
+                reperes: ["Centre commercial Cap Sud", "Centre commercial Playce Marcory", "Rue Pierre et Marie Curie (Zone 4)", "Boulevard Valéry Giscard d'Estaing (VGE)", "Pont Général de Gaulle", "Pont Félix Houphouët-Boigny", "Pont Henri Konan Bédié (accès sud)", "Village d'Anoumabo", "Canal d'Anoumabo", "Lycée Moderne de Marcory", "INJS (Institut National de la Jeunesse et des Sports)"]
+            },
+            {
+                commune: "Le Plateau", fee: 1500,
+                quartiers: ["Plateau-Centre (Quartier des Affaires)", "Cité Administrative", "Plateau-Nord (Ambassades / Indénié)", "Plateau-Sud (Quais / Lagune)", "Plateau-Ouest (Camp Gallieni / Banco)", "Zone Portuaire Nord", "Sorbonne"],
+                reperes: ["Palais de la Présidence de la République", "Primature", "Assemblée Nationale", "Cité Administrative (Tours A, B, C, D, E)", "Cathédrale Saint-Paul d'Abidjan", "Mosquée du Plateau", "Musée des Civilisations de Côte d'Ivoire", "Stade Félix Houphouët-Boigny (Le Félicia)", "Siège de la BAD", "Siège de la BCEAO", "Immeuble CCIA", "Immeuble Postel 2001", "Tour F", "Hôtel Tiama", "Pullman", "Novotel", "Mövenpick", "Gare lagunaire du Plateau", "Gare ferroviaire Lagunaire", "Place de la République", "La Sorbonne"]
+            },
+            {
+                commune: "Port-Bouët", fee: 1500,
+                quartiers: ["Port-Bouët Centre", "Vridi-Canal", "Vridi-Cité", "Vridi-Plage", "Vridi-3", "Vridi-Ako", "Gonzagueville", "Adjouffou", "Anani", "Jean-Folly", "Derrière-Wharf", "Abattoir", "Petit-Bassam", "Mafiblé", "Modeste (limite Grand-Bassam)", "Benogosso", "Phare", "Sogefiha", "Zone Industrielle de Vridi"],
+                reperes: ["Aéroport International Félix Houphouët-Boigny", "Canal de Vridi", "Société Ivoirienne de Raffinage (SIR)", "Parc des Expositions d'Abidjan", "Plages de Vridi et de Port-Bouët (Phare)", "Abattoir d'Abidjan", "Camp militaire du 43e BIMA", "Centre Pilote des Jeunes", "Échangeur de l'Aéroport / Route de Bassam"]
+            },
+            {
+                commune: "Songon", fee: 2000,
+                quartiers: ["Songon-Agban", "Songon-Kassemblé", "Songon-Dagbé", "Songon-M'Braté", "Songon-Té", "Adiapoté", "Adiapodoumé", "Kossihouen", "Nonkouagon", "Guebo 1 & 2", "Bimbresso", "Abadjin-Doumé", "Abadjin-Kouté", "Niangon-Adjamé", "Audoin-Santai", "Km 17"],
+                reperes: ["Autoroute du Nord (sortie Ouest / Km 17)", "Route de Dabou (Côtière)", "Institut Pasteur de Côte d'Ivoire (Adiopodoumé)", "Centre National de Recherche Agronomique (CNRA)", "Lagune Ébrié (rive ouest)", "Plantations industrielles"]
+            },
+            {
+                commune: "Treichville", fee: 1500,
+                quartiers: ["Treichville-Centre", "Arras 1", "Arras 2", "Arras 3", "Belleville", "Biafra", "Chicago", "Appolo", "Avenue 1 à 25 (Rues 12, 38)", "Zone Portuaire", "Quartier France", "Sans-Fil", "Nanan Yamousso", "Habitat", "Bracodi", "Yobou-Lambert"],
+                reperes: ["Port Autonome d'Abidjan (PAA)", "Palais de la Culture Bernard Binlin-Dadié", "Palais des Sports de Treichville", "CHU de Treichville", "Institut de Cardiologie d'Abidjan (ICA)", "Grand Marché de Treichville (Marché de Bellevue)", "Rue 12", "Gare ferroviaire de Treichville (SITARAIL)", "Gare lagunaire de Treichville", "Bourse du Travail", "Solibra (usine principale)", "Pont Félix Houphouët-Boigny", "Pont Général de Gaulle"]
+            },
+            {
+                commune: "Yopougon", fee: 1500,
+                quartiers: ["Selmer", "Wassakara", "Sicogi", "Sogefiha", "Sideci", "Lem", "Siporex", "Toit-Rouge", "Lubafrique", "Quartier Maroc", "Keneya", "Camp Militaire", "Port-Bouët 2", "Yao Séhi", "Banco 2", "Zone Industrielle", "Niangon Nord", "Niangon Sud", "Niangon Lokoa", "Cité Verte", "Académie", "Ananeraie", "Kouté (Village)", "Azito (Village et Cité)", "Béago", "Gesco", "Nouveau Quartier", "Millionnaire", "Mamie Adjoua", "Andokoi", "Koweit", "Pays-Bas", "Micao", "Petit-Toit-Rouge", "Académie de la Mer"],
+                reperes: ["Rue Princesse", "Place Ficgayo", "CHU de Yopougon", "Zone Industrielle de Yopougon", "Centrale thermique d'Azito", "Palais de Justice de Yopougon", "Carrefour Siporex", "Carrefour Gesco", "Pont de l'Île Boulay / Pont d'Azito (4e Pont)", "Complexe Sportif Jesse Jackson", "Académie Régionale des Sciences et Techniques de la Mer (ARSTM)", "Parc National du Banco (bordure est)"]
+            }
+        ];
+
+        function resolveZoneFee(labelOrText, communeName) {
+            const hay = `${labelOrText || ''} ${communeName || ''}`.toLowerCase();
+            if (TWO_THOUSAND_ZONES.some(z => hay.includes(z))) {
+                return 2000;
+            }
+            if (communeName && appSettings.communeFees && typeof appSettings.communeFees[communeName] === 'number') {
+                return appSettings.communeFees[communeName];
+            }
+            return 1500;
+        }
+
+        const ABIDJAN_SEARCH_INDEX = [];
+        function rebuildAbidjanSearchIndex() {
+            ABIDJAN_SEARCH_INDEX.length = 0;
+            ABIDJAN_COMMUNES_DATA.forEach(c => {
+                const communeFee = resolveZoneFee(c.commune, c.commune);
+                ABIDJAN_SEARCH_INDEX.push({
+                    label: c.commune, commune: c.commune, type: "Commune", fee: communeFee, searchKey: c.commune.toLowerCase()
+                });
+                c.quartiers.forEach(q => {
+                    const qLabel = `${q} (${c.commune})`;
+                    ABIDJAN_SEARCH_INDEX.push({
+                        label: qLabel, commune: c.commune, type: "Quartier", fee: resolveZoneFee(qLabel, c.commune), searchKey: `${q} ${c.commune}`.toLowerCase()
+                    });
+                });
+                c.reperes.forEach(r => {
+                    const rLabel = `${r} (${c.commune})`;
+                    ABIDJAN_SEARCH_INDEX.push({
+                        label: rLabel, commune: c.commune, type: "Repère", fee: resolveZoneFee(rLabel, c.commune), searchKey: `${r} ${c.commune}`.toLowerCase()
+                    });
+                });
+            });
+        }
+        rebuildAbidjanSearchIndex();
+
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 1, name: "Lapin d'élevage naturel, 1,5 kg", category: "Lapins", price: 9800, unit: "1,5 kg", status: "En stock",
+                desc: "Lapin élevé en plein air avec fourrage frais et céréales sans additifs.",
+                image: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=900&q=80",
+                addedAt: "Catalogue initial", visible: true, featured: true
+            },
+            {
+                id: 2, name: "Poulet local fermier, 1,8 kg", category: "Volailles", price: 5500, unit: "1,8 kg", status: "En stock",
+                desc: "Élevé lentement en liberté à Anyama, nourri aux céréales locales sans accélérateurs chimiques.",
+                image: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=900&q=80",
+                addedAt: "Catalogue initial", visible: true
+            },
+            {
+                id: 3, name: "Canard fermier naturel, 2,4 kg", category: "Canards & Pintades", price: 10000, unit: "2,4 kg", status: "En cours d'élevage",
+                desc: "Canard élevé au grand air avec parcours herbeux et alimentation 100 % naturelle.",
+                image: "https://images.unsplash.com/photo-1555852095-64e7428df0fa?auto=format&fit=crop&w=900&q=80",
+                addedAt: "Catalogue initial", visible: true
+            },
+            {
+                id: 4, name: "Poule Brahma de race, 3,2 kg", category: "Volailles", price: 15000, unit: "3,2 kg", status: "En cours d'élevage",
+                desc: "Volaille majestueuse élevée naturellement sans hormones ni stimulateurs.",
+                image: "https://images.unsplash.com/photo-1563281577-a7be47e20db9?auto=format&fit=crop&w=900&q=80",
+                addedAt: "Catalogue initial", visible: true
+            },
+            {
+                id: 5, name: "Pintade fermière locale, 1,4 kg", category: "Canards & Pintades", price: 6500, unit: "1,4 kg", status: "En cours d'élevage",
+                desc: "Chair ferme et savoureuse, élevée au rythme de la nature.",
+                image: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=900&q=80",
+                addedAt: "Catalogue initial", visible: true
+            },
+            {
+                id: 6, name: "Lot de 6 Cailles fermières", category: "Volailles", price: 6000, unit: "lot de 6", status: "En cours d'élevage",
+                desc: "Cailles tendres élevées naturellement sans additifs chimiques.",
+                image: "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=80",
+                addedAt: "Catalogue initial", visible: true
+            }
+        ];
+
+        function safeCreateIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function sanitizeInput(str, maxLen = 120) {
+            return String(str || '').replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, maxLen);
+        }
+
+        function formatPrice(amount) {
+            return Number(amount || 0).toLocaleString('fr-FR') + ' FCFA';
+        }
+
+        function formatNowDateTime() {
+            const now = new Date();
+            return now.toLocaleDateString('fr-FR') + ' à ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function generateShortOrderRef() {
+            const prefixes = ['NIS', 'FRM', 'CMD', 'BIO'];
+            const letters = prefixes[Math.floor(Math.random() * prefixes.length)];
+            const digits = String(Math.floor(1000 + Math.random() * 9000));
+            return `${letters}-${digits}`;
+        }
+
+        function enrichOrderItemsMetadata(items) {
+            return (items || []).map(item => {
+                const prod = products.find(p => p.id === item.productId);
+                const unitPrice = Math.max(100, Number(item.price ?? (prod ? prod.price : 0)));
+                const qty = Math.min(50, Math.max(1, parseInt(item.qty || 1, 10)));
+                return {
+                    productId: item.productId ?? (prod ? prod.id : 'N/A'),
+                    name: item.name || (prod ? prod.name : 'Produit fermier'),
+                    category: item.category || (prod ? prod.category : 'Ferme'),
+                    unit: item.unit || (prod ? prod.unit : 'unité'),
+                    status: item.status || (prod ? prod.status : 'En stock'),
+                    image: item.image || (prod ? prod.image : 'https://placehold.co/120x120/1F2620/5CD68D?text=NF'),
+                    price: unitPrice, qty, lineTotal: unitPrice * qty
+                };
+            });
+        }
+
+        function locateProductInAdmin(productId) {
+            if (!isAdminUnlocked) return;
+            const targetId = Number(productId);
+            const exists = products.some(p => Number(p.id) === targetId);
+            if (!exists) {
+                showToast(`Produit #${productId} introuvable dans le catalogue actuel`);
+                return;
+            }
+            closeOrderDetailsModal();
+            switchAdminSection('catalog');
+            editAdminProduct(targetId);
+            showToast(`Produit #${productId} localisé dans le catalogue`);
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            if (!box) return;
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(box._timer);
+            box._timer = setTimeout(() => box.classList.add('hidden'), 2600);
+        }
+
+        function saveProductsState() {
+            try { localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products)); } catch (e) {}
+            populateOrderSelect();
+        }
+
+        function saveOrdersState() {
+            try { localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orderHistory)); } catch (e) {}
+            renderClientOrders();
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            document.getElementById('install-native-btn-wrap')?.classList.remove('hidden');
+        });
+
+        function openInstallAppModal() {
+            const titleEl = document.getElementById('install-modal-title');
+            if (titleEl) titleEl.textContent = `Télécharger ${appSettings.brandName} ${appSettings.brandSubtitle}`;
+            document.getElementById('install-app-modal')?.classList.remove('hidden');
+            safeCreateIcons();
+        }
+
+        function closeInstallAppModal() {
+            document.getElementById('install-app-modal')?.classList.add('hidden');
+        }
+
+        async function triggerNativeInstallPrompt() {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            document.getElementById('install-native-btn-wrap')?.classList.add('hidden');
+            closeInstallAppModal();
+        }
+
+        function updateAppInstallManifest(iconDataUrl) {
+            const finalIcon = iconDataUrl || NATURAL_LOGO_IMAGE_SRC;
+            const fav = document.getElementById('dynamic-favicon');
+            const apple = document.getElementById('dynamic-apple-icon');
+            if (fav) fav.href = finalIcon;
+            if (apple) apple.href = finalIcon;
+
+            const manifestObj = {
+                name: `${appSettings.brandName} ${appSettings.brandSubtitle} — ${appSettings.brandTagline}`,
+                short_name: `${appSettings.brandName} ${appSettings.brandSubtitle}`,
+                start_url: window.location.href,
+                display: 'standalone',
+                background_color: '#161B17',
+                theme_color: '#161B17',
+                icons: [
+                    { src: finalIcon, sizes: '192x192', type: 'image/jpeg' },
+                    { src: finalIcon, sizes: '512x512', type: 'image/jpeg' }
+                ]
+            };
+            const manifestLink = document.getElementById('dynamic-manifest');
+            if (manifestLink) {
+                manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+            }
+        }
+
+        function switchTab(tabName) {
+            if (tabName === 'admin' && !isAdminUnlocked) {
+                openAdminPinModal();
+                return;
+            }
+            const tabs = ['home', 'shop', 'order', 'account', 'contact', 'admin'];
+            tabs.forEach(t => {
+                const sec = document.getElementById('tab-' + t);
+                if (sec) sec.classList.toggle('hidden', t !== tabName);
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isTarget = btn.getAttribute('data-tab') === tabName;
+                if (isTarget) {
+                    btn.classList.add('bg-ferme-badgeBg', 'text-ferme-badgeText');
+                    btn.classList.remove('text-stone-400');
+                } else {
+                    btn.classList.remove('bg-ferme-badgeBg', 'text-ferme-badgeText');
+                    btn.classList.add('text-stone-400');
+                }
+            });
+            if (tabName === 'home') renderHomeGrowthAndFeatured();
+            if (tabName === 'shop') renderShop();
+            if (tabName === 'order') {
+                populateOrderSelect();
+                renderOrderCart();
+                syncPaymentSelectionUI();
+            }
+            if (tabName === 'account') {
+                applyClientProfileToUI();
+                renderClientOrders();
+            }
+            if (tabName === 'admin') renderAdminDashboard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            safeCreateIcons();
+        }
+
+        function handleBrandTap() {
+            brandTapCount++;
+            clearTimeout(brandTapTimer);
+            brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1600);
+            if (brandTapCount >= 5) {
+                brandTapCount = 0;
+                openAdminTab();
+            }
+        }
+
+        function openDirectMessenger() {
+            switchTab('contact');
+            setTimeout(() => { document.getElementById('direct-chat-input')?.focus(); }, 150);
+        }
+
+        function sendQuickChatPreset(text) {
+            const inp = document.getElementById('direct-chat-input');
+            if (inp) { inp.value = text; inp.focus(); }
+        }
+
+        function sendDirectChatMessage(e) {
+            e.preventDefault();
+            const inp = document.getElementById('direct-chat-input');
+            const box = document.getElementById('direct-chat-messages');
+            if (!inp || !box) return;
+            const msg = sanitizeInput(inp.value, 300);
+            if (!msg) return;
+
+            const userBubble = document.createElement('div');
+            userBubble.className = 'p-2.5 rounded-2xl bg-ferme-green text-white text-xs ml-auto max-w-[85%]';
+            userBubble.textContent = msg;
+            box.appendChild(userBubble);
+            inp.value = '';
+            box.scrollTop = box.scrollHeight;
+
+            const cleanWa = String(appSettings.waNumber || '2250595860581').replace(/\D/g, '') || '2250595860581';
+            const waUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent(msg)}`;
+
+            const replyBubble = document.createElement('div');
+            replyBubble.className = 'p-2.5 rounded-2xl bg-ferme-card border border-ferme-border text-xs text-stone-200 max-w-[90%] space-y-1.5';
+            replyBubble.innerHTML = `
+                <p>Votre message est prêt à être transmis directement sur notre ligne WhatsApp :</p>
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ferme-badgeBg text-ferme-badgeText font-semibold text-[11px]">
+                    Continuer sur WhatsApp →
+                </a>
+            `;
+            box.appendChild(replyBubble);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function renderHomeGrowthAndFeatured() {
+            const visibleProds = products.filter(p => p.visible !== false);
+            const inStockCount = visibleProds.filter(p => p.status === 'En stock').length;
+            const raisingCount = visibleProds.filter(p => p.status !== 'En stock').length;
+
+            const totalEl = document.getElementById('home-stat-total');
+            const stockEl = document.getElementById('home-stat-instock');
+            const raisingEl = document.getElementById('home-stat-raising');
+            if (totalEl) totalEl.textContent = visibleProds.length;
+            if (stockEl) stockEl.textContent = inStockCount;
+            if (raisingEl) raisingEl.textContent = raisingCount;
+
+            const featuredContainer = document.getElementById('home-featured-card');
+            if (!featuredContainer) return;
+
+            if (visibleProds.length === 0) {
+                featuredContainer.innerHTML = `<p class="text-xs text-stone-400">Aucun produit disponible pour le moment.</p>`;
+                return;
+            }
+
+            featuredContainer.innerHTML = visibleProds.map(p => {
+                const isStock = p.status === 'En stock';
+                const statusClass = isStock ? 'bg-ferme-badgeBg text-ferme-badgeText' : 'bg-[#1D3557] text-[#90CDF4]';
+                return `
+                    <article onclick="addToCart(${p.id}, 1); switchTab('order')" class="cursor-pointer space-y-2.5 group">
+                        <div class="overflow-hidden rounded-[22px] border border-ferme-border">
+                            <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}"
+                                 onerror="this.src='https://placehold.co/600x400/1F2620/5CD68D?text=Nissun+Ferme'"
+                                 class="w-full h-56 object-cover group-hover:scale-[1.02] transition duration-300">
+                        </div>
+                        <div class="space-y-1 px-0.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="text-[15px] font-semibold text-white truncate">${escapeHTML(p.name)}</h4>
+                                <span class="px-3 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${statusClass}">
+                                    ${escapeHTML(p.status.toLowerCase())}
+                                </span>
+                            </div>
+                            <p class="text-sm text-stone-400">${formatPrice(p.price)} • ${escapeHTML(p.unit)}</p>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function getDeliveryFeeForText(text) {
+            const clean = String(text || '').trim().toLowerCase();
+            if (!clean) return 0;
+            if (TWO_THOUSAND_ZONES.some(z => clean.includes(z))) return 2000;
+            const exact = ABIDJAN_SEARCH_INDEX.find(item => item.label.toLowerCase() === clean);
+            if (exact) return exact.fee;
+            const partial = ABIDJAN_SEARCH_INDEX.find(item => clean.includes(item.commune.toLowerCase()) || item.searchKey.includes(clean));
+            return partial ? partial.fee : 1500;
+        }
+
+        function showAbidjanSuggestions(target) {
+            const inputId = target === 'profile' ? 'client-profile-location' : 'order-location-input';
+            const boxId = target === 'profile' ? 'profile-location-suggestions' : 'order-location-suggestions';
+            const input = document.getElementById(inputId);
+            const box = document.getElementById(boxId);
+            if (!input || !box || input.disabled) return;
+
+            const query = input.value.trim().toLowerCase();
+            const matches = !query
+                ? ABIDJAN_SEARCH_INDEX.filter(i => i.type === 'Commune')
+                : ABIDJAN_SEARCH_INDEX.filter(i => i.searchKey.includes(query)).slice(0, 20);
+
+            if (matches.length === 0) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            box.innerHTML = matches.map((m) => {
+                const badgeClass = m.type === 'Commune'
+                    ? 'bg-ferme-badgeBg text-ferme-badgeText'
+                    : (m.type === 'Quartier' ? 'bg-amber-500/20 text-amber-300' : 'bg-sky-500/20 text-sky-300');
+                return `
+                    <button type="button" data-label="${escapeHTML(m.label)}"
+                            onclick="selectAbidjanSuggestion('${target}', this.getAttribute('data-label'))"
+                            class="w-full px-3.5 py-2.5 text-left hover:bg-ferme-green/10 transition flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-xs font-semibold text-white truncate">${escapeHTML(m.label)}</p>
+                            <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium ${badgeClass}">${escapeHTML(m.type)}</span>
+                        </div>
+                        <span class="text-[11px] font-bold text-ferme-badgeText shrink-0">${formatPrice(m.fee)}</span>
+                    </button>
+                `;
+            }).join('');
+            box.classList.remove('hidden');
+        }
+
+        function selectAbidjanSuggestion(target, label) {
+            const inputId = target === 'profile' ? 'client-profile-location' : 'order-location-input';
+            const detailId = target === 'profile' ? 'client-profile-location-detail' : 'order-location-detail';
+            const boxId = target === 'profile' ? 'profile-location-suggestions' : 'order-location-suggestions';
+            const input = document.getElementById(inputId);
+            const detail = document.getElementById(detailId);
+            const box = document.getElementById(boxId);
+            if (input) input.value = label;
+            if (box) box.classList.add('hidden');
+            if (target === 'order') updateOrderEstimate();
+            if (detail) detail.focus();
+        }
+
+        function onLocationInputChanged(target) {
+            showAbidjanSuggestions(target);
+            if (target === 'order') updateOrderEstimate();
+        }
+
+        document.addEventListener('click', function(e) {
+            ['order', 'profile'].forEach(target => {
+                const inputId = target === 'profile' ? 'client-profile-location' : 'order-location-input';
+                const boxId = target === 'profile' ? 'profile-location-suggestions' : 'order-location-suggestions';
+                const input = document.getElementById(inputId);
+                const box = document.getElementById(boxId);
+                if (input && box && !input.contains(e.target) && !box.contains(e.target)) {
+                    box.classList.add('hidden');
+                }
+            });
+        });
+
+        function trackAppVisitor() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_ANALYTICS);
+                if (raw) appAnalytics = JSON.parse(raw);
+                let deviceId = localStorage.getItem('nissun_device_id');
+                if (!deviceId) {
+                    deviceId = 'user_' + Math.random().toString(36).slice(2, 10);
+                    localStorage.setItem('nissun_device_id', deviceId);
+                }
+                if (!Array.isArray(appAnalytics.visitors)) appAnalytics.visitors = [];
+                if (!appAnalytics.visitors.includes(deviceId)) appAnalytics.visitors.push(deviceId);
+                appAnalytics.totalVisits = (appAnalytics.totalVisits || 0) + 1;
+                localStorage.setItem(STORAGE_KEY_ANALYTICS, JSON.stringify(appAnalytics));
+            } catch (err) {}
+        }
+
+        function loadState() {
+            try {
+                const savedSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
+                if (savedSettings) {
+                    const parsed = JSON.parse(savedSettings);
+                    appSettings = {
+                        ...DEFAULT_APP_SETTINGS,
+                        ...parsed,
+                        communeFees: { ...DEFAULT_COMMUNE_FEES, ...(parsed.communeFees || {}) }
+                    };
+                }
+                if (!appSettings.logoUrl) appSettings.logoUrl = NATURAL_LOGO_IMAGE_SRC;
+                if (appSettings.adminPin) { delete appSettings.adminPin; saveAppSettingsState(); }
+            } catch (e) {
+                appSettings = { ...DEFAULT_APP_SETTINGS, communeFees: { ...DEFAULT_COMMUNE_FEES } };
+            }
+            rebuildAbidjanSearchIndex();
+            try {
+                const savedProds = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+                products = savedProds ? JSON.parse(savedProds) : [...DEFAULT_PRODUCTS];
+            } catch (e) { products = [...DEFAULT_PRODUCTS]; }
+            try {
+                const savedOrders = localStorage.getItem(STORAGE_KEY_ORDERS);
+                orderHistory = savedOrders ? JSON.parse(savedOrders) : [];
+            } catch (e) { orderHistory = []; }
+            try {
+                const savedProfile = localStorage.getItem(STORAGE_KEY_CLIENT_PROFILE);
+                if (savedProfile) clientProfile = JSON.parse(savedProfile);
+            } catch (e) {}
+        }
+
+        function saveAppSettingsState() {
+            try { localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(appSettings)); } catch (e) {}
+        }
+
+        function applyLogoToUI(logoUrl) {
+            const finalUrl = String(logoUrl || '').trim() || NATURAL_LOGO_IMAGE_SRC;
+            ['top-brand-logo-img', 'admin-logo-preview', 'install-modal-logo-img'].forEach(imgId => {
+                const img = document.getElementById(imgId);
+                if (img) {
+                    img.onerror = function() { this.onerror = null; this.src = FALLBACK_NISSUN_LOGO; };
+                    img.src = finalUrl;
+                }
+            });
+            updateAppInstallManifest(finalUrl);
+        }
+
+        function applyAppSettingsToUI() {
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            applyLogoToUI(appSettings.logoUrl);
+            setText('ui-brand-tagline', appSettings.brandTagline);
+            setText('ui-brand-name', appSettings.brandName);
+            setText('ui-brand-subtitle', appSettings.brandSubtitle);
+            setText('top-brand-tagline', appSettings.brandTagline);
+            setText('top-brand-name', appSettings.brandName);
+            setText('top-brand-subtitle', appSettings.brandSubtitle);
+            setText('ui-hero-badge', appSettings.heroBadge);
+            setText('ui-hero-title', appSettings.heroTitle);
+            setText('ui-hero-desc', appSettings.heroDesc);
+            setText('ui-contact-subtitle', appSettings.contactSubtitle);
+            setText('ui-contact-phone-display', appSettings.phoneDisplay);
+            setText('ui-quality-1-title', appSettings.q1Title);
+            setText('ui-quality-1-desc', appSettings.q1Desc);
+            setText('ui-quality-2-title', appSettings.q2Title);
+            setText('ui-quality-2-desc', appSettings.q2Desc);
+
+            const cleanWa = String(appSettings.waNumber || '2250595860581').replace(/\D/g, '') || '2250595860581';
+            const callLink = document.getElementById('ui-contact-call-link');
+            if (callLink) callLink.href = `tel:+${cleanWa}`;
+            const prepayNumEl = document.getElementById('prepay-farm-number');
+            if (prepayNumEl) prepayNumEl.textContent = appSettings.phoneDisplay || '+225 05 95 86 05 81';
+        }
+
+        function getLockoutInfo() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_LOCKOUT);
+                return raw ? JSON.parse(raw) : { attempts: 0, lockedUntil: 0 };
+            } catch (e) { return { attempts: 0, lockedUntil: 0 }; }
+        }
+
+        function setLockoutInfo(info) {
+            try { localStorage.setItem(STORAGE_KEY_LOCKOUT, JSON.stringify(info)); } catch (e) {}
+        }
+
+        function openAdminPinModal() {
+            const modal = document.getElementById('admin-pin-modal');
+            const supaBox = document.getElementById('admin-supabase-auth-fields');
+            const localPinBox = document.getElementById('admin-local-pin-fields');
+            const emailInput = document.getElementById('admin-auth-email');
+            const passInput = document.getElementById('admin-auth-password');
+            const pinInput = document.getElementById('admin-pin-input');
+            const lockMsg = document.getElementById('admin-pin-lock-msg');
+            if (lockMsg) lockMsg.classList.add('hidden');
+
+            const useSupabaseAuth = Boolean(supabaseClient && supabaseSchemaReady);
+            if (supaBox) supaBox.classList.toggle('hidden', !useSupabaseAuth);
+            if (localPinBox) localPinBox.classList.toggle('hidden', useSupabaseAuth);
+
+            const lock = getLockoutInfo();
+            if (lock.lockedUntil && Date.now() < lock.lockedUntil && lockMsg) {
+                const secs = Math.ceil((lock.lockedUntil - Date.now()) / 1000);
+                lockMsg.textContent = `Accès temporairement bloqué (${secs}s restantes)`;
+                lockMsg.classList.remove('hidden');
+            }
+
+            if (modal) {
+                if (passInput) passInput.value = '';
+                if (pinInput) pinInput.value = '';
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    if (useSupabaseAuth && emailInput) emailInput.focus();
+                    else if (pinInput) pinInput.focus();
+                }, 100);
+            }
+            safeCreateIcons();
+        }
+
+        function closeAdminPinModal() {
+            document.getElementById('admin-pin-modal')?.classList.add('hidden');
+        }
+
+        async function verifyAdminPin() {
+            const lockMsg = document.getElementById('admin-pin-lock-msg');
+            if (lockMsg) lockMsg.classList.add('hidden');
+
+            const lock = getLockoutInfo();
+            if (lock.lockedUntil && Date.now() < lock.lockedUntil) {
+                const secs = Math.ceil((lock.lockedUntil - Date.now()) / 1000);
+                if (lockMsg) {
+                    lockMsg.textContent = `Trop d'essais ratés. Réessayez dans ${secs}s.`;
+                    lockMsg.classList.remove('hidden');
+                }
+                return;
+            }
+
+            const useSupabaseAuth = Boolean(supabaseClient && supabaseSchemaReady);
+            if (useSupabaseAuth) {
+                const emailVal = sanitizeInput(document.getElementById('admin-auth-email')?.value || '', 120);
+                const passVal = document.getElementById('admin-auth-password')?.value || '';
+                if (!emailVal || !passVal) {
+                    if (lockMsg) {
+                        lockMsg.textContent = "Saisissez votre email et mot de passe Admin.";
+                        lockMsg.classList.remove('hidden');
+                    }
+                    return;
+                }
+                const { data, error } = await supabaseClient.auth.signInWithPassword({ email: emailVal, password: passVal });
+                if (!error && data && data.session) {
+                    supabaseAdminSession = data.session;
+                    setLockoutInfo({ attempts: 0, lockedUntil: 0 });
+                    isAdminUnlocked = true;
+                    resetAdminIdleTimer();
+                    closeAdminPinModal();
+                    document.getElementById('admin-shortcut-btn')?.classList.remove('hidden');
+                    await syncSupabaseStateOnLoad();
+                    showToast("Connexion Admin Supabase réussie");
+                    switchTab('admin');
+                    return;
+                }
+                const attempts = (lock.attempts || 0) + 1;
+                if (attempts >= 3) {
+                    setLockoutInfo({ attempts: 0, lockedUntil: Date.now() + 60000 });
+                    if (lockMsg) {
+                        lockMsg.textContent = "3 essais ratés : accès bloqué 60 secondes.";
+                        lockMsg.classList.remove('hidden');
+                    }
+                } else {
+                    setLockoutInfo({ attempts, lockedUntil: 0 });
+                    if (lockMsg) {
+                        lockMsg.textContent = `Identifiants incorrects (${3 - attempts} essai(s) restant(s))`;
+                        lockMsg.classList.remove('hidden');
+                    }
+                }
+                return;
+            }
+
+            const val = document.getElementById('admin-pin-input').value.trim();
+            if (!val) return;
+            const inputHash = await hashAdminPin(val);
+            const expectedHash = appSettings.adminPinHash || await hashAdminPin('2026');
+
+            if (inputHash === expectedHash) {
+                setLockoutInfo({ attempts: 0, lockedUntil: 0 });
+                isAdminUnlocked = true;
+                resetAdminIdleTimer();
+                closeAdminPinModal();
+                document.getElementById('admin-shortcut-btn')?.classList.remove('hidden');
+                showToast("Espace Administration déverrouillé");
+                switchTab('admin');
+            } else {
+                const attempts = (lock.attempts || 0) + 1;
+                if (attempts >= 3) {
+                    setLockoutInfo({ attempts: 0, lockedUntil: Date.now() + 60000 });
+                    if (lockMsg) {
+                        lockMsg.textContent = "3 essais ratés : accès bloqué 60 secondes.";
+                        lockMsg.classList.remove('hidden');
+                    }
+                } else {
+                    setLockoutInfo({ attempts, lockedUntil: 0 });
+                    if (lockMsg) {
+                        lockMsg.textContent = `Code PIN incorrect (${3 - attempts} essai(s) restant(s))`;
+                        lockMsg.classList.remove('hidden');
+                    }
+                }
+                document.getElementById('admin-pin-input').value = '';
+            }
+        }
+
+        function openAdminTab() {
+            if (isAdminUnlocked) switchTab('admin');
+            else openAdminPinModal();
+        }
+
+        async function lockAdminSession() {
+            if (supabaseClient && supabaseAdminSession) {
+                try { await supabaseClient.auth.signOut(); } catch (e) {}
+                supabaseAdminSession = null;
+            }
+            isAdminUnlocked = false;
+            clearTimeout(adminIdleTimer);
+            document.getElementById('admin-shortcut-btn')?.classList.add('hidden');
+            showToast("Administration verrouillée");
+            switchTab('home');
+        }
+
+        function setShopCategory(cat) {
+            selectedShopCategory = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const isSelected = btn.getAttribute('data-cat') === cat;
+                btn.className = isSelected
+                    ? 'cat-pill px-3.5 py-1.5 rounded-full bg-ferme-green text-white text-xs font-semibold shrink-0'
+                    : 'cat-pill px-3.5 py-1.5 rounded-full bg-ferme-card border border-ferme-border text-stone-300 text-xs font-medium shrink-0';
+            });
+            renderShop();
+        }
+
+        function getCartQty(productId) {
+            const item = orderCart.find(i => i.productId === productId);
+            return item ? item.qty : 0;
+        }
+
+        function addToCart(productId, delta = 1) {
+            const pid = parseInt(productId, 10);
+            const step = parseInt(delta, 10);
+            if (!pid || !step) return;
+            const prod = products.find(p => p.id === pid && p.visible !== false);
+            if (!prod) return;
+
+            const idx = orderCart.findIndex(i => i.productId === pid);
+            if (idx === -1 && step > 0) {
+                orderCart.push({ productId: pid, qty: Math.min(50, step) });
+            } else if (idx !== -1) {
+                orderCart[idx].qty = Math.min(50, orderCart[idx].qty + step);
+                if (orderCart[idx].qty <= 0) orderCart.splice(idx, 1);
+            }
+            updateCartBadges();
+            renderShop();
+            renderOrderCart();
+            if (step > 0) showToast("Ajouté au panier");
+        }
+
+        function clearOrderCart() {
+            orderCart = [];
+            updateCartBadges();
+            renderShop();
+            renderOrderCart();
+        }
+
+        function updateCartBadges() {
+            const totalItems = orderCart.reduce((sum, item) => sum + item.qty, 0);
+            const shopCount = document.getElementById('shop-cart-count');
+            if (shopCount) shopCount.textContent = totalItems;
+            const badge = document.getElementById('nav-cart-badge');
+            if (badge) {
+                badge.textContent = totalItems;
+                badge.classList.toggle('hidden', totalItems === 0);
+            }
+        }
+
+        function buildProductCardHTML(p) {
+            const qty = getCartQty(p.id);
+            return `
+                <article class="p-2.5 rounded-3xl bg-ferme-card border border-ferme-border flex flex-col justify-between gap-2.5 hover:border-ferme-green/60 transition">
+                    <div>
+                        <div class="relative mb-2">
+                            <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}"
+                                 onerror="this.src='https://placehold.co/300x220/1F2620/5CD68D?text=Nissun+Ferme'"
+                                 class="w-full h-28 rounded-2xl object-cover border border-ferme-border">
+                            <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-ferme-badgeBg/95 text-ferme-badgeText text-[9px] font-semibold">
+                                ${escapeHTML(p.category)}
+                            </span>
+                        </div>
+                        <span class="block text-[10px] text-stone-400 truncate">${escapeHTML(p.status)} • ${escapeHTML(p.unit)}</span>
+                        <h4 class="text-xs font-semibold text-white leading-snug line-clamp-2 mt-0.5">${escapeHTML(p.name)}</h4>
+                        <p class="text-[10px] text-stone-400 line-clamp-2 mt-1">${escapeHTML(p.desc)}</p>
+                    </div>
+                    <div class="pt-2 border-t border-ferme-border/70 space-y-2">
+                        <span class="block text-xs font-bold text-ferme-badgeText">${formatPrice(p.price)}</span>
+                        ${qty === 0 ? `
+                            <button type="button" onclick="addToCart(${p.id}, 1)"
+                                    class="w-full py-2 rounded-full bg-ferme-green hover:bg-ferme-greenHover text-white text-[11px] font-semibold transition">
+                                + Ajouter
+                            </button>
+                        ` : `
+                            <div class="w-full flex items-center justify-between bg-ferme-bg border border-ferme-green/50 rounded-full px-2 py-1">
+                                <button type="button" onclick="addToCart(${p.id}, -1)" class="w-6 h-6 rounded-full bg-ferme-card text-white font-bold text-xs">−</button>
+                                <span class="text-xs font-bold text-ferme-badgeText">${qty}</span>
+                                <button type="button" onclick="addToCart(${p.id}, 1)" class="w-6 h-6 rounded-full bg-ferme-green text-white font-bold text-xs">+</button>
+                            </div>
+                        `}
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderShop() {
+            const container = document.getElementById('shop-products-list');
+            if (!container) return;
+            const search = sanitizeInput(document.getElementById('shop-search')?.value || '', 60).toLowerCase();
+
+            const filtered = products.filter(p => {
+                if (p.visible === false) return false;
+                if (selectedShopCategory !== 'ALL' && p.category !== selectedShopCategory) return false;
+                if (search) {
+                    const hay = `${p.name} ${p.category} ${p.desc}`.toLowerCase();
+                    if (!hay.includes(search)) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="col-span-2 text-xs text-stone-400 text-center py-6">Aucun produit trouvé.</p>`;
+                return;
+            }
+            container.innerHTML = filtered.map(buildProductCardHTML).join('');
+            safeCreateIcons();
+        }
+
+        function isPrepaidMobileMethod(paymentLabel) {
+            return ['Wave Côte d\'Ivoire', 'Orange Money', 'MTN MoMo'].includes(paymentLabel);
+        }
+
+        function copyFarmPaymentNumber() {
+            const rawNum = (appSettings.phoneDisplay || '0595860581').replace(/\s+/g, '');
+            const tempInput = document.createElement('input');
+            tempInput.value = rawNum;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Numéro ${appSettings.phoneDisplay || '0595860581'} copié !`);
+            } catch (err) {
+                showToast(`Numéro : ${appSettings.phoneDisplay || '0595860581'}`);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function redirectToPaymentProviderAccount(methodName, totalAmount) {
+            const cleanDigits = String(appSettings.waNumber || '2250595860581').replace(/\D/g, '');
+            const localTenDigits = cleanDigits.startsWith('225') ? cleanDigits.slice(3) : cleanDigits;
+            copyFarmPaymentNumber();
+
+            if (methodName === "Wave Côte d'Ivoire") {
+                const waveUrl = `https://pay.wave.com/m/M_ci_${localTenDigits}/c/ci/${totalAmount > 0 ? `?amount=${totalAmount}` : ''}`;
+                window.open(waveUrl, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            if (methodName === "Orange Money") {
+                const ussdOrange = totalAmount > 0 ? `tel:*144*1*1*${localTenDigits}*${totalAmount}%23` : `tel:*144%23`;
+                window.location.href = ussdOrange;
+                return;
+            }
+            if (methodName === "MTN MoMo") {
+                window.location.href = `tel:*133%23`;
+            }
+        }
+
+        function reopenPendingPaymentAccount() {
+            if (!pendingPrepaidOrder) return;
+            redirectToPaymentProviderAccount(pendingPrepaidOrder.rawMethod, pendingPrepaidOrder.total);
+        }
+
+        function cancelPendingOrderPayment() {
+            pendingPrepaidOrder = null;
+            document.getElementById('order-pending-payment-card')?.classList.add('hidden');
+            document.getElementById('quick-order-form')?.classList.remove('hidden');
+        }
+
+        function finalizePendingOrderAfterPayment() {
+            if (!pendingPrepaidOrder) return;
+            const finalizedOrder = { ...pendingPrepaidOrder };
+            delete finalizedOrder.rawMethod;
+            pendingPrepaidOrder = null;
+            document.getElementById('order-pending-payment-card')?.classList.add('hidden');
+            completeValidatedOrder(finalizedOrder);
+        }
+
+        function syncPaymentSelectionUI() {
+            const group = document.getElementById('payment-options-group');
+            if (!group) return;
+            group.querySelectorAll('.payment-option-card').forEach(card => {
+                const radio = card.querySelector('input[type="radio"]');
+                const isChecked = Boolean(radio && radio.checked);
+                card.classList.toggle('border-ferme-green', isChecked);
+                card.classList.toggle('bg-ferme-badgeBg/40', isChecked);
+                card.classList.toggle('border-ferme-border', !isChecked);
+            });
+
+            const selectedMethod = getSelectedPaymentMethod();
+            const isMobilePrepay = isPrepaidMobileMethod(selectedMethod);
+            const prepayBox = document.getElementById('prepay-mobile-money-box');
+            const prepayTitle = document.getElementById('prepay-provider-title');
+            const prepayNum = document.getElementById('prepay-farm-number');
+            const submitLabel = document.getElementById('order-submit-btn-label');
+
+            if (prepayBox) prepayBox.classList.toggle('hidden', !isMobilePrepay);
+            if (prepayTitle && isMobilePrepay) prepayTitle.textContent = `Paiement requis via ${selectedMethod} avant validation`;
+            if (prepayNum) prepayNum.textContent = appSettings.phoneDisplay || '+225 05 95 86 05 81';
+            if (submitLabel) submitLabel.textContent = isMobilePrepay ? `Continuer vers mon compte ${selectedMethod}` : 'Valider la commande';
+
+            const senderInput = document.getElementById('order-payment-sender');
+            const clientPhoneVal = (document.getElementById('order-client-phone')?.value || '').trim();
+            if (senderInput && !senderInput.value && clientPhoneVal) senderInput.value = clientPhoneVal;
+            updateOrderEstimate();
+            safeCreateIcons();
+        }
+
+        function getSelectedPaymentMethod() {
+            const checked = document.querySelector('input[name="order-payment-radio"]:checked');
+            return checked ? checked.value : 'Paiement à la livraison (Espèces)';
+        }
+
+        function populateOrderSelect() {
+            const sel = document.getElementById('order-add-product-select');
+            if (!sel) return;
+            const visibleProds = products.filter(p => p.visible !== false);
+            sel.innerHTML = visibleProds.map(p => `<option value="${p.id}">${escapeHTML(p.name)} — ${formatPrice(p.price)}</option>`).join('');
+        }
+
+        function addSelectedProductFromDropdown() {
+            const sel = document.getElementById('order-add-product-select');
+            if (!sel || !sel.value) return;
+            addToCart(Number(sel.value), 1);
+        }
+
+        function renderOrderCart() {
+            const listEl = document.getElementById('order-cart-list');
+            if (!listEl) return;
+
+            if (orderCart.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-ferme-bg border border-dashed border-ferme-border text-center space-y-2">
+                        <p class="text-xs text-stone-400">Votre panier est vide.</p>
+                        <button type="button" onclick="switchTab('shop')" class="text-xs font-semibold text-ferme-badgeText hover:underline">
+                            + Parcourir la boutique
+                        </button>
+                    </div>
+                `;
+            } else {
+                listEl.innerHTML = orderCart.map(item => {
+                    const p = products.find(prod => prod.id === item.productId);
+                    if (!p) return '';
+                    return `
+                        <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border flex items-center justify-between gap-2.5">
+                            <div class="min-w-0">
+                                <p class="text-xs font-semibold text-white truncate">${escapeHTML(p.name)}</p>
+                                <p class="text-[11px] text-ferme-badgeText font-medium mt-0.5">${formatPrice(p.price)} × ${item.qty} = ${formatPrice(p.price * item.qty)}</p>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="addToCart(${p.id}, -1)" class="w-7 h-7 rounded-full bg-ferme-card border border-ferme-border text-white font-bold text-xs">−</button>
+                                <span class="w-6 text-center text-xs font-bold text-white">${item.qty}</span>
+                                <button type="button" onclick="addToCart(${p.id}, 1)" class="w-7 h-7 rounded-full bg-ferme-green text-white font-bold text-xs">+</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            updateOrderEstimate();
+            safeCreateIcons();
+        }
+
+        function updateOrderEstimate() {
+            const box = document.getElementById('order-estimate-row');
+            if (!box) return;
+
+            const subtotal = orderCart.reduce((sum, item) => {
+                const p = products.find(prod => prod.id === item.productId);
+                return sum + (p ? Math.max(100, Number(p.price || 0)) * Math.min(50, Math.max(1, Number(item.qty || 0))) : 0);
+            }, 0);
+
+            if (orderCart.length === 0 || subtotal <= 0) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            const locText = (document.getElementById('order-location-input')?.value || '').trim();
+            const hasLoc = locText.length > 0;
+            const fee = hasLoc ? getDeliveryFeeForText(locText) : 0;
+            const total = subtotal + fee;
+
+            const subEl = document.getElementById('order-subtotal-display');
+            const zoneEl = document.getElementById('order-zone-label');
+            const feeEl = document.getElementById('order-fee-display');
+            const totEl = document.getElementById('order-total-display');
+            const prepayAmtEl = document.getElementById('prepay-amount-display');
+
+            if (subEl) subEl.textContent = formatPrice(subtotal);
+            if (zoneEl) zoneEl.textContent = hasLoc ? locText : 'Lieu à choisir';
+            if (feeEl) feeEl.textContent = hasLoc ? formatPrice(fee) : 'À choisir';
+            if (totEl) totEl.textContent = formatPrice(total);
+            if (prepayAmtEl) prepayAmtEl.textContent = formatPrice(total);
+            box.classList.remove('hidden');
+        }
+
+        function buildOrderPayload() {
+            const name = sanitizeInput(document.getElementById('order-client-name')?.value || '', 80);
+            const rawPhone = sanitizeInput(document.getElementById('order-client-phone')?.value || '', 20);
+            const loc = sanitizeInput(document.getElementById('order-location-input')?.value || '', 80);
+            const detail = sanitizeInput(document.getElementById('order-location-detail')?.value || '', 120);
+            const payment = getSelectedPaymentMethod();
+            const senderPhone = sanitizeInput(document.getElementById('order-payment-sender')?.value || '', 40);
+            const isMobilePrepay = isPrepaidMobileMethod(payment);
+
+            if (!name || name.length < 2) {
+                showToast("Veuillez saisir votre nom complet");
+                document.getElementById('order-client-name')?.focus();
+                return null;
+            }
+            const phoneCheck = validateCIPhone(rawPhone);
+            if (!phoneCheck.valid) {
+                showToast("Entrez un numéro CI valide à 10 chiffres (01, 05 ou 07...)");
+                document.getElementById('order-client-phone')?.focus();
+                return null;
+            }
+            if (!loc) {
+                showToast("Veuillez choisir ou saisir votre lieu de livraison");
+                document.getElementById('order-location-input')?.focus();
+                return null;
+            }
+            if (orderCart.length === 0) {
+                showToast("Votre panier est vide");
+                return null;
+            }
+
+            const phone = phoneCheck.formatted;
+            const items = [];
+            let subtotal = 0;
+            orderCart.forEach(item => {
+                const p = products.find(prod => prod.id === item.productId && prod.visible !== false);
+                if (!p) return;
+                const unitPrice = Math.max(100, Number(p.price || 0));
+                const qty = Math.min(50, Math.max(1, parseInt(item.qty || 1, 10)));
+                const lineTotal = unitPrice * qty;
+                subtotal += lineTotal;
+                items.push({
+                    productId: p.id, name: p.name, category: p.category || 'Ferme', unit: p.unit || 'unité',
+                    status: p.status || 'En stock', image: p.image || '', price: unitPrice, qty, lineTotal
+                });
+            });
+
+            if (items.length === 0) {
+                showToast("Aucun article valide dans le panier");
+                return null;
+            }
+
+            const fee = getDeliveryFeeForText(loc);
+            const total = subtotal + fee;
+            const fullLocation = detail ? `${loc} — ${detail}` : loc;
+            const payerNumber = senderPhone || phone;
+            const paymentSummary = isMobilePrepay
+                ? `${payment} (Payé avant validation — Réf/N° : ${payerNumber})`
+                : payment;
+
+            return {
+                id: generateShortOrderRef(), date: formatNowDateTime(), client: name, phone, zone: loc,
+                locationDetail: detail || 'Non précisée', location: fullLocation, rawMethod: payment,
+                payment: paymentSummary, paymentRef: isMobilePrepay ? payerNumber : '',
+                isPrepaid: isMobilePrepay, items, subtotal, fee, total
+            };
+        }
+
+        function buildWhatsAppOrderUrl(order) {
+            const cleanWa = String(appSettings.waNumber || '2250595860581').replace(/\D/g, '') || '2250595860581';
+            const lines = [
+                `🔔 *NOUVELLE COMMANDE (${order.id}) — ${appSettings.brandName} ${appSettings.brandSubtitle}*`,
+                `📅 Date : ${order.date}`,
+                `👤 Client : ${order.client} (${order.phone})`,
+                `📍 Livraison : ${order.location}`,
+                `💳 Paiement : ${order.payment}`,
+                `🛒 *Articles :*`,
+                ...order.items.map(i => `• ${i.qty}x ${i.name} (${formatPrice(i.lineTotal)})`),
+                `Sous-total : ${formatPrice(order.subtotal)}`,
+                `Livraison : ${formatPrice(order.fee)}`,
+                `💰 *Total à payer : ${formatPrice(order.total)}*`
+            ];
+            return `https://wa.me/${cleanWa}?text=${encodeURIComponent(lines.join('\n'))}`;
+        }
+
+        function playNotificationChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(784, ctx.currentTime);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.35);
+            } catch (err) {}
+        }
+
+        function notifyAdminOfConfirmedOrder(order) {
+            unreadAdminOrdersCount += 1;
+            playNotificationChime();
+            updateAdminNotificationBanner();
+        }
+
+        function updateAdminNotificationBanner() {
+            const banner = document.getElementById('admin-order-alert-banner');
+            const titleEl = document.getElementById('admin-alert-title');
+            const subEl = document.getElementById('admin-alert-sub');
+            if (!banner) return;
+
+            if (unreadAdminOrdersCount > 0 && orderHistory.length > 0) {
+                const latest = orderHistory[0];
+                banner.classList.remove('hidden');
+                if (titleEl) {
+                    titleEl.textContent = unreadAdminOrdersCount === 1
+                        ? `Nouvelle commande ${latest.id} (${latest.client})`
+                        : `${unreadAdminOrdersCount} nouvelles commandes confirmées !`;
+                }
+                if (subEl) {
+                    subEl.textContent = `${formatPrice(latest.total)} • WhatsApp ${appSettings.phoneDisplay || '+225 05 95 86 05 81'}`;
+                }
+            } else {
+                banner.classList.add('hidden');
+            }
+            safeCreateIcons();
+        }
+
+        function acknowledgeAdminOrderNotifications() {
+            unreadAdminOrdersCount = 0;
+            updateAdminNotificationBanner();
+            showToast("Notifications marquées comme lues");
+        }
+
+        function submitOrderDirectly(e) {
+            e.preventDefault();
+            const order = buildOrderPayload();
+            if (!order) return;
+
+            if (order.isPrepaid) {
+                pendingPrepaidOrder = order;
+                document.getElementById('quick-order-form')?.classList.add('hidden');
+                const pendingCard = document.getElementById('order-pending-payment-card');
+                const titleEl = document.getElementById('pending-pay-title');
+                const amtEl = document.getElementById('pending-pay-amount');
+                const numEl = document.getElementById('pending-pay-farm-num');
+                const methodEl = document.getElementById('pending-pay-method');
+                const reopenLabelEl = document.getElementById('pending-reopen-btn-label');
+
+                if (titleEl) titleEl.textContent = `Finalisez le paiement via ${order.rawMethod}`;
+                if (amtEl) amtEl.textContent = formatPrice(order.total);
+                if (numEl) numEl.textContent = appSettings.phoneDisplay || '+225 05 95 86 05 81';
+                if (methodEl) methodEl.textContent = order.rawMethod;
+                if (reopenLabelEl) reopenLabelEl.textContent = `Rouvrir mon compte ${order.rawMethod}`;
+                if (pendingCard) pendingCard.classList.remove('hidden');
+
+                redirectToPaymentProviderAccount(order.rawMethod, order.total);
+                safeCreateIcons();
+                return;
+            }
+            completeValidatedOrder(order);
+        }
+
+        async function completeValidatedOrder(order) {
+            if (supabaseClient) {
+                try {
+                    const { data: verifiedOrder, error: rpcErr } = await supabaseClient.rpc('create_verified_order', {
+                        p_order_id: order.id,
+                        p_date_label: order.date,
+                        p_client_name: order.client,
+                        p_client_phone: order.phone,
+                        p_zone: order.zone,
+                        p_location_detail: order.locationDetail || '',
+                        p_payment_method: order.payment,
+                        p_items: order.items.map(i => ({ productId: i.productId, qty: i.qty }))
+                    });
+                    if (!rpcErr && verifiedOrder) {
+                        order.subtotal = Number(verifiedOrder.subtotal);
+                        order.fee = Number(verifiedOrder.delivery_fee);
+                        order.total = Number(verifiedOrder.total);
+                        if (Array.isArray(verifiedOrder.items) && verifiedOrder.items.length > 0) {
+                            order.items = verifiedOrder.items;
+                        }
+                    }
+                } catch (err) {}
+            }
+
+            orderHistory.unshift(order);
+            saveOrdersState();
+            notifyAdminOfConfirmedOrder(order);
+
+            orderCart = [];
+            updateCartBadges();
+            renderShop();
+
+            const form = document.getElementById('quick-order-form');
+            const card = document.getElementById('order-confirmation-card');
+            const text = document.getElementById('order-confirmation-text');
+            const receipt = document.getElementById('order-confirmation-receipt');
+            const waLink = document.getElementById('order-confirmed-wa-link');
+
+            if (form) form.classList.add('hidden');
+            if (card) card.classList.remove('hidden');
+            if (text) text.textContent = `Réf. ${order.id} • ${order.date}`;
+            if (receipt) {
+                const detailedItems = enrichOrderItemsMetadata(order.items);
+                const totalQty = detailedItems.reduce((s, x) => s + Number(x.qty || 0), 0);
+
+                const itemsSummaryHtml = detailedItems.map((i, idx) => `
+                    <div class="p-2 rounded-xl bg-ferme-card border border-ferme-border flex items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <img src="${escapeHTML(i.image)}" alt="${escapeHTML(i.name)}"
+                                 onerror="this.src='https://placehold.co/100x100/1F2620/5CD68D?text=NF'"
+                                 class="w-10 h-10 rounded-lg object-cover border border-ferme-border shrink-0">
+                            <div class="min-w-0">
+                                <p class="font-semibold text-white truncate">${idx + 1}. ${escapeHTML(i.name)}</p>
+                                <p class="text-[10px] text-stone-400 truncate">
+                                    #${escapeHTML(i.productId)} • ${i.qty} × ${formatPrice(i.price)} • ${escapeHTML(i.unit)}
+                                </p>
+                            </div>
+                        </div>
+                        <span class="font-bold text-ferme-badgeText shrink-0">${formatPrice(i.lineTotal)}</span>
+                    </div>
+                `).join('');
+
+                receipt.innerHTML = `
+                    <div class="p-3 rounded-xl bg-ferme-card/85 border border-ferme-border space-y-2 text-[11px]">
+                        <div class="flex items-center justify-between border-b border-ferme-border/70 pb-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-ferme-badgeText">Détails de la commande</span>
+                            <span class="text-[10px] text-stone-400">${escapeHTML(order.id)}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+                            <p class="text-stone-400">Client : <strong class="text-white">${escapeHTML(order.client)}</strong></p>
+                            <p class="text-stone-400">Tél : <strong class="text-white">${escapeHTML(order.phone)}</strong></p>
+                            <p class="text-stone-400 col-span-2">Lieu : <strong class="text-white">${escapeHTML(order.location)}</strong></p>
+                            <p class="text-stone-400 col-span-2">Paiement : <strong class="text-ferme-badgeText">${escapeHTML(order.payment)}</strong></p>
+                        </div>
+                        <div class="space-y-1.5 pt-1">
+                            <p class="text-[10px] font-semibold text-stone-300">Articles (${totalQty} unité${totalQty > 1 ? 's' : ''}) :</p>
+                            ${itemsSummaryHtml}
+                        </div>
+                        <div class="pt-2 border-t border-dashed border-ferme-border space-y-1 text-[11px]">
+                            <div class="flex justify-between">
+                                <span class="text-stone-400">Sous-total</span>
+                                <span class="font-semibold text-white">${formatPrice(order.subtotal)}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-stone-400">Livraison</span>
+                                <span class="font-semibold text-ferme-badgeText">${formatPrice(order.fee)}</span>
+                            </div>
+                            <div class="flex justify-between pt-1 border-t border-ferme-border text-xs">
+                                <span class="font-bold text-white">Total à payer</span>
+                                <span class="font-extrabold text-ferme-badgeText">${formatPrice(order.total)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            if (waLink) {
+                waLink.href = buildWhatsAppOrderUrl(order);
+                waLink.innerHTML = `<i data-lucide="message-circle" class="w-4 h-4"></i> Envoyer sur WhatsApp (${escapeHTML(appSettings.phoneDisplay || '0595860581')})`;
+            }
+            showToast(`Commande ${order.id} confirmée !`);
+            safeCreateIcons();
+        }
+
+        function sendOrderToWhatsApp() {
+            const order = buildOrderPayload();
+            if (!order) return;
+            orderHistory.unshift(order);
+            saveOrdersState();
+            notifyAdminOfConfirmedOrder(order);
+            const url = buildWhatsAppOrderUrl(order);
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function resetQuickOrderForm() {
+            pendingPrepaidOrder = null;
+            const senderInput = document.getElementById('order-payment-sender');
+            if (senderInput) senderInput.value = '';
+            document.getElementById('quick-order-form')?.classList.remove('hidden');
+            document.getElementById('order-pending-payment-card')?.classList.add('hidden');
+            document.getElementById('order-confirmation-card')?.classList.add('hidden');
+            syncPaymentSelectionUI();
+            renderOrderCart();
+        }
+
+        function applyClientProfileToUI() {
+            const nameInput = document.getElementById('client-profile-name');
+            const phoneInput = document.getElementById('client-profile-phone');
+            const locInput = document.getElementById('client-profile-location');
+            const detailInput = document.getElementById('client-profile-location-detail');
+            const saveBtn = document.getElementById('save-profile-btn');
+            const editAction = document.getElementById('edit-profile-action');
+            const headerLabel = document.getElementById('header-account-label');
+
+            if (nameInput) nameInput.value = clientProfile.name || '';
+            if (phoneInput) phoneInput.value = clientProfile.phone || '';
+            if (locInput) locInput.value = clientProfile.location || '';
+            if (detailInput) detailInput.value = clientProfile.locationDetail || '';
+
+            const hasSavedProfile = Boolean(clientProfile.name && clientProfile.phone);
+            [nameInput, phoneInput, locInput, detailInput].forEach(el => { if (el) el.disabled = hasSavedProfile; });
+            if (saveBtn) saveBtn.classList.toggle('hidden', hasSavedProfile);
+            if (editAction) editAction.classList.toggle('hidden', !hasSavedProfile);
+            if (headerLabel) headerLabel.textContent = hasSavedProfile ? clientProfile.name.split(' ')[0] : 'Compte';
+
+            const orderName = document.getElementById('order-client-name');
+            const orderPhone = document.getElementById('order-client-phone');
+            const orderLoc = document.getElementById('order-location-input');
+            const orderDetail = document.getElementById('order-location-detail');
+            if (orderName && !orderName.value && clientProfile.name) orderName.value = clientProfile.name;
+            if (orderPhone && !orderPhone.value && clientProfile.phone) orderPhone.value = clientProfile.phone;
+            if (orderLoc && !orderLoc.value && clientProfile.location) orderLoc.value = clientProfile.location;
+            if (orderDetail && !orderDetail.value && clientProfile.locationDetail) orderDetail.value = clientProfile.locationDetail;
+        }
+
+        function saveClientProfile(e) {
+            e.preventDefault();
+            const rawPhone = sanitizeInput(document.getElementById('client-profile-phone').value, 30);
+            const phoneCheck = validateCIPhone(rawPhone);
+            if (!phoneCheck.valid) {
+                showToast("Entrez un numéro CI valide à 10 chiffres (01, 05 ou 07...)");
+                return;
+            }
+            clientProfile = {
+                name: sanitizeInput(document.getElementById('client-profile-name').value, 80),
+                phone: phoneCheck.formatted,
+                location: sanitizeInput(document.getElementById('client-profile-location').value, 80),
+                locationDetail: sanitizeInput(document.getElementById('client-profile-location-detail').value, 120)
+            };
+            try { localStorage.setItem(STORAGE_KEY_CLIENT_PROFILE, JSON.stringify(clientProfile)); } catch (err) {}
+            applyClientProfileToUI();
+            updateOrderEstimate();
+            showToast("Profil enregistré");
+        }
+
+        function enableClientProfileEdit() {
+            ['client-profile-name', 'client-profile-phone', 'client-profile-location', 'client-profile-location-detail'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.disabled = false;
+            });
+            document.getElementById('save-profile-btn')?.classList.remove('hidden');
+            document.getElementById('edit-profile-action')?.classList.add('hidden');
+            document.getElementById('client-profile-name')?.focus();
+        }
+
+        function renderClientOrders() {
+            const container = document.getElementById('client-orders-list');
+            if (!container) return;
+            if (orderHistory.length === 0) {
+                container.innerHTML = `<p class="text-xs text-stone-400">Aucune commande passée pour le moment.</p>`;
+                return;
+            }
+            container.innerHTML = orderHistory.slice(0, 8).map(o => `
+                <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-white">${escapeHTML(o.id)}</span>
+                        <span class="text-xs font-bold text-ferme-badgeText">${formatPrice(o.total)}</span>
+                    </div>
+                    <p class="text-[11px] text-stone-400">${escapeHTML(o.date)} • ${escapeHTML(o.location)}</p>
+                    <p class="text-[11px] text-stone-300">${o.items.map(i => `${i.qty}x ${escapeHTML(i.name)}`).join(', ')} • <span class="text-ferme-badgeText">${escapeHTML(o.payment || '')}</span></p>
+                </div>
+            `).join('');
+        }
+
+        async function pushRemoteSettingsToSupabase() {
+            if (!supabaseClient || !supabaseAdminSession || !supabaseSchemaReady) return;
+            try {
+                await supabaseClient.from('app_settings').upsert({
+                    id: 1,
+                    brand_tagline: appSettings.brandTagline,
+                    brand_name: appSettings.brandName,
+                    brand_subtitle: appSettings.brandSubtitle,
+                    hero_badge: appSettings.heroBadge,
+                    hero_title: appSettings.heroTitle,
+                    hero_desc: appSettings.heroDesc,
+                    wa_number: appSettings.waNumber,
+                    phone_display: appSettings.phoneDisplay,
+                    contact_subtitle: appSettings.contactSubtitle,
+                    commune_fees: appSettings.communeFees
+                });
+            } catch (err) {}
+        }
+
+        function switchAdminSection(sec) {
+            const sectionMap = {
+                catalog: 'admin-sec-catalog',
+                appearance: 'admin-appearance-form',
+                delivery: 'admin-delivery-form',
+                contact: 'admin-contact-form'
+            };
+            Object.entries(sectionMap).forEach(([name, elId]) => {
+                const panel = document.getElementById(elId);
+                if (panel) panel.classList.toggle('hidden', name !== sec);
+            });
+            document.querySelectorAll('.admin-sub-btn').forEach(btn => {
+                const active = btn.getAttribute('data-admin-sec') === sec;
+                btn.className = active
+                    ? 'admin-sub-btn px-3 py-2 rounded-full bg-ferme-green text-white text-[11px] font-semibold shrink-0'
+                    : 'admin-sub-btn px-3 py-2 rounded-full bg-ferme-card border border-ferme-border text-stone-300 text-[11px] font-medium shrink-0';
+            });
+        }
+
+        function handleAdminLogoUpload(e) {
+            if (!isAdminUnlocked) return;
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+                showToast("Format image non autorisé");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const dataUrl = ev.target.result;
+                document.getElementById('set-logo-url').value = dataUrl;
+                applyLogoToUI(dataUrl);
+                showToast("Logo chargé — cliquez sur Appliquer");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function previewLogoFromUrl() {
+            const url = document.getElementById('set-logo-url')?.value || '';
+            applyLogoToUI(url || NATURAL_LOGO_IMAGE_SRC);
+        }
+
+        function clearManualLogoField() {
+            const inp = document.getElementById('set-logo-url');
+            if (inp) { inp.value = ''; inp.focus(); }
+            applyLogoToUI(NATURAL_LOGO_IMAGE_SRC);
+        }
+
+        function saveManualLogoOnly() {
+            if (!isAdminUnlocked) return;
+            const manualVal = (document.getElementById('set-logo-url')?.value || '').trim();
+            appSettings.logoUrl = manualVal || NATURAL_LOGO_IMAGE_SRC;
+            saveAppSettingsState();
+            applyLogoToUI(appSettings.logoUrl);
+            showToast("Logo enregistré manuellement");
+        }
+
+        function resetAdminLogoToDefault() {
+            if (!isAdminUnlocked) return;
+            const inp = document.getElementById('set-logo-url');
+            if (inp) inp.value = NATURAL_LOGO_IMAGE_SRC;
+            appSettings.logoUrl = NATURAL_LOGO_IMAGE_SRC;
+            saveAppSettingsState();
+            applyLogoToUI(NATURAL_LOGO_IMAGE_SRC);
+            showToast("Logo naturel restauré");
+        }
+
+        function populateAdminSettingsForms() {
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+            setVal('set-logo-url', appSettings.logoUrl || NATURAL_LOGO_IMAGE_SRC);
+            applyLogoToUI(appSettings.logoUrl);
+            setVal('set-brand-name', appSettings.brandName);
+            setVal('set-brand-subtitle', appSettings.brandSubtitle);
+            setVal('set-brand-tagline', appSettings.brandTagline);
+            setVal('set-hero-badge', appSettings.heroBadge);
+            setVal('set-hero-title', appSettings.heroTitle);
+            setVal('set-hero-desc', appSettings.heroDesc);
+
+            setVal('set-wa-number', appSettings.waNumber);
+            setVal('set-phone-display', appSettings.phoneDisplay);
+            setVal('set-contact-subtitle', appSettings.contactSubtitle);
+            setVal('set-q1-title', appSettings.q1Title);
+            setVal('set-q1-desc', appSettings.q1Desc);
+            setVal('set-q2-title', appSettings.q2Title);
+            setVal('set-q2-desc', appSettings.q2Desc);
+            setVal('set-admin-pin', '');
+
+            const feesContainer = document.getElementById('admin-communes-fees-list');
+            if (feesContainer) {
+                feesContainer.innerHTML = ABIDJAN_COMMUNES_DATA.map(c => {
+                    const currentFee = (appSettings.communeFees && typeof appSettings.communeFees[c.commune] === 'number')
+                        ? appSettings.communeFees[c.commune]
+                        : c.fee;
+                    return `
+                        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-ferme-bg border border-ferme-border">
+                            <span class="text-xs font-medium text-white">${escapeHTML(c.commune)}</span>
+                            <input type="number" min="0" step="100" data-commune-fee="${escapeHTML(c.commune)}" value="${currentFee}"
+                                   class="w-28 px-2.5 py-1.5 rounded-lg bg-ferme-card border border-ferme-border text-right text-xs font-bold text-ferme-badgeText">
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        async function saveAdminAppSettings(e) {
+            e.preventDefault();
+            if (!isAdminUnlocked) return;
+            const customLogo = document.getElementById('set-logo-url').value.trim();
+            appSettings.logoUrl = customLogo || NATURAL_LOGO_IMAGE_SRC;
+            appSettings.brandName = sanitizeInput(document.getElementById('set-brand-name').value, 30);
+            appSettings.brandSubtitle = sanitizeInput(document.getElementById('set-brand-subtitle').value, 30);
+            appSettings.brandTagline = sanitizeInput(document.getElementById('set-brand-tagline').value, 30);
+            appSettings.heroBadge = sanitizeInput(document.getElementById('set-hero-badge').value, 50);
+            appSettings.heroTitle = sanitizeInput(document.getElementById('set-hero-title').value, 90);
+            appSettings.heroDesc = sanitizeInput(document.getElementById('set-hero-desc').value, 300);
+            saveAppSettingsState();
+            await pushRemoteSettingsToSupabase();
+            applyAppSettingsToUI();
+            showToast("Logo et page d'accueil mis à jour");
+        }
+
+        async function saveAdminDeliveryFees(e) {
+            e.preventDefault();
+            if (!isAdminUnlocked) return;
+            const newFees = {};
+            document.querySelectorAll('[data-commune-fee]').forEach(inp => {
+                const commune = inp.getAttribute('data-commune-fee');
+                newFees[commune] = Math.max(0, Number(inp.value) || 0);
+            });
+            appSettings.communeFees = newFees;
+            saveAppSettingsState();
+            await pushRemoteSettingsToSupabase();
+            rebuildAbidjanSearchIndex();
+            updateOrderEstimate();
+            showToast("Tarifs des 13 communes mis à jour");
+        }
+
+        async function saveAdminContactAndSecurity(e) {
+            e.preventDefault();
+            if (!isAdminUnlocked) return;
+            appSettings.waNumber = sanitizeInput(document.getElementById('set-wa-number').value, 15).replace(/\D/g, '');
+            appSettings.phoneDisplay = sanitizeInput(document.getElementById('set-phone-display').value, 25);
+            appSettings.contactSubtitle = sanitizeInput(document.getElementById('set-contact-subtitle').value, 120);
+            appSettings.q1Title = sanitizeInput(document.getElementById('set-q1-title').value, 80);
+            appSettings.q1Desc = sanitizeInput(document.getElementById('set-q1-desc').value, 200);
+            appSettings.q2Title = sanitizeInput(document.getElementById('set-q2-title').value, 80);
+            appSettings.q2Desc = sanitizeInput(document.getElementById('set-q2-desc').value, 200);
+
+            const newPin = document.getElementById('set-admin-pin').value.trim();
+            if (newPin) {
+                if (!/^\d{4,8}$/.test(newPin)) {
+                    showToast("Le code PIN doit contenir entre 4 et 8 chiffres");
+                    return;
+                }
+                appSettings.adminPinHash = await hashAdminPin(newPin);
+                document.getElementById('set-admin-pin').value = '';
+            }
+
+            saveAppSettingsState();
+            await pushRemoteSettingsToSupabase();
+            applyAppSettingsToUI();
+            showToast("Paramètres et sécurité enregistrés");
+        }
+
+        function renderAdminDashboard() {
+            if (!isAdminUnlocked) return;
+            const usersEl = document.getElementById('admin-stat-users');
+            const visitsEl = document.getElementById('admin-stat-visits');
+            const ordersEl = document.getElementById('admin-stat-orders');
+            const prodsEl = document.getElementById('admin-stat-products');
+            const badgeEl = document.getElementById('admin-session-badge');
+
+            if (badgeEl) {
+                if (supabaseAdminSession && supabaseAdminSession.user && supabaseAdminSession.user.email) {
+                    badgeEl.textContent = `Serveur Supabase connecté : ${supabaseAdminSession.user.email}`;
+                } else {
+                    badgeEl.textContent = supabaseSchemaReady ? 'Mode Supabase actif' : 'Mode local actif';
+                }
+            }
+
+            if (usersEl) usersEl.textContent = (appAnalytics.visitors || []).length || 1;
+            if (visitsEl) visitsEl.textContent = appAnalytics.totalVisits || 1;
+            if (ordersEl) ordersEl.textContent = orderHistory.length;
+            if (prodsEl) prodsEl.textContent = products.length;
+
+            updateAdminNotificationBanner();
+            populateAdminSettingsForms();
+            renderAdminProductsGrid();
+            renderAdminOrdersList();
+            safeCreateIcons();
+        }
+
+        function renderAdminProductsGrid() {
+            const grid = document.getElementById('admin-products-grid');
+            if (!grid) return;
+
+            grid.innerHTML = products.map(p => `
+                <div class="p-2.5 rounded-2xl bg-ferme-card border border-ferme-border flex flex-col justify-between gap-2">
+                    <div>
+                        <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}"
+                             onerror="this.src='https://placehold.co/300x200/1F2620/5CD68D?text=Produit'"
+                             class="w-full h-24 rounded-xl object-cover border border-ferme-border mb-2">
+                        <span class="inline-block px-2 py-0.5 rounded-full bg-ferme-badgeBg text-ferme-badgeText text-[9px] font-semibold">${escapeHTML(p.status)}</span>
+                        <h4 class="text-xs font-semibold text-white line-clamp-2 mt-1">${escapeHTML(p.name)}</h4>
+                        <p class="text-xs font-bold text-ferme-badgeText mt-0.5">${formatPrice(p.price)}</p>
+                        <p class="text-[10px] text-stone-400 mt-1">Ajouté : ${escapeHTML(p.addedAt || 'Catalogue initial')}</p>
+                    </div>
+                    <div class="flex gap-1.5 pt-1.5 border-t border-ferme-border">
+                        <button type="button" onclick="editAdminProduct(${p.id})"
+                                class="flex-1 py-1.5 rounded-full bg-ferme-bg border border-ferme-border text-[10px] font-semibold text-white hover:border-ferme-green">
+                            Modifier
+                        </button>
+                        <button type="button" onclick="deleteAdminProduct(${p.id})"
+                                class="px-2.5 py-1.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-[10px] font-semibold text-rose-300">
+                            Suppr.
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleAdminImageUpload(e) {
+            if (!isAdminUnlocked) return;
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+                showToast("Format image non autorisé");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                document.getElementById('admin-prod-image').value = ev.target.result;
+                showToast("Photo chargée");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function saveAdminProduct(e) {
+            e.preventDefault();
+            if (!isAdminUnlocked) return;
+            const idVal = document.getElementById('admin-prod-id').value;
+            const name = sanitizeInput(document.getElementById('admin-prod-name').value, 80);
+            const category = document.getElementById('admin-prod-category').value;
+            const price = Math.max(100, Math.min(1000000, Number(document.getElementById('admin-prod-price').value)));
+            const unit = sanitizeInput(document.getElementById('admin-prod-unit').value, 40);
+            const status = document.getElementById('admin-prod-status').value;
+            const image = document.getElementById('admin-prod-image').value.trim() || 'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=900&q=80';
+            const desc = sanitizeInput(document.getElementById('admin-prod-desc').value, 250);
+
+            if (idVal) {
+                const numId = Number(idVal);
+                const idx = products.findIndex(p => p.id === numId);
+                if (idx !== -1) {
+                    products[idx] = { ...products[idx], name, category, price, unit, status, image, desc };
+                    if (supabaseClient && supabaseAdminSession && supabaseSchemaReady) {
+                        try {
+                            await supabaseClient.from('products').update({
+                                name, category, price, unit, status, image, description: desc
+                            }).eq('id', numId);
+                        } catch (err) {}
+                    }
+                }
+                showToast("Produit mis à jour");
+            } else {
+                const newId = Date.now();
+                const addedAt = formatNowDateTime();
+                products.unshift({ id: newId, name, category, price, unit, status, desc, image, addedAt, visible: true });
+                if (supabaseClient && supabaseAdminSession && supabaseSchemaReady) {
+                    try {
+                        const { data: inserted } = await supabaseClient.from('products').insert({
+                            name, category, price, unit, status, image, description: desc, visible: true, added_at: addedAt
+                        }).select().single();
+                        if (inserted && inserted.id) products[0].id = inserted.id;
+                    } catch (err) {}
+                }
+                showToast("Produit ajouté au catalogue");
+            }
+
+            saveProductsState();
+            resetAdminProductForm();
+            renderHomeGrowthAndFeatured();
+            renderShop();
+            renderAdminDashboard();
+        }
+
+        function editAdminProduct(id) {
+            if (!isAdminUnlocked) return;
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('admin-form-title').textContent = 'Modifier le produit';
+            document.getElementById('admin-cancel-edit-btn').classList.remove('hidden');
+            document.getElementById('admin-prod-id').value = p.id;
+            document.getElementById('admin-prod-name').value = p.name;
+            document.getElementById('admin-prod-category').value = p.category;
+            document.getElementById('admin-prod-price').value = p.price;
+            document.getElementById('admin-prod-unit').value = p.unit;
+            document.getElementById('admin-prod-status').value = p.status;
+            document.getElementById('admin-prod-image').value = p.image;
+            document.getElementById('admin-prod-desc').value = p.desc || '';
+            document.getElementById('admin-product-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function deleteAdminProduct(id) {
+            if (!isAdminUnlocked) return;
+            products = products.filter(p => p.id !== id);
+            if (supabaseClient && supabaseAdminSession && supabaseSchemaReady) {
+                try { await supabaseClient.from('products').delete().eq('id', id); } catch (err) {}
+            }
+            saveProductsState();
+            renderHomeGrowthAndFeatured();
+            renderShop();
+            renderAdminDashboard();
+            showToast("Produit supprimé");
+        }
+
+        function resetAdminProductForm() {
+            document.getElementById('admin-product-form').reset();
+            document.getElementById('admin-prod-id').value = '';
+            document.getElementById('admin-form-title').textContent = 'Ajouter un produit';
+            document.getElementById('admin-cancel-edit-btn').classList.add('hidden');
+        }
+
+        function renderAdminOrdersList() {
+            const list = document.getElementById('admin-orders-list');
+            if (!list) return;
+            if (orderHistory.length === 0) {
+                list.innerHTML = `<p class="text-xs text-stone-400">Aucune commande récente enregistrée.</p>`;
+                return;
+            }
+            list.innerHTML = orderHistory.map((o, idx) => {
+                const isNew = idx < unreadAdminOrdersCount;
+                const waUrl = buildWhatsAppOrderUrl(o);
+                const detailedItems = enrichOrderItemsMetadata(o.items);
+
+                const itemsCardsHtml = detailedItems.map(item => `
+                    <div class="p-2 rounded-xl bg-ferme-bg border border-ferme-border/90 flex items-start gap-2.5">
+                        <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}"
+                             onerror="this.src='https://placehold.co/100x100/1F2620/5CD68D?text=NF'"
+                             class="w-12 h-12 rounded-lg object-cover border border-ferme-border shrink-0">
+                        <div class="flex-1 min-w-0 space-y-0.5">
+                            <div class="flex items-center justify-between gap-1.5">
+                                <p class="text-[11px] font-bold text-white truncate">${escapeHTML(item.name)}</p>
+                                <span class="text-[11px] font-extrabold text-ferme-badgeText shrink-0">${formatPrice(item.lineTotal)}</span>
+                            </div>
+                            <p class="text-[10px] text-stone-300">
+                                Réf. <strong class="text-amber-300">#${escapeHTML(item.productId)}</strong> • Qté : <strong class="text-white">${item.qty}</strong> • PU : <strong class="text-white">${formatPrice(item.price)}</strong>
+                            </p>
+                            <div class="flex items-center justify-between gap-2 pt-0.5">
+                                <span class="text-[10px] text-stone-400 truncate">
+                                    ${escapeHTML(item.category)} • ${escapeHTML(item.unit)} • <span class="text-ferme-badgeText">${escapeHTML(item.status)}</span>
+                                </span>
+                                <button type="button" onclick="locateProductInAdmin('${escapeHTML(item.productId)}')"
+                                        class="px-2 py-0.5 rounded-full bg-ferme-card border border-ferme-green/50 text-[9px] font-semibold text-ferme-badgeText hover:bg-ferme-green hover:text-white transition shrink-0">
+                                    Retrouver
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="p-3.5 rounded-2xl bg-ferme-card border ${isNew ? 'border-ferme-green' : 'border-ferme-border'} space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <p class="text-xs font-bold text-white truncate">${escapeHTML(o.client)} • ${escapeHTML(o.id)}</p>
+                                    ${isNew ? '<span class="px-2 py-0.5 rounded-full bg-ferme-badgeBg text-ferme-badgeText text-[9px] font-bold shrink-0">Nouveau</span>' : ''}
+                                </div>
+                                <p class="text-[11px] text-stone-400 truncate">${escapeHTML(o.date)} • ${escapeHTML(o.location)}</p>
+                                <p class="text-xs font-bold text-ferme-badgeText mt-0.5">Total : ${formatPrice(o.total)} • ${escapeHTML(o.payment || '')}</p>
+                            </div>
+                            <div class="flex flex-col gap-1.5 shrink-0">
+                                <button type="button" onclick="openOrderDetailsModal(${idx})"
+                                        class="px-3 py-1.5 rounded-full bg-ferme-badgeBg text-ferme-badgeText text-[10px] font-bold">
+                                    Voir infos
+                                </button>
+                                <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                                   class="px-3 py-1.5 rounded-full bg-[#25D366]/20 border border-[#25D366]/50 text-[#5CD68D] text-[10px] font-bold text-center">
+                                    WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5 pt-1 border-t border-ferme-border/70">
+                            <p class="text-[10px] font-semibold uppercase tracking-wider text-stone-400">
+                                Produits commandés (${detailedItems.reduce((s, x) => s + x.qty, 0)})
+                            </p>
+                            ${itemsCardsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openOrderDetailsModal(idx) {
+            if (!isAdminUnlocked) return;
+            const o = orderHistory[idx];
+            if (!o) return;
+            const detailedItems = enrichOrderItemsMetadata(o.items);
+            const body = document.getElementById('order-details-body');
+            if (body) {
+                body.innerHTML = `
+                    <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border space-y-1">
+                        <p><strong class="text-white">Référence :</strong> ${escapeHTML(o.id)}</p>
+                        <p><strong class="text-white">Date &amp; Heure :</strong> ${escapeHTML(o.date)}</p>
+                        <p><strong class="text-white">Client :</strong> ${escapeHTML(o.client)}</p>
+                        <p><strong class="text-white">Téléphone :</strong> ${escapeHTML(o.phone)}</p>
+                        <p><strong class="text-white">Lieu de livraison :</strong> ${escapeHTML(o.location)}</p>
+                        <p><strong class="text-white">Paiement :</strong> ${escapeHTML(o.payment)}</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border space-y-2">
+                        <p class="font-bold text-white">Articles commandés (identification complète) :</p>
+                        ${detailedItems.map(i => `
+                            <div class="p-2 rounded-xl bg-ferme-card border border-ferme-border flex items-start gap-2.5">
+                                <img src="${escapeHTML(i.image)}" alt="${escapeHTML(i.name)}"
+                                     onerror="this.src='https://placehold.co/100x100/1F2620/5CD68D?text=NF'"
+                                     class="w-12 h-12 rounded-lg object-cover border border-ferme-border shrink-0">
+                                <div class="flex-1 min-w-0 space-y-0.5 text-[11px]">
+                                    <p class="font-bold text-white">${escapeHTML(i.name)}</p>
+                                    <p class="text-stone-300">ID produit : <strong class="text-amber-300">#${escapeHTML(i.productId)}</strong> • Catégorie : <strong class="text-white">${escapeHTML(i.category)}</strong></p>
+                                    <p class="text-stone-300">Format : <strong class="text-white">${escapeHTML(i.unit)}</strong> • Statut : <strong class="text-ferme-badgeText">${escapeHTML(i.status)}</strong></p>
+                                    <p class="text-stone-300">Quantité : <strong class="text-white">${i.qty}</strong> × ${formatPrice(i.price)} = <strong class="text-ferme-badgeText">${formatPrice(i.lineTotal)}</strong></p>
+                                    <button type="button" onclick="locateProductInAdmin('${escapeHTML(i.productId)}')"
+                                            class="mt-1 px-2.5 py-1 rounded-full bg-ferme-badgeBg text-ferme-badgeText text-[10px] font-bold">
+                                        Retrouver ce produit dans le catalogue
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                        <div class="pt-2 border-t border-ferme-border space-y-1">
+                            <p>Sous-total : <strong class="text-white">${formatPrice(o.subtotal)}</strong></p>
+                            <p>Livraison : <strong class="text-white">${formatPrice(o.fee)}</strong></p>
+                            <p class="text-sm text-ferme-badgeText font-bold">Total : ${formatPrice(o.total)}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            document.getElementById('order-details-modal')?.classList.remove('hidden');
+        }
+
+        function closeOrderDetailsModal() {
+            document.getElementById('order-details-modal')?.classList.add('hidden');
+        }
+
+        async function initApp() {
+            trackAppVisitor();
+            loadState();
+            await syncSupabaseStateOnLoad();
+            applyAppSettingsToUI();
+            applyClientProfileToUI();
+            updateCartBadges();
+            renderHomeGrowthAndFeatured();
+            renderShop();
+            populateOrderSelect();
+            renderOrderCart();
+            syncPaymentSelectionUI();
+            safeCreateIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
