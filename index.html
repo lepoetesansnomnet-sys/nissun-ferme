@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+revoir<!DOCTYPE html>
 <html lang="fr" class="dark">
 <head>
     <meta charset="UTF-8">
@@ -93,7 +93,11 @@
 
             <!-- ================= ONGLET 1 : ACCUEIL ================= -->
             <section id="tab-home" class="flex-1 px-5 pt-5 pb-6 flex flex-col justify-between space-y-6">
-                <div id="home-brand-trigger" onclick="handleBrandTap()" class="text-center pt-1 pb-1 cursor-pointer select-none space-y-1.5">
+                <div id="home-brand-trigger" onclick="handleBrandTap()" class="text-center pt-1 pb-1 cursor-pointer select-none space-y-2">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-[#242D2C] border-2 border-[#E7B643]/60 shadow-lg overflow-hidden flex items-center justify-center">
+                        <img id="home-brand-logo-img" src="WhatsApp Image 2026-11-28 at 16.22.16.jpeg" alt="Logo NISSUN FERME"
+                             class="w-full h-full object-cover">
+                    </div>
                     <p id="ui-brand-tagline" class="text-[11px] font-semibold tracking-[0.34em] text-ferme-badgeText uppercase">
                         BIO &nbsp;•&nbsp; NATURE
                     </p>
@@ -185,6 +189,21 @@
                         <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
                         Panier (<span id="shop-cart-count">0</span>)
                     </button>
+                </div>
+
+                <!-- Bandeau Offres & Livraison Offerte en haut de la Boutique -->
+                <div id="shop-promo-strip" class="p-3 rounded-2xl bg-ferme-badgeBg/75 border border-ferme-green/50 flex items-start gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-ferme-green text-white flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="tag" class="w-4 h-4"></i>
+                    </div>
+                    <div class="min-w-0 flex-1 space-y-0.5">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span id="shop-promo-period-tag" class="px-2 py-0.5 rounded-full bg-ferme-green text-white text-[9px] font-bold uppercase tracking-wider">Offre de la semaine</span>
+                            <span id="shop-free-delivery-tag" class="text-[11px] font-bold text-amber-300">Livraison OFFERTE dès 20 000 FCFA</span>
+                        </div>
+                        <p id="shop-promo-title-text" class="text-xs font-semibold text-white">Pack Découverte Fermier &amp; Livraison Offerte dès 20 000 FCFA</p>
+                        <p id="shop-promo-desc-text" class="text-[11px] text-stone-300 leading-snug">Commandez nos volailles naturelles et profitez de la livraison offerte dès le seuil atteint.</p>
+                    </div>
                 </div>
 
                 <div class="space-y-2.5">
@@ -352,7 +371,18 @@
                         </div>
                     </div>
 
-                    <div id="order-estimate-row" class="hidden p-4 rounded-3xl bg-ferme-badgeBg/50 border border-ferme-green/40 space-y-2">
+                    <div id="order-estimate-row" class="hidden p-4 rounded-3xl bg-ferme-badgeBg/50 border border-ferme-green/40 space-y-2.5">
+                        <!-- Barre de progression Livraison Offerte -->
+                        <div id="free-delivery-progress-box" class="p-2.5 rounded-2xl bg-ferme-bg/85 border border-ferme-border space-y-1.5">
+                            <div class="flex items-center justify-between gap-2 text-[11px]">
+                                <span id="free-delivery-status-text" class="font-semibold text-amber-300">Plus que 20 000 FCFA pour la livraison OFFERTE</span>
+                                <span id="free-delivery-percent-text" class="font-bold text-ferme-badgeText">0 %</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-ferme-card overflow-hidden">
+                                <div id="free-delivery-progress-bar" class="h-full bg-ferme-green transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+
                         <div class="flex justify-between text-xs text-stone-300">
                             <span>Sous-total produits</span>
                             <span id="order-subtotal-display" class="font-bold text-white">0 FCFA</span>
@@ -624,6 +654,10 @@
                             class="admin-sub-btn px-3 py-2 rounded-full bg-ferme-green text-white text-[11px] font-semibold shrink-0">
                         Catalogue &amp; Commandes
                     </button>
+                    <button type="button" onclick="switchAdminSection('promos')" data-admin-sec="promos"
+                            class="admin-sub-btn px-3 py-2 rounded-full bg-ferme-card border border-ferme-border text-stone-300 text-[11px] font-medium shrink-0">
+                        Offres &amp; Livraison gratuite
+                    </button>
                     <button type="button" onclick="switchAdminSection('appearance')" data-admin-sec="appearance"
                             class="admin-sub-btn px-3 py-2 rounded-full bg-ferme-card border border-ferme-border text-stone-300 text-[11px] font-medium shrink-0">
                         Logo &amp; Accueil
@@ -641,7 +675,7 @@
                 <div id="admin-sec-catalog" class="space-y-4">
                     <div class="grid grid-cols-2 gap-3">
                         <div class="p-3.5 rounded-2xl bg-ferme-card border border-ferme-border">
-                            <p class="text-[11px] text-stone-400">Utilisateurs uniques</p>
+                            <p class="text-[11px] text-stone-400">Visiteurs uniques (en direct)</p>
                             <p id="admin-stat-users" class="text-xl font-extrabold text-ferme-badgeText mt-1">1</p>
                             <p class="text-[10px] text-stone-500 mt-0.5">Visites totales : <span id="admin-stat-visits">1</span></p>
                         </div>
@@ -731,6 +765,63 @@
                         <div id="admin-orders-list" class="space-y-2"></div>
                     </div>
                 </div>
+
+                <!-- Section Admin : Offres du jour / semaine / mois & Seuil de livraison offerte -->
+                <form id="admin-promos-form" onsubmit="saveAdminPromoSettings(event)" class="hidden p-4 rounded-3xl bg-ferme-card border border-ferme-border space-y-3.5">
+                    <div>
+                        <h3 class="text-sm font-bold text-white">Offres du jour, de la semaine ou du mois</h3>
+                        <p class="text-[11px] text-stone-400">Publiez ici vos promotions visibles par tous vos clients sur l'Accueil et dans la Boutique.</p>
+                    </div>
+
+                    <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border space-y-3">
+                        <label class="flex items-center justify-between cursor-pointer">
+                            <span class="text-xs font-semibold text-white">Afficher l'offre spéciale aux clients</span>
+                            <input type="checkbox" id="set-promo-enabled" checked class="w-4 h-4 accent-[#2E9E5B]">
+                        </label>
+
+                        <div>
+                            <label for="set-promo-period" class="block text-xs font-medium text-stone-300 mb-1">Période de l'offre</label>
+                            <select id="set-promo-period" class="w-full px-3 py-2 rounded-xl bg-ferme-card border border-ferme-border text-xs text-white">
+                                <option value="Offre du jour">Offre du jour</option>
+                                <option value="Offre de la semaine">Offre de la semaine</option>
+                                <option value="Offre du mois">Offre du mois</option>
+                                <option value="Offre spéciale week-end">Offre spéciale week-end</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="set-promo-title" class="block text-xs font-medium text-stone-300 mb-1">Titre de l'offre</label>
+                            <input type="text" id="set-promo-title" maxlength="90" required placeholder="Ex. Pack 2 Poulets locaux à 10 500 FCFA"
+                                   class="w-full px-3 py-2 rounded-xl bg-ferme-card border border-ferme-border text-xs text-white focus:outline-none focus:border-ferme-green">
+                        </div>
+
+                        <div>
+                            <label for="set-promo-desc" class="block text-xs font-medium text-stone-300 mb-1">Détails / Conditions de l'offre</label>
+                            <textarea id="set-promo-desc" rows="2" maxlength="220" placeholder="Ex. Valable jusqu'à dimanche soir sur toute commande..."
+                                      class="w-full px-3 py-2 rounded-xl bg-ferme-card border border-ferme-border text-xs text-white focus:outline-none focus:border-ferme-green"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border space-y-2.5">
+                        <label class="flex items-center justify-between cursor-pointer">
+                            <span class="text-xs font-semibold text-white">Activer la livraison offerte dès un montant</span>
+                            <input type="checkbox" id="set-free-delivery-enabled" checked class="w-4 h-4 accent-[#2E9E5B]">
+                        </label>
+
+                        <div>
+                            <label for="set-free-delivery-threshold" class="block text-xs font-medium text-stone-300 mb-1">
+                                Montant minimum d'achat (FCFA) pour livraison gratuite
+                            </label>
+                            <input type="number" id="set-free-delivery-threshold" min="5000" max="500000" step="500" value="20000"
+                                   class="w-full px-3 py-2 rounded-xl bg-ferme-card border border-ferme-border text-xs font-bold text-ferme-badgeText focus:outline-none focus:border-ferme-green">
+                            <p class="text-[10px] text-stone-400 mt-1">Ex. 20 000 FCFA : la livraison passe automatiquement à 0 FCFA dans le panier du client.</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-full bg-ferme-green text-white font-bold text-xs">
+                        Publier l'offre &amp; sauvegarder
+                    </button>
+                </form>
 
                 <form id="admin-appearance-form" onsubmit="saveAdminAppSettings(event)" class="hidden p-4 rounded-3xl bg-ferme-card border border-ferme-border space-y-3">
                     <h3 class="text-sm font-bold text-white">Logo &amp; Écran d'Accueil</h3>
@@ -847,10 +938,9 @@
                     </div>
 
                     <div class="pt-2 border-t border-ferme-border">
-                        <label class="block text-xs font-medium text-amber-300 mb-1">Nouveau Code PIN Administrateur (mode local de secours, 4 à 8 chiffres)</label>
+                        <label class="block text-xs font-medium text-amber-300 mb-1">Nouveau Code PIN Administrateur (4 à 8 chiffres)</label>
                         <input type="password" id="set-admin-pin" inputmode="numeric" minlength="4" maxlength="8" placeholder="Laisser vide pour garder l'actuel"
                                class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-amber-500/40 text-xs font-bold tracking-widest text-white">
-                        <p class="text-[10px] text-stone-400 mt-1">En mode Supabase actif, l'accès Admin utilise votre compte Email + Mot de passe Supabase Auth.</p>
                     </div>
 
                     <button type="submit" class="w-full py-3 rounded-full bg-ferme-green text-white font-bold text-xs">
@@ -933,16 +1023,7 @@
                     </button>
                 </div>
 
-                <div id="admin-supabase-auth-fields" class="space-y-2.5">
-                    <p class="text-[11px] text-stone-400">Connectez-vous avec votre compte Administrateur Supabase.</p>
-                    <input type="email" id="admin-auth-email" autocomplete="username" placeholder="Email Admin (ex. vous@gmail.com)"
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white placeholder-stone-500 focus:outline-none focus:border-ferme-green">
-                    <input type="password" id="admin-auth-password" autocomplete="current-password" placeholder="Mot de passe Admin"
-                           onkeydown="if(event.key==='Enter'){event.preventDefault();verifyAdminPin();}"
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white placeholder-stone-500 focus:outline-none focus:border-ferme-green">
-                </div>
-
-                <div id="admin-local-pin-fields" class="hidden space-y-2">
+                <div id="admin-local-pin-fields" class="space-y-2">
                     <p class="text-xs text-stone-400">Saisissez votre code PIN personnel pour gérer la ferme.</p>
                     <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="8" placeholder="Code PIN"
                            onkeydown="if(event.key==='Enter'){event.preventDefault();verifyAdminPin();}"
@@ -989,6 +1070,7 @@
         let supabaseClient = null;
         let supabaseAdminSession = null;
         let supabaseSchemaReady = false;
+        let remoteVisitorStats = null;
 
         function initSupabaseClient() {
             try {
@@ -1002,6 +1084,61 @@
             }
         }
 
+        function getOrCreateDeviceId() {
+            let deviceId = '';
+            try {
+                deviceId = localStorage.getItem('nissun_device_id') || '';
+                if (!deviceId) {
+                    deviceId = 'user_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+                    localStorage.setItem('nissun_device_id', deviceId);
+                }
+            } catch (e) {
+                deviceId = 'user_anon_' + Math.random().toString(36).slice(2, 10);
+            }
+            return deviceId;
+        }
+
+        async function syncRemoteVisitCounter() {
+            initSupabaseClient();
+            if (!supabaseClient) return;
+            try {
+                const deviceId = getOrCreateDeviceId();
+                const { data, error } = await supabaseClient.rpc('record_site_visit', {
+                    p_device_id: deviceId
+                });
+                if (!error && data) {
+                    remoteVisitorStats = {
+                        uniqueVisitors: Number(data.unique_visitors || 1),
+                        totalVisits: Number(data.total_visits || 1)
+                    };
+                    if (isAdminUnlocked) {
+                        const usersEl = document.getElementById('admin-stat-users');
+                        const visitsEl = document.getElementById('admin-stat-visits');
+                        if (usersEl) usersEl.textContent = remoteVisitorStats.uniqueVisitors;
+                        if (visitsEl) visitsEl.textContent = remoteVisitorStats.totalVisits;
+                    }
+                }
+            } catch (err) {}
+        }
+
+        async function refreshRemoteVisitorStatsForAdmin() {
+            initSupabaseClient();
+            if (!supabaseClient) return;
+            try {
+                const { data, error } = await supabaseClient.rpc('get_site_visit_stats');
+                if (!error && data) {
+                    remoteVisitorStats = {
+                        uniqueVisitors: Number(data.unique_visitors || 1),
+                        totalVisits: Number(data.total_visits || 1)
+                    };
+                    const usersEl = document.getElementById('admin-stat-users');
+                    const visitsEl = document.getElementById('admin-stat-visits');
+                    if (usersEl) usersEl.textContent = remoteVisitorStats.uniqueVisitors;
+                    if (visitsEl) visitsEl.textContent = remoteVisitorStats.totalVisits;
+                }
+            } catch (err) {}
+        }
+
         async function syncSupabaseStateOnLoad() {
             initSupabaseClient();
             if (!supabaseClient) return;
@@ -1013,87 +1150,10 @@
                     resetAdminIdleTimer();
                     document.getElementById('admin-shortcut-btn')?.classList.remove('hidden');
                 }
-
-                const { data: remoteSettings, error: setErr } = await supabaseClient
-                    .from('app_settings')
-                    .select('*')
-                    .eq('id', 1)
-                    .maybeSingle();
-
-                if (!setErr) {
-                    supabaseSchemaReady = true;
-                    if (remoteSettings) {
-                        appSettings = {
-                            ...appSettings,
-                            brandTagline: remoteSettings.brand_tagline || appSettings.brandTagline,
-                            brandName: remoteSettings.brand_name || appSettings.brandName,
-                            brandSubtitle: remoteSettings.brand_subtitle || appSettings.brandSubtitle,
-                            heroBadge: remoteSettings.hero_badge || appSettings.heroBadge,
-                            heroTitle: remoteSettings.hero_title || appSettings.heroTitle,
-                            heroDesc: remoteSettings.hero_desc || appSettings.heroDesc,
-                            waNumber: remoteSettings.wa_number || appSettings.waNumber,
-                            phoneDisplay: remoteSettings.phone_display || appSettings.phoneDisplay,
-                            contactSubtitle: remoteSettings.contact_subtitle || appSettings.contactSubtitle,
-                            communeFees: (remoteSettings.commune_fees && typeof remoteSettings.commune_fees === 'object')
-                                ? { ...DEFAULT_COMMUNE_FEES, ...remoteSettings.commune_fees }
-                                : appSettings.communeFees
-                        };
-                        saveAppSettingsState();
-                        rebuildAbidjanSearchIndex();
-                    }
-                }
-
-                const { data: remoteProducts, error: prodErr } = await supabaseClient
-                    .from('products')
-                    .select('*')
-                    .order('id', { ascending: true });
-
-                if (!prodErr && Array.isArray(remoteProducts)) {
-                    supabaseSchemaReady = true;
-                    if (remoteProducts.length > 0) {
-                        products = remoteProducts.map(r => ({
-                            id: r.id,
-                            name: r.name,
-                            category: r.category,
-                            price: Number(r.price),
-                            unit: r.unit,
-                            status: r.status,
-                            desc: r.description || '',
-                            image: r.image || '',
-                            visible: r.visible !== false,
-                            addedAt: r.added_at || 'Supabase'
-                        }));
-                        saveProductsState();
-                    }
-                }
-
-                if (supabaseAdminSession) {
-                    const { data: remoteOrders, error: ordErr } = await supabaseClient
-                        .from('orders')
-                        .select('*')
-                        .order('created_at', { ascending: false });
-
-                    if (!ordErr && Array.isArray(remoteOrders)) {
-                        orderHistory = remoteOrders.map(o => ({
-                            id: o.id,
-                            date: o.date_label,
-                            client: o.client_name,
-                            phone: o.client_phone,
-                            zone: o.zone,
-                            locationDetail: o.location_detail || '',
-                            location: o.full_location,
-                            payment: o.payment_method,
-                            items: Array.isArray(o.items) ? o.items : [],
-                            subtotal: Number(o.subtotal),
-                            fee: Number(o.delivery_fee),
-                            total: Number(o.total)
-                        }));
-                        saveOrdersState();
-                    }
-                }
             } catch (err) {
-                // Mode local conservé si le script SQL n'a pas encore été exécuté
+                supabaseAdminSession = null;
             }
+            await syncRemoteVisitCounter();
         }
 
         const NATURAL_LOGO_IMAGE_SRC = 'WhatsApp Image 2026-11-28 at 16.22.16.jpeg';
@@ -1157,6 +1217,12 @@
             q1Desc: 'Croissance lente, alimentation naturelle aux céréales et fourrage frais.',
             q2Title: "Partenaires & Restaurants d'Abidjan",
             q2Desc: 'Approvisionnement régulier à Anyama, Cocody, Riviera, Marcory et Yopougon.',
+            promoEnabled: true,
+            promoPeriod: 'Offre de la semaine',
+            promoTitle: 'Pack Découverte Fermier & Livraison Offerte dès 20 000 FCFA',
+            promoDesc: "Profitez de nos volailles élevées naturellement sans additifs et bénéficiez de la livraison gratuite dans tout Abidjan dès 20 000 FCFA d'achat.",
+            freeDeliveryEnabled: true,
+            freeDeliveryThreshold: 20000,
             adminPinHash: '',
             communeFees: { ...DEFAULT_COMMUNE_FEES }
         };
@@ -1605,6 +1671,19 @@
             return partial ? partial.fee : 1500;
         }
 
+        function calculateEffectiveDeliveryFee(subtotal, locText) {
+            const cleanLoc = String(locText || '').trim();
+            if (!cleanLoc) return { baseFee: 0, finalFee: 0, isFree: false };
+            const baseFee = getDeliveryFeeForText(cleanLoc);
+            const threshold = Math.max(1000, Number(appSettings.freeDeliveryThreshold || 20000));
+            const isFree = Boolean(appSettings.freeDeliveryEnabled) && Number(subtotal || 0) >= threshold;
+            return {
+                baseFee,
+                finalFee: isFree ? 0 : baseFee,
+                isFree
+            };
+        }
+
         function showAbidjanSuggestions(target) {
             const inputId = target === 'profile' ? 'client-profile-location' : 'order-location-input';
             const boxId = target === 'profile' ? 'profile-location-suggestions' : 'order-location-suggestions';
@@ -1675,11 +1754,7 @@
             try {
                 const raw = localStorage.getItem(STORAGE_KEY_ANALYTICS);
                 if (raw) appAnalytics = JSON.parse(raw);
-                let deviceId = localStorage.getItem('nissun_device_id');
-                if (!deviceId) {
-                    deviceId = 'user_' + Math.random().toString(36).slice(2, 10);
-                    localStorage.setItem('nissun_device_id', deviceId);
-                }
+                const deviceId = getOrCreateDeviceId();
                 if (!Array.isArray(appAnalytics.visitors)) appAnalytics.visitors = [];
                 if (!appAnalytics.visitors.includes(deviceId)) appAnalytics.visitors.push(deviceId);
                 appAnalytics.totalVisits = (appAnalytics.totalVisits || 0) + 1;
@@ -1724,7 +1799,7 @@
 
         function applyLogoToUI(logoUrl) {
             const finalUrl = String(logoUrl || '').trim() || NATURAL_LOGO_IMAGE_SRC;
-            ['top-brand-logo-img', 'admin-logo-preview', 'install-modal-logo-img'].forEach(imgId => {
+            ['top-brand-logo-img', 'home-brand-logo-img', 'admin-logo-preview', 'install-modal-logo-img'].forEach(imgId => {
                 const img = document.getElementById(imgId);
                 if (img) {
                     img.onerror = function() { this.onerror = null; this.src = FALLBACK_NISSUN_LOGO; };
@@ -1732,6 +1807,37 @@
                 }
             });
             updateAppInstallManifest(finalUrl);
+        }
+
+        function applyPromoAndFreeDeliveryUI() {
+            const threshold = Math.max(1000, Number(appSettings.freeDeliveryThreshold || 20000));
+            const freeEnabled = Boolean(appSettings.freeDeliveryEnabled);
+            const promoEnabled = Boolean(appSettings.promoEnabled);
+
+            const shopStrip = document.getElementById('shop-promo-strip');
+            const showAnyPromo = promoEnabled || freeEnabled;
+
+            if (shopStrip) shopStrip.classList.toggle('hidden', !showAnyPromo);
+
+            const periodLabel = appSettings.promoPeriod || 'Offre de la semaine';
+            const titleLabel = promoEnabled
+                ? (appSettings.promoTitle || `Livraison Offerte dès ${formatPrice(threshold)}`)
+                : `Livraison Offerte dès ${formatPrice(threshold)}`;
+            const descLabel = promoEnabled
+                ? (appSettings.promoDesc || `Commandez vos produits naturels et profitez de la livraison gratuite dès ${formatPrice(threshold)}.`)
+                : `La livraison est automatiquement offerte dès ${formatPrice(threshold)} d'achat.`;
+
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+            setText('shop-promo-period-tag', promoEnabled ? periodLabel : 'Avantage Client');
+            setText('shop-promo-title-text', titleLabel);
+            setText('shop-promo-desc-text', descLabel);
+
+            const shopFreeTag = document.getElementById('shop-free-delivery-tag');
+            if (shopFreeTag) {
+                shopFreeTag.classList.toggle('hidden', !freeEnabled);
+                shopFreeTag.textContent = `• Livraison OFFERTE dès ${formatPrice(threshold)}`;
+            }
         }
 
         function applyAppSettingsToUI() {
@@ -1753,6 +1859,8 @@
             setText('ui-quality-2-title', appSettings.q2Title);
             setText('ui-quality-2-desc', appSettings.q2Desc);
 
+            applyPromoAndFreeDeliveryUI();
+
             const cleanWa = String(appSettings.waNumber || '2250595860581').replace(/\D/g, '') || '2250595860581';
             const callLink = document.getElementById('ui-contact-call-link');
             if (callLink) callLink.href = `tel:+${cleanWa}`;
@@ -1773,17 +1881,11 @@
 
         function openAdminPinModal() {
             const modal = document.getElementById('admin-pin-modal');
-            const supaBox = document.getElementById('admin-supabase-auth-fields');
             const localPinBox = document.getElementById('admin-local-pin-fields');
-            const emailInput = document.getElementById('admin-auth-email');
-            const passInput = document.getElementById('admin-auth-password');
             const pinInput = document.getElementById('admin-pin-input');
             const lockMsg = document.getElementById('admin-pin-lock-msg');
             if (lockMsg) lockMsg.classList.add('hidden');
-
-            const useSupabaseAuth = Boolean(supabaseClient && supabaseSchemaReady);
-            if (supaBox) supaBox.classList.toggle('hidden', !useSupabaseAuth);
-            if (localPinBox) localPinBox.classList.toggle('hidden', useSupabaseAuth);
+            if (localPinBox) localPinBox.classList.remove('hidden');
 
             const lock = getLockoutInfo();
             if (lock.lockedUntil && Date.now() < lock.lockedUntil && lockMsg) {
@@ -1793,13 +1895,9 @@
             }
 
             if (modal) {
-                if (passInput) passInput.value = '';
                 if (pinInput) pinInput.value = '';
                 modal.classList.remove('hidden');
-                setTimeout(() => {
-                    if (useSupabaseAuth && emailInput) emailInput.focus();
-                    else if (pinInput) pinInput.focus();
-                }, 100);
+                setTimeout(() => { if (pinInput) pinInput.focus(); }, 100);
             }
             safeCreateIcons();
         }
@@ -1818,47 +1916,6 @@
                 if (lockMsg) {
                     lockMsg.textContent = `Trop d'essais ratés. Réessayez dans ${secs}s.`;
                     lockMsg.classList.remove('hidden');
-                }
-                return;
-            }
-
-            const useSupabaseAuth = Boolean(supabaseClient && supabaseSchemaReady);
-            if (useSupabaseAuth) {
-                const emailVal = sanitizeInput(document.getElementById('admin-auth-email')?.value || '', 120);
-                const passVal = document.getElementById('admin-auth-password')?.value || '';
-                if (!emailVal || !passVal) {
-                    if (lockMsg) {
-                        lockMsg.textContent = "Saisissez votre email et mot de passe Admin.";
-                        lockMsg.classList.remove('hidden');
-                    }
-                    return;
-                }
-                const { data, error } = await supabaseClient.auth.signInWithPassword({ email: emailVal, password: passVal });
-                if (!error && data && data.session) {
-                    supabaseAdminSession = data.session;
-                    setLockoutInfo({ attempts: 0, lockedUntil: 0 });
-                    isAdminUnlocked = true;
-                    resetAdminIdleTimer();
-                    closeAdminPinModal();
-                    document.getElementById('admin-shortcut-btn')?.classList.remove('hidden');
-                    await syncSupabaseStateOnLoad();
-                    showToast("Connexion Admin Supabase réussie");
-                    switchTab('admin');
-                    return;
-                }
-                const attempts = (lock.attempts || 0) + 1;
-                if (attempts >= 3) {
-                    setLockoutInfo({ attempts: 0, lockedUntil: Date.now() + 60000 });
-                    if (lockMsg) {
-                        lockMsg.textContent = "3 essais ratés : accès bloqué 60 secondes.";
-                        lockMsg.classList.remove('hidden');
-                    }
-                } else {
-                    setLockoutInfo({ attempts, lockedUntil: 0 });
-                    if (lockMsg) {
-                        lockMsg.textContent = `Identifiants incorrects (${3 - attempts} essai(s) restant(s))`;
-                        lockMsg.classList.remove('hidden');
-                    }
                 }
                 return;
             }
@@ -2184,8 +2241,35 @@
 
             const locText = (document.getElementById('order-location-input')?.value || '').trim();
             const hasLoc = locText.length > 0;
-            const fee = hasLoc ? getDeliveryFeeForText(locText) : 0;
+            const feeInfo = calculateEffectiveDeliveryFee(subtotal, locText);
+            const fee = hasLoc ? feeInfo.finalFee : 0;
             const total = subtotal + fee;
+
+            const progressBox = document.getElementById('free-delivery-progress-box');
+            const progressText = document.getElementById('free-delivery-status-text');
+            const percentText = document.getElementById('free-delivery-percent-text');
+            const progressBar = document.getElementById('free-delivery-progress-bar');
+
+            if (progressBox) {
+                const freeEnabled = Boolean(appSettings.freeDeliveryEnabled);
+                progressBox.classList.toggle('hidden', !freeEnabled);
+                if (freeEnabled) {
+                    const threshold = Math.max(1000, Number(appSettings.freeDeliveryThreshold || 20000));
+                    const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+                    const remaining = Math.max(0, threshold - subtotal);
+                    if (progressBar) progressBar.style.width = `${pct}%`;
+                    if (percentText) percentText.textContent = `${pct} %`;
+                    if (progressText) {
+                        if (remaining === 0) {
+                            progressText.textContent = 'Félicitations ! Votre livraison est OFFERTE (0 FCFA)';
+                            progressText.className = 'font-bold text-ferme-badgeText';
+                        } else {
+                            progressText.textContent = `Plus que ${formatPrice(remaining)} pour la livraison OFFERTE`;
+                            progressText.className = 'font-semibold text-amber-300';
+                        }
+                    }
+                }
+            }
 
             const subEl = document.getElementById('order-subtotal-display');
             const zoneEl = document.getElementById('order-zone-label');
@@ -2195,7 +2279,11 @@
 
             if (subEl) subEl.textContent = formatPrice(subtotal);
             if (zoneEl) zoneEl.textContent = hasLoc ? locText : 'Lieu à choisir';
-            if (feeEl) feeEl.textContent = hasLoc ? formatPrice(fee) : 'À choisir';
+            if (feeEl) {
+                if (!hasLoc) feeEl.textContent = 'À choisir';
+                else if (feeInfo.isFree) feeEl.textContent = '0 FCFA (OFFERTE)';
+                else feeEl.textContent = formatPrice(fee);
+            }
             if (totEl) totEl.textContent = formatPrice(total);
             if (prepayAmtEl) prepayAmtEl.textContent = formatPrice(total);
             box.classList.remove('hidden');
@@ -2252,7 +2340,8 @@
                 return null;
             }
 
-            const fee = getDeliveryFeeForText(loc);
+            const feeInfo = calculateEffectiveDeliveryFee(subtotal, loc);
+            const fee = feeInfo.finalFee;
             const total = subtotal + fee;
             const fullLocation = detail ? `${loc} — ${detail}` : loc;
             const payerNumber = senderPhone || phone;
@@ -2264,12 +2353,13 @@
                 id: generateShortOrderRef(), date: formatNowDateTime(), client: name, phone, zone: loc,
                 locationDetail: detail || 'Non précisée', location: fullLocation, rawMethod: payment,
                 payment: paymentSummary, paymentRef: isMobilePrepay ? payerNumber : '',
-                isPrepaid: isMobilePrepay, items, subtotal, fee, total
+                isPrepaid: isMobilePrepay, isFreeDelivery: feeInfo.isFree, items, subtotal, fee, total
             };
         }
 
         function buildWhatsAppOrderUrl(order) {
             const cleanWa = String(appSettings.waNumber || '2250595860581').replace(/\D/g, '') || '2250595860581';
+            const feeText = order.fee === 0 ? '0 FCFA (OFFERTE)' : formatPrice(order.fee);
             const lines = [
                 `🔔 *NOUVELLE COMMANDE (${order.id}) — ${appSettings.brandName} ${appSettings.brandSubtitle}*`,
                 `📅 Date : ${order.date}`,
@@ -2279,7 +2369,7 @@
                 `🛒 *Articles :*`,
                 ...order.items.map(i => `• ${i.qty}x ${i.name} (${formatPrice(i.lineTotal)})`),
                 `Sous-total : ${formatPrice(order.subtotal)}`,
-                `Livraison : ${formatPrice(order.fee)}`,
+                `Livraison : ${feeText}`,
                 `💰 *Total à payer : ${formatPrice(order.total)}*`
             ];
             return `https://wa.me/${cleanWa}?text=${encodeURIComponent(lines.join('\n'))}`;
@@ -2368,29 +2458,6 @@
         }
 
         async function completeValidatedOrder(order) {
-            if (supabaseClient) {
-                try {
-                    const { data: verifiedOrder, error: rpcErr } = await supabaseClient.rpc('create_verified_order', {
-                        p_order_id: order.id,
-                        p_date_label: order.date,
-                        p_client_name: order.client,
-                        p_client_phone: order.phone,
-                        p_zone: order.zone,
-                        p_location_detail: order.locationDetail || '',
-                        p_payment_method: order.payment,
-                        p_items: order.items.map(i => ({ productId: i.productId, qty: i.qty }))
-                    });
-                    if (!rpcErr && verifiedOrder) {
-                        order.subtotal = Number(verifiedOrder.subtotal);
-                        order.fee = Number(verifiedOrder.delivery_fee);
-                        order.total = Number(verifiedOrder.total);
-                        if (Array.isArray(verifiedOrder.items) && verifiedOrder.items.length > 0) {
-                            order.items = verifiedOrder.items;
-                        }
-                    }
-                } catch (err) {}
-            }
-
             orderHistory.unshift(order);
             saveOrdersState();
             notifyAdminOfConfirmedOrder(order);
@@ -2411,6 +2478,7 @@
             if (receipt) {
                 const detailedItems = enrichOrderItemsMetadata(order.items);
                 const totalQty = detailedItems.reduce((s, x) => s + Number(x.qty || 0), 0);
+                const feeReceiptLabel = order.fee === 0 ? '0 FCFA (OFFERTE)' : formatPrice(order.fee);
 
                 const itemsSummaryHtml = detailedItems.map((i, idx) => `
                     <div class="p-2 rounded-xl bg-ferme-card border border-ferme-border flex items-center justify-between gap-2 text-[11px]">
@@ -2452,7 +2520,7 @@
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-stone-400">Livraison</span>
-                                <span class="font-semibold text-ferme-badgeText">${formatPrice(order.fee)}</span>
+                                <span class="font-semibold text-ferme-badgeText">${feeReceiptLabel}</span>
                             </div>
                             <div class="flex justify-between pt-1 border-t border-ferme-border text-xs">
                                 <span class="font-bold text-white">Total à payer</span>
@@ -2592,6 +2660,7 @@
         function switchAdminSection(sec) {
             const sectionMap = {
                 catalog: 'admin-sec-catalog',
+                promos: 'admin-promos-form',
                 appearance: 'admin-appearance-form',
                 delivery: 'admin-delivery-form',
                 contact: 'admin-contact-form'
@@ -2667,6 +2736,15 @@
             setVal('set-hero-title', appSettings.heroTitle);
             setVal('set-hero-desc', appSettings.heroDesc);
 
+            const promoEnabledEl = document.getElementById('set-promo-enabled');
+            const freeEnabledEl = document.getElementById('set-free-delivery-enabled');
+            if (promoEnabledEl) promoEnabledEl.checked = Boolean(appSettings.promoEnabled);
+            if (freeEnabledEl) freeEnabledEl.checked = Boolean(appSettings.freeDeliveryEnabled);
+            setVal('set-promo-period', appSettings.promoPeriod || 'Offre de la semaine');
+            setVal('set-promo-title', appSettings.promoTitle);
+            setVal('set-promo-desc', appSettings.promoDesc);
+            setVal('set-free-delivery-threshold', appSettings.freeDeliveryThreshold || 20000);
+
             setVal('set-wa-number', appSettings.waNumber);
             setVal('set-phone-display', appSettings.phoneDisplay);
             setVal('set-contact-subtitle', appSettings.contactSubtitle);
@@ -2691,6 +2769,21 @@
                     `;
                 }).join('');
             }
+        }
+
+        function saveAdminPromoSettings(e) {
+            e.preventDefault();
+            if (!isAdminUnlocked) return;
+            appSettings.promoEnabled = Boolean(document.getElementById('set-promo-enabled')?.checked);
+            appSettings.promoPeriod = sanitizeInput(document.getElementById('set-promo-period')?.value || 'Offre de la semaine', 40);
+            appSettings.promoTitle = sanitizeInput(document.getElementById('set-promo-title')?.value || '', 90);
+            appSettings.promoDesc = sanitizeInput(document.getElementById('set-promo-desc')?.value || '', 220);
+            appSettings.freeDeliveryEnabled = Boolean(document.getElementById('set-free-delivery-enabled')?.checked);
+            appSettings.freeDeliveryThreshold = Math.max(1000, Math.min(500000, Number(document.getElementById('set-free-delivery-threshold')?.value || 20000)));
+            saveAppSettingsState();
+            applyPromoAndFreeDeliveryUI();
+            updateOrderEstimate();
+            showToast("Offre et livraison gratuite mises à jour en Boutique !");
         }
 
         async function saveAdminAppSettings(e) {
@@ -2762,18 +2855,25 @@
             const badgeEl = document.getElementById('admin-session-badge');
 
             if (badgeEl) {
-                if (supabaseAdminSession && supabaseAdminSession.user && supabaseAdminSession.user.email) {
-                    badgeEl.textContent = `Serveur Supabase connecté : ${supabaseAdminSession.user.email}`;
-                } else {
-                    badgeEl.textContent = supabaseSchemaReady ? 'Mode Supabase actif' : 'Mode local actif';
-                }
+                badgeEl.textContent = remoteVisitorStats
+                    ? 'Compteur visiteurs en direct connecté'
+                    : 'Compteur visiteurs actif';
             }
 
-            if (usersEl) usersEl.textContent = (appAnalytics.visitors || []).length || 1;
-            if (visitsEl) visitsEl.textContent = appAnalytics.totalVisits || 1;
+            if (usersEl) {
+                usersEl.textContent = remoteVisitorStats
+                    ? remoteVisitorStats.uniqueVisitors
+                    : ((appAnalytics.visitors || []).length || 1);
+            }
+            if (visitsEl) {
+                visitsEl.textContent = remoteVisitorStats
+                    ? remoteVisitorStats.totalVisits
+                    : (appAnalytics.totalVisits || 1);
+            }
             if (ordersEl) ordersEl.textContent = orderHistory.length;
             if (prodsEl) prodsEl.textContent = products.length;
 
+            refreshRemoteVisitorStatsForAdmin();
             updateAdminNotificationBanner();
             populateAdminSettingsForms();
             renderAdminProductsGrid();
@@ -2843,27 +2943,12 @@
                 const idx = products.findIndex(p => p.id === numId);
                 if (idx !== -1) {
                     products[idx] = { ...products[idx], name, category, price, unit, status, image, desc };
-                    if (supabaseClient && supabaseAdminSession && supabaseSchemaReady) {
-                        try {
-                            await supabaseClient.from('products').update({
-                                name, category, price, unit, status, image, description: desc
-                            }).eq('id', numId);
-                        } catch (err) {}
-                    }
                 }
                 showToast("Produit mis à jour");
             } else {
                 const newId = Date.now();
                 const addedAt = formatNowDateTime();
                 products.unshift({ id: newId, name, category, price, unit, status, desc, image, addedAt, visible: true });
-                if (supabaseClient && supabaseAdminSession && supabaseSchemaReady) {
-                    try {
-                        const { data: inserted } = await supabaseClient.from('products').insert({
-                            name, category, price, unit, status, image, description: desc, visible: true, added_at: addedAt
-                        }).select().single();
-                        if (inserted && inserted.id) products[0].id = inserted.id;
-                    } catch (err) {}
-                }
                 showToast("Produit ajouté au catalogue");
             }
 
@@ -2894,9 +2979,6 @@
         async function deleteAdminProduct(id) {
             if (!isAdminUnlocked) return;
             products = products.filter(p => p.id !== id);
-            if (supabaseClient && supabaseAdminSession && supabaseSchemaReady) {
-                try { await supabaseClient.from('products').delete().eq('id', id); } catch (err) {}
-            }
             saveProductsState();
             renderHomeGrowthAndFeatured();
             renderShop();
@@ -2987,6 +3069,7 @@
             const o = orderHistory[idx];
             if (!o) return;
             const detailedItems = enrichOrderItemsMetadata(o.items);
+            const feeModalLabel = o.fee === 0 ? '0 FCFA (OFFERTE)' : formatPrice(o.fee);
             const body = document.getElementById('order-details-body');
             if (body) {
                 body.innerHTML = `
@@ -3019,7 +3102,7 @@
                         `).join('')}
                         <div class="pt-2 border-t border-ferme-border space-y-1">
                             <p>Sous-total : <strong class="text-white">${formatPrice(o.subtotal)}</strong></p>
-                            <p>Livraison : <strong class="text-white">${formatPrice(o.fee)}</strong></p>
+                            <p>Livraison : <strong class="text-white">${feeModalLabel}</strong></p>
                             <p class="text-sm text-ferme-badgeText font-bold">Total : ${formatPrice(o.total)}</p>
                         </div>
                     </div>
@@ -3032,22 +3115,38 @@
             document.getElementById('order-details-modal')?.classList.add('hidden');
         }
 
+        function renderInitialUI() {
+            try {
+                applyAppSettingsToUI();
+                applyClientProfileToUI();
+                updateCartBadges();
+                renderHomeGrowthAndFeatured();
+                renderShop();
+                populateOrderSelect();
+                renderOrderCart();
+                syncPaymentSelectionUI();
+                safeCreateIcons();
+            } catch (err) {}
+        }
+
         async function initApp() {
             trackAppVisitor();
             loadState();
-            await syncSupabaseStateOnLoad();
-            applyAppSettingsToUI();
-            applyClientProfileToUI();
-            updateCartBadges();
-            renderHomeGrowthAndFeatured();
-            renderShop();
-            populateOrderSelect();
-            renderOrderCart();
-            syncPaymentSelectionUI();
-            safeCreateIcons();
+            renderInitialUI();
+            try {
+                await Promise.race([
+                    syncSupabaseStateOnLoad(),
+                    new Promise(resolve => setTimeout(resolve, 2500))
+                ]);
+            } catch (err) {}
+            renderInitialUI();
         }
 
-        document.addEventListener('DOMContentLoaded', initApp);
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
     </script>
 </body>
-</html>
+</html> le fichet a coller
