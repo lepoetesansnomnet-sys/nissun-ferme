@@ -1,4 +1,4 @@
-revoir<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr" class="dark">
 <head>
     <meta charset="UTF-8">
@@ -298,7 +298,7 @@ revoir<!DOCTYPE html>
                                                onchange="syncPaymentSelectionUI()" class="w-4 h-4 accent-[#2E9E5B]">
                                         <span class="text-xs font-semibold text-white">Paiement à la livraison (Espèces)</span>
                                     </div>
-                                    <i data-lucide="banknote" class="w-4 h-4 text-ferme-badgeText"></i>
+                                    <span class="px-2 py-0.5 rounded-lg bg-ferme-badgeBg text-ferme-badgeText text-[10px] font-bold">Espèces</span>
                                 </label>
 
                                 <label class="payment-option-card flex items-center justify-between p-3 rounded-2xl bg-ferme-bg border border-ferme-border cursor-pointer transition">
@@ -307,7 +307,10 @@ revoir<!DOCTYPE html>
                                                onchange="syncPaymentSelectionUI()" class="w-4 h-4 accent-[#2E9E5B]">
                                         <span class="text-xs font-semibold text-white">Wave Côte d'Ivoire</span>
                                     </div>
-                                    <i data-lucide="smartphone" class="w-4 h-4 text-sky-400"></i>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1DC8FF] text-[#052942] text-[10px] font-extrabold tracking-wide shadow-sm">
+                                        <span class="w-2 h-2 rounded-full bg-[#052942]"></span>
+                                        WAVE
+                                    </span>
                                 </label>
 
                                 <label class="payment-option-card flex items-center justify-between p-3 rounded-2xl bg-ferme-bg border border-ferme-border cursor-pointer transition">
@@ -316,7 +319,10 @@ revoir<!DOCTYPE html>
                                                onchange="syncPaymentSelectionUI()" class="w-4 h-4 accent-[#2E9E5B]">
                                         <span class="text-xs font-semibold text-white">Orange Money</span>
                                     </div>
-                                    <i data-lucide="wallet" class="w-4 h-4 text-orange-400"></i>
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FF7900] text-white text-[10px] font-extrabold tracking-wide shadow-sm">
+                                        <span class="px-1 py-0.5 rounded bg-black/25 text-[9px]">OM</span>
+                                        Orange Money
+                                    </span>
                                 </label>
 
                                 <label class="payment-option-card flex items-center justify-between p-3 rounded-2xl bg-ferme-bg border border-ferme-border cursor-pointer transition">
@@ -325,7 +331,10 @@ revoir<!DOCTYPE html>
                                                onchange="syncPaymentSelectionUI()" class="w-4 h-4 accent-[#2E9E5B]">
                                         <span class="text-xs font-semibold text-white">MTN MoMo</span>
                                     </div>
-                                    <i data-lucide="credit-card" class="w-4 h-4 text-amber-400"></i>
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFCC00] text-[#141915] text-[10px] font-extrabold tracking-wide shadow-sm">
+                                        <span class="px-1 py-0.5 rounded bg-[#141915] text-[#FFCC00] text-[9px]">MTN</span>
+                                        MoMo
+                                    </span>
                                 </label>
                             </div>
 
@@ -356,10 +365,6 @@ revoir<!DOCTYPE html>
                                     </div>
                                 </div>
 
-                                <p class="text-[11px] text-stone-300 leading-relaxed">
-                                    En appuyant sur le bouton ci-dessous, vous serez d'abord redirigé vers votre compte de paiement. <strong class="text-white">La commande sera validée uniquement après confirmation de votre paiement.</strong>
-                                </p>
-
                                 <div>
                                     <label for="order-payment-sender" class="block text-[11px] font-semibold text-stone-200 mb-1">
                                         Numéro payeur ou ID de transaction SMS (contrôle sécurité)
@@ -372,7 +377,6 @@ revoir<!DOCTYPE html>
                     </div>
 
                     <div id="order-estimate-row" class="hidden p-4 rounded-3xl bg-ferme-badgeBg/50 border border-ferme-green/40 space-y-2.5">
-                        <!-- Barre de progression Livraison Offerte -->
                         <div id="free-delivery-progress-box" class="p-2.5 rounded-2xl bg-ferme-bg/85 border border-ferme-border space-y-1.5">
                             <div class="flex items-center justify-between gap-2 text-[11px]">
                                 <span id="free-delivery-status-text" class="font-semibold text-amber-300">Plus que 20 000 FCFA pour la livraison OFFERTE</span>
@@ -465,7 +469,7 @@ revoir<!DOCTYPE html>
                         <div class="w-11 h-11 rounded-full bg-ferme-badgeBg text-ferme-badgeText flex items-center justify-center mx-auto">
                             <i data-lucide="check-circle-2" class="w-5 h-5"></i>
                         </div>
-                        <h3 class="text-base font-bold text-white">Merci pour votre commande chez Nissun Ferme ! Nous préparons votre panier avec soin, à très bientôt.</h3>
+                        <h3 class="text-base font-bold text-white">Merci pour votre commande chez Nissun Ferme !</h3>
                         <p id="order-confirmation-text" class="text-[11px] text-stone-300 leading-relaxed"></p>
                     </div>
                     <div id="order-confirmation-receipt" class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border/90 text-left space-y-2.5"></div>
@@ -565,43 +569,46 @@ revoir<!DOCTYPE html>
                 </div>
 
                 <div class="p-4 rounded-3xl bg-ferme-card border border-ferme-border space-y-3">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-ferme-border/70">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-full bg-ferme-badgeBg text-ferme-badgeText flex items-center justify-center">
+                            <div class="w-10 h-10 rounded-full bg-ferme-badgeBg text-ferme-badgeText flex items-center justify-center shrink-0">
                                 <i data-lucide="message-circle" class="w-4 h-4"></i>
                             </div>
                             <div>
                                 <p class="text-xs font-bold text-white">Discussion directe Ferme</p>
-                                <p id="ui-contact-phone-display" class="text-[11px] text-ferme-badgeText">+225 05 95 86 05 81</p>
+                                <p id="ui-contact-phone-display" class="text-xs text-ferme-badgeText font-semibold">+225 05 95 86 05 81</p>
                             </div>
                         </div>
                         <a id="ui-contact-call-link" href="tel:+2250595860581"
-                           class="px-3 py-1.5 rounded-full bg-ferme-bg border border-ferme-border text-[11px] font-semibold text-white hover:border-ferme-green">
+                           class="px-3.5 py-2 rounded-full bg-[#2A312B] hover:bg-[#343D35] border border-ferme-border text-white text-xs font-bold transition">
                             Appeler
                         </a>
                     </div>
 
-                    <div id="direct-chat-messages" class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border space-y-2 max-h-48 overflow-y-auto">
-                        <div class="p-2.5 rounded-2xl bg-ferme-card text-xs text-stone-200 max-w-[85%]">
-                            Bonjour ! Bienvenue chez <strong class="text-ferme-badgeText">NISSUN FERME</strong>. Comment pouvons-nous vous aider aujourd'hui ?
-                        </div>
+                    <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border/80">
+                        <p class="text-xs text-stone-200 leading-relaxed">
+                            Bonjour ! Bienvenue chez <strong class="text-ferme-badgeText">NISSUN FERME</strong>.<br>
+                            Comment pouvons-nous vous aider aujourd'hui ?
+                        </p>
                     </div>
 
-                    <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-                        <button type="button" onclick="sendQuickChatPreset('Bonjour, quels produits sont disponibles aujourd\'hui ?')"
-                                class="px-3 py-1 rounded-full bg-ferme-bg border border-ferme-border text-[10px] text-stone-300 shrink-0 hover:border-ferme-green">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="fillDirectFermePrompt('Bonjour NISSUN FERME, quelles sont les disponibilités du jour ?')"
+                                class="px-3 py-1.5 rounded-xl bg-ferme-bg border border-ferme-border text-[11px] font-semibold text-stone-200 hover:border-ferme-green transition">
                             Disponibilités du jour
                         </button>
-                        <button type="button" onclick="sendQuickChatPreset('Bonjour, je souhaite connaître les tarifs de livraison vers mon quartier.')"
-                                class="px-3 py-1 rounded-full bg-ferme-bg border border-ferme-border text-[10px] text-stone-300 shrink-0 hover:border-ferme-green">
+                        <button type="button" onclick="fillDirectFermePrompt('Bonjour NISSUN FERME, quels sont les tarifs de livraison par commune ?')"
+                                class="px-3 py-1.5 rounded-xl bg-ferme-bg border border-ferme-border text-[11px] font-semibold text-stone-200 hover:border-ferme-green transition">
                             Tarifs livraison
                         </button>
                     </div>
 
-                    <form onsubmit="sendDirectChatMessage(event)" class="flex gap-2">
-                        <input type="text" id="direct-chat-input" maxlength="300" required placeholder="Écrivez votre message ici..."
-                               class="flex-1 px-3.5 py-2.5 rounded-full bg-ferme-bg border border-ferme-border text-xs text-white placeholder-stone-500 focus:outline-none focus:border-ferme-green">
-                        <button type="submit" class="px-4 py-2.5 rounded-full bg-ferme-green hover:bg-ferme-greenHover text-white text-xs font-semibold shrink-0">
+                    <form onsubmit="sendDirectFermeMessage(event)" class="flex items-center gap-2 pt-1">
+                        <input type="text" id="direct-ferme-message-input" maxlength="250"
+                               placeholder="Écrivez votre message ici..."
+                               class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl bg-ferme-bg border border-ferme-border text-xs text-white placeholder-stone-500 focus:outline-none focus:border-ferme-green">
+                        <button type="submit"
+                                class="px-4 py-2.5 rounded-2xl bg-ferme-green hover:bg-ferme-greenHover text-white text-xs font-bold shrink-0 transition">
                             Envoyer
                         </button>
                     </form>
@@ -723,6 +730,12 @@ revoir<!DOCTYPE html>
                             </div>
 
                             <div>
+                                <label class="block text-xs font-medium text-stone-300 mb-1">Quantité en stock</label>
+                                <input type="number" id="admin-prod-stock" required min="0" max="9999" step="1" placeholder="2"
+                                       class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
+                            </div>
+
+                            <div class="col-span-2">
                                 <label class="block text-xs font-medium text-stone-300 mb-1">Statut</label>
                                 <select id="admin-prod-status" class="w-full px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white">
                                     <option value="En stock">En stock</option>
@@ -766,11 +779,10 @@ revoir<!DOCTYPE html>
                     </div>
                 </div>
 
-                <!-- Section Admin : Offres du jour / semaine / mois & Seuil de livraison offerte -->
                 <form id="admin-promos-form" onsubmit="saveAdminPromoSettings(event)" class="hidden p-4 rounded-3xl bg-ferme-card border border-ferme-border space-y-3.5">
                     <div>
                         <h3 class="text-sm font-bold text-white">Offres du jour, de la semaine ou du mois</h3>
-                        <p class="text-[11px] text-stone-400">Publiez ici vos promotions visibles par tous vos clients sur l'Accueil et dans la Boutique.</p>
+                        <p class="text-[11px] text-stone-400">Publiez ici vos promotions visibles par tous vos clients dans la Boutique.</p>
                     </div>
 
                     <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border space-y-3">
@@ -814,7 +826,6 @@ revoir<!DOCTYPE html>
                             </label>
                             <input type="number" id="set-free-delivery-threshold" min="5000" max="500000" step="500" value="20000"
                                    class="w-full px-3 py-2 rounded-xl bg-ferme-card border border-ferme-border text-xs font-bold text-ferme-badgeText focus:outline-none focus:border-ferme-green">
-                            <p class="text-[10px] text-stone-400 mt-1">Ex. 20 000 FCFA : la livraison passe automatiquement à 0 FCFA dans le panier du client.</p>
                         </div>
                     </div>
 
@@ -971,43 +982,41 @@ revoir<!DOCTYPE html>
                     <span class="text-[10px] font-medium truncate max-w-full">Contact</span>
                 </button>
 
-                <button type="button" onclick="openDirectMessenger()" aria-label="Messagerie directe"
+                <button type="button" onclick="openDirectMessenger()" aria-label="Message WhatsApp ou SMS"
                         class="w-13 h-13 mx-auto rounded-full bg-white text-[#141915] flex items-center justify-center shadow-lg hover:scale-105 transition shrink-0">
                     <i data-lucide="message-circle" class="w-6 h-6 stroke-[2]"></i>
                 </button>
             </nav>
         </div>
 
-        <!-- Modale Installation sur téléphone client -->
-        <div id="install-app-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <!-- Modale Accès Direct WhatsApp ou SMS -->
+        <div id="direct-message-channel-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="w-full max-w-xs p-5 rounded-3xl bg-ferme-card border border-ferme-border space-y-4 text-center">
-                <div class="flex justify-end">
-                    <button type="button" onclick="closeInstallAppModal()" class="text-stone-400 hover:text-white">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4 text-ferme-badgeText"></i> Message direct
+                    </h3>
+                    <button type="button" onclick="closeDirectMessageChannelModal()" class="text-stone-400 hover:text-white">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
-                <div class="w-24 h-24 rounded-full mx-auto bg-[#242D2C] border-2 border-[#E7B643]/70 shadow-xl overflow-hidden flex items-center justify-center">
-                    <img id="install-modal-logo-img" src="WhatsApp Image 2026-11-28 at 16.22.16.jpeg" alt="Icône NISSUN FERME" class="w-full h-full object-cover">
+                <p class="text-xs text-stone-300 leading-relaxed">
+                    Choisissez l'application externe pour écrire directement à <strong class="text-white">NISSUN FERME</strong> (<span id="direct-msg-phone-text" class="text-ferme-badgeText font-semibold">+225 05 95 86 05 81</span>) :
+                </p>
+                <div class="space-y-2.5">
+                    <a id="direct-msg-wa-link" href="https://wa.me/2250595860581" target="_blank" rel="noopener noreferrer"
+                       onclick="closeDirectMessageChannelModal()"
+                       class="w-full py-3 px-4 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-[#101411] font-bold text-xs flex items-center justify-center gap-2 shadow-md transition">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Ouvrir WhatsApp
+                    </a>
+                    <a id="direct-msg-sms-link" href="sms:+2250595860581"
+                       onclick="closeDirectMessageChannelModal()"
+                       class="w-full py-3 px-4 rounded-full bg-ferme-pillDark border border-ferme-green/60 text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-ferme-bg transition">
+                        <i data-lucide="smartphone" class="w-4 h-4 text-ferme-badgeText"></i>
+                        Envoyer un SMS
+                    </a>
                 </div>
-                <div class="space-y-1">
-                    <h3 id="install-modal-title" class="text-base font-bold text-white">Télécharger NISSUN FERME</h3>
-                    <p class="text-xs text-stone-300 leading-relaxed">
-                        Installez l'application directement sur l'écran d'accueil de votre téléphone avec son icône officielle.
-                    </p>
-                </div>
-                <div id="install-native-btn-wrap" class="hidden">
-                    <button type="button" onclick="triggerNativeInstallPrompt()"
-                            class="w-full py-3 rounded-full bg-ferme-green hover:bg-ferme-greenHover text-white font-bold text-xs shadow-lg">
-                        Installer maintenant
-                    </button>
-                </div>
-                <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border text-left space-y-1.5 text-[11px] text-stone-300">
-                    <p><strong class="text-ferme-badgeText">• Android (Chrome) :</strong> Appuyez sur le menu <strong class="text-white">⋮</strong> en haut à droite puis <strong class="text-white">« Ajouter à l'écran d'accueil »</strong>.</p>
-                    <p><strong class="text-ferme-badgeText">• iPhone (Safari) :</strong> Appuyez sur <strong class="text-white">Partager</strong> puis <strong class="text-white">« Sur l'écran d'accueil »</strong>.</p>
-                </div>
-                <button type="button" onclick="closeInstallAppModal()" class="w-full py-2.5 rounded-full bg-ferme-pillDark border border-ferme-border text-xs font-semibold text-white">
-                    Compris
-                </button>
             </div>
         </div>
 
@@ -1058,7 +1067,7 @@ revoir<!DOCTYPE html>
     </div>
 
     <script>
-        const STORAGE_KEY_PRODUCTS = 'nissun_ferme_products_v3';
+        const STORAGE_KEY_PRODUCTS = 'nissun_ferme_products_v5';
         const STORAGE_KEY_ORDERS = 'nissun_ferme_orders_v3';
         const STORAGE_KEY_CLIENT_PROFILE = 'nissun_ferme_client_profile_v3';
         const STORAGE_KEY_ANALYTICS = 'nissun_ferme_analytics_v3';
@@ -1067,9 +1076,44 @@ revoir<!DOCTYPE html>
 
         const SUPABASE_URL = 'https://uqhhuoghuihfclujrgtl.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_2fXz4o5gXSq6aduUexZ4cg_4JdolsdP';
+
+        const TELEGRAM_BOT_TOKEN = '9235954816:AAGZdE9pJgjaEJjnl6neTMevq9g29okjGmk';
+        const TELEGRAM_CHAT_ID = '7765433808';
+
+        async function sendTelegramOrderAlert(order) {
+            if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID || !order) return;
+            try {
+                const feeText = order.fee === 0 ? '0 FCFA (OFFERTE)' : formatPrice(order.fee);
+                const msgLines = [
+                    `🔔 NOUVELLE COMMANDE (${order.id}) — NISSUN FERME`,
+                    `📅 Date : ${order.date}`,
+                    `👤 Client : ${order.client}`,
+                    `📞 Tél : ${order.phone}`,
+                    `📍 Livraison : ${order.location}`,
+                    `💳 Paiement : ${order.payment}`,
+                    ``,
+                    `🛒 Articles :`,
+                    ...order.items.map(i => `• ${i.qty}x ${i.name} (${formatPrice(i.lineTotal)})`),
+                    ``,
+                    `Sous-total : ${formatPrice(order.subtotal)}`,
+                    `Livraison : ${feeText}`,
+                    `💰 TOTAL : ${formatPrice(order.total)}`
+                ];
+                await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: msgLines.join('\n')
+                    })
+                });
+            } catch (err) {
+                console.warn('Alerte Telegram non envoyée :', err);
+            }
+        }
+
         let supabaseClient = null;
         let supabaseAdminSession = null;
-        let supabaseSchemaReady = false;
         let remoteVisitorStats = null;
 
         function initSupabaseClient() {
@@ -1167,8 +1211,6 @@ revoir<!DOCTYPE html>
             '</svg>'
         );
 
-        try { if (window.top !== window.self) { window.top.location = window.self.location; } } catch (e) {}
-
         async function hashAdminPin(pinText) {
             const clean = String(pinText || '').trim();
             if (window.crypto && window.crypto.subtle) {
@@ -1233,7 +1275,6 @@ revoir<!DOCTYPE html>
         let brandTapCount = 0;
         let brandTapTimer = null;
         let selectedShopCategory = 'ALL';
-        let deferredInstallPrompt = null;
         let unreadAdminOrdersCount = 0;
         let pendingPrepaidOrder = null;
 
@@ -1256,78 +1297,24 @@ revoir<!DOCTYPE html>
         ['click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, resetAdminIdleTimer, { passive: true }));
 
         const ABIDJAN_COMMUNES_DATA = [
-            {
-                commune: "Abobo", fee: 1500,
-                quartiers: ["Abobo-Baoulé", "Abobo-Té", "Avocatier", "Anador", "N'Dotré", "PK 18", "Samaké", "Sagbé", "Derrière-Rails", "Kennedy", "Clouetcha", "Plaque 1 et 2", "Belle-Ville", "Bocabo", "Biabou", "Akéikoi", "Agbékoi", "Anonkoua-Kouté", "Dokui (partie nord)", "Banco Nord", "Sogefiha", "Houphouët-Boigny", "Colatier", "Agnissankoi"],
-                reperes: ["Rond-point de la Mairie d'Abobo", "Gare routière d'Abobo", "Grand Marché d'Abobo", "Musée des Cultures Contemporaines Adama Toungara (MuCAT)", "Hôpital Général d'Abobo (Nord et Sud)", "Camp Commando", "Zoo d'Abidjan", "Échangeur d'Abobo-Gare", "Échangeur d'Anyama/N'Dotré"]
-            },
-            {
-                commune: "Adjamé", fee: 1500,
-                quartiers: ["Adjamé-Centre", "Williamsville", "Bracodi", "Fraternité", "Liberté", "Habitat Extension", "220 Logements", "Mirador", "Paillet", "Indénié", "Ébrié", "Saint-Michel", "Marie-Thérèse", "Dallas", "Bromakoté", "Belleville", "Gbokoué", "Quartier Latin", "Agban-Village", "Banco"],
-                reperes: ["Grand Marché d'Adjamé", "Forum des marchés", "Marché Gouro", "Roxy", "Centre commercial Abrogoua (Black Market)", "Grande Mosquée d'Adjamé", "Gare routière internationale UTB", "Camp de Gendarmerie d'Agban", "Échangeur de l'Indénié", "Boulevard Nangui Abrogoua", "Université Nangui Abrogoua (UNA)"]
-            },
-            {
-                commune: "Anyama", fee: 2000,
-                quartiers: ["Anyama-Centre", "Anyama-Gare", "Ancienne Gendarmerie", "Belleville", "Zossonkoi", "Schneider", "Ran", "Cité blanche", "Résidentiel", "Christiankoi", "Yapokoi", "Ebimpé", "Akoupé-Zeudji", "Attinguié", "Thomasset", "Azaguié-Blida", "M'Pouto", "Ahouabo", "Brofodoumé"],
-                reperes: ["Stade Olympique Alassane Ouattara d'Ebimpé", "Gare ferroviaire SITARAIL d'Anyama", "Grand Marché d'Anyama", "Usines d'anacarde et de transformation agro-industrielle", "Axe autoroutier Abidjan-Yamoussoukro (sortie Nord)"]
-            },
-            {
-                commune: "Attécoubé", fee: 1500,
-                quartiers: ["Attécoubé-Centre (Village)", "Agban-Attié", "Santé", "Santé-3", "Locodjro", "Mossikro", "Sebroko", "Boribana", "Abobo-Doumé", "Jérusalem", "Jean-Paul II", "Cité Fairmont", "Djéné-Ecaré", "Cantonnement Forestier", "Bidjanté", "Fromager", "Énergie", "Béago"],
-                reperes: ["Parc National du Banco", "Gare lagunaire d'Abobo-Doumé", "Mairie d'Attécoubé", "Maison d'Arrêt et de Correction d'Abidjan (MACA)", "Pont HKB (accès nord)", "Base navale de Locodjro"]
-            },
-            {
-                commune: "Bingerville", fee: 2000,
-                quartiers: ["Bingerville-Centre", "Blanchon", "Gbagba", "Adjamé-Bingerville", "Akandjé", "Bregbo", "Eloka", "M'Batto-Bouaké", "Santai", "Sebia-Yao", "Anna", "Achokoi", "Feh-Kessé", "Cité Marina", "Cité Promogim", "Cité Synacassci", "Sicogi", "Savane"],
-                reperes: ["Jardin Botanique de Bingerville", "Palais de l'ancien Gouverneur (Orphelinat de Bingerville)", "École Militaire Préparatoire Technique (EMPT)", "Hôpital Mère-Enfant Dominique Ouattara", "Pôle Scientifique et d'Innovation (UFHB)", "Lagune Ébrié (baie de Bingerville)"]
-            },
-            {
-                commune: "Cocody", fee: 1500,
-                quartiers: ["Cocody-Centre", "Ambassades", "Danga", "Blockhauss", "Blum", "Lycée Technique", "Cité des Arts", "Mermoz", "Sogefiha", "Saint-Jean", "Val Doyen", "Gobelet", "Corniche", "Indénié", "Deux-Plateaux Vallon", "Deux-Plateaux ENA", "Deux-Plateaux Aghien", "Deux-Plateaux Perles", "Deux-Plateaux 7e Tranche", "Deux-Plateaux 8e Tranche", "Deux-Plateaux 9e Tranche", "Deux-Plateaux Polyclinique", "Deux-Plateaux Las Palmas", "Dokui Sud", "Latrille", "Angré Château", "Angré Djibi", "Angré Star 1 à 14", "Angré Gestoci", "Angré Petro-Ivoire", "Angré Caféiers", "Angré Mahou", "Angré Bessikoi", "Angré Nouveau CHU", "Riviera 1", "Riviera 2", "Riviera 3", "Riviera 4", "Riviera Golf", "Riviera Anono", "Riviera Palmeraie", "Riviera Bonoumin", "Riviera Attoban", "Riviera M'Pouto", "Riviera M'Badon", "Riviera Faya", "Abatta", "Akouédo", "Djorogobité 1 & 2", "Lauriers"],
-                reperes: ["Université Félix Houphouët-Boigny (UFHB)", "Sofitel Abidjan Hôtel Ivoire", "Palais des Congrès", "CHU de Cocody", "CHU d'Angré", "Polyclinique Internationale Sainte-Anne-Marie (PISAM)", "Siège de la RTI", "École Nationale d'Administration (ENA)", "Lycée Français Blaise Pascal", "Lycée International Jean Mermoz", "Carrefour de la Vie", "Carrefour Solibra", "Pont Henri Konan Bédié (HKB)", "Abidjan Mall", "Playce Palmeraie", "Ivoire Golf Club"]
-            },
-            {
-                commune: "Koumassi", fee: 1500,
-                quartiers: ["Koumassi-Centre", "Remblais", "Grand Campement", "Prodomo", "Sicogi", "Sopim", "Sogefiha", "Inch'Allah", "Zoé Bruno", "Divo", "Pangolin", "Houphouët-Boigny", "Akromiabla", "Aklomiabla", "Soweto", "Fanny", "Campement", "Zone Industrielle de Koumassi", "05 (Zéro-Cinq)", "Boston", "Biafra", "Eugène Aka Aouélé"],
-                reperes: ["Grand Carrefour de Koumassi (Échangeur de l'Amitié Ivoiro-Japonaise)", "Zone Industrielle de Koumassi", "Marché de Koumassi", "Hôpital Général de Koumassi", "Place Inch'Allah", "Boulevard du 7 Décembre", "Boulevard du Gabon"]
-            },
-            {
-                commune: "Marcory", fee: 1500,
-                quartiers: ["Marcory-Centre", "Marcory Résidentiel", "Zone 4 (Zone 4C)", "Biétry", "Anoumabo", "Aliodan", "Hibiscus", "Champrosay", "Sans-Fil", "Sicogi", "Jean-Baptiste Mockey", "Konan Raphaël", "Sainte-Thérèse", "Quartier Marie-Koré", "Gnanzoua", "Adeimin", "Remblais-Marcory", "Zone Industrielle de Marcory"],
-                reperes: ["Centre commercial Cap Sud", "Centre commercial Playce Marcory", "Rue Pierre et Marie Curie (Zone 4)", "Boulevard Valéry Giscard d'Estaing (VGE)", "Pont Général de Gaulle", "Pont Félix Houphouët-Boigny", "Pont Henri Konan Bédié (accès sud)", "Village d'Anoumabo", "Canal d'Anoumabo", "Lycée Moderne de Marcory", "INJS (Institut National de la Jeunesse et des Sports)"]
-            },
-            {
-                commune: "Le Plateau", fee: 1500,
-                quartiers: ["Plateau-Centre (Quartier des Affaires)", "Cité Administrative", "Plateau-Nord (Ambassades / Indénié)", "Plateau-Sud (Quais / Lagune)", "Plateau-Ouest (Camp Gallieni / Banco)", "Zone Portuaire Nord", "Sorbonne"],
-                reperes: ["Palais de la Présidence de la République", "Primature", "Assemblée Nationale", "Cité Administrative (Tours A, B, C, D, E)", "Cathédrale Saint-Paul d'Abidjan", "Mosquée du Plateau", "Musée des Civilisations de Côte d'Ivoire", "Stade Félix Houphouët-Boigny (Le Félicia)", "Siège de la BAD", "Siège de la BCEAO", "Immeuble CCIA", "Immeuble Postel 2001", "Tour F", "Hôtel Tiama", "Pullman", "Novotel", "Mövenpick", "Gare lagunaire du Plateau", "Gare ferroviaire Lagunaire", "Place de la République", "La Sorbonne"]
-            },
-            {
-                commune: "Port-Bouët", fee: 1500,
-                quartiers: ["Port-Bouët Centre", "Vridi-Canal", "Vridi-Cité", "Vridi-Plage", "Vridi-3", "Vridi-Ako", "Gonzagueville", "Adjouffou", "Anani", "Jean-Folly", "Derrière-Wharf", "Abattoir", "Petit-Bassam", "Mafiblé", "Modeste (limite Grand-Bassam)", "Benogosso", "Phare", "Sogefiha", "Zone Industrielle de Vridi"],
-                reperes: ["Aéroport International Félix Houphouët-Boigny", "Canal de Vridi", "Société Ivoirienne de Raffinage (SIR)", "Parc des Expositions d'Abidjan", "Plages de Vridi et de Port-Bouët (Phare)", "Abattoir d'Abidjan", "Camp militaire du 43e BIMA", "Centre Pilote des Jeunes", "Échangeur de l'Aéroport / Route de Bassam"]
-            },
-            {
-                commune: "Songon", fee: 2000,
-                quartiers: ["Songon-Agban", "Songon-Kassemblé", "Songon-Dagbé", "Songon-M'Braté", "Songon-Té", "Adiapoté", "Adiapodoumé", "Kossihouen", "Nonkouagon", "Guebo 1 & 2", "Bimbresso", "Abadjin-Doumé", "Abadjin-Kouté", "Niangon-Adjamé", "Audoin-Santai", "Km 17"],
-                reperes: ["Autoroute du Nord (sortie Ouest / Km 17)", "Route de Dabou (Côtière)", "Institut Pasteur de Côte d'Ivoire (Adiopodoumé)", "Centre National de Recherche Agronomique (CNRA)", "Lagune Ébrié (rive ouest)", "Plantations industrielles"]
-            },
-            {
-                commune: "Treichville", fee: 1500,
-                quartiers: ["Treichville-Centre", "Arras 1", "Arras 2", "Arras 3", "Belleville", "Biafra", "Chicago", "Appolo", "Avenue 1 à 25 (Rues 12, 38)", "Zone Portuaire", "Quartier France", "Sans-Fil", "Nanan Yamousso", "Habitat", "Bracodi", "Yobou-Lambert"],
-                reperes: ["Port Autonome d'Abidjan (PAA)", "Palais de la Culture Bernard Binlin-Dadié", "Palais des Sports de Treichville", "CHU de Treichville", "Institut de Cardiologie d'Abidjan (ICA)", "Grand Marché de Treichville (Marché de Bellevue)", "Rue 12", "Gare ferroviaire de Treichville (SITARAIL)", "Gare lagunaire de Treichville", "Bourse du Travail", "Solibra (usine principale)", "Pont Félix Houphouët-Boigny", "Pont Général de Gaulle"]
-            },
-            {
-                commune: "Yopougon", fee: 1500,
-                quartiers: ["Selmer", "Wassakara", "Sicogi", "Sogefiha", "Sideci", "Lem", "Siporex", "Toit-Rouge", "Lubafrique", "Quartier Maroc", "Keneya", "Camp Militaire", "Port-Bouët 2", "Yao Séhi", "Banco 2", "Zone Industrielle", "Niangon Nord", "Niangon Sud", "Niangon Lokoa", "Cité Verte", "Académie", "Ananeraie", "Kouté (Village)", "Azito (Village et Cité)", "Béago", "Gesco", "Nouveau Quartier", "Millionnaire", "Mamie Adjoua", "Andokoi", "Koweit", "Pays-Bas", "Micao", "Petit-Toit-Rouge", "Académie de la Mer"],
-                reperes: ["Rue Princesse", "Place Ficgayo", "CHU de Yopougon", "Zone Industrielle de Yopougon", "Centrale thermique d'Azito", "Palais de Justice de Yopougon", "Carrefour Siporex", "Carrefour Gesco", "Pont de l'Île Boulay / Pont d'Azito (4e Pont)", "Complexe Sportif Jesse Jackson", "Académie Régionale des Sciences et Techniques de la Mer (ARSTM)", "Parc National du Banco (bordure est)"]
-            }
+            { commune: "Abobo", fee: 1500, quartiers: ["Abobo-Baoulé", "Abobo-Té", "Avocatier", "Anador", "N'Dotré", "PK 18"], reperes: ["Mairie d'Abobo", "Gare routière d'Abobo", "Grand Marché d'Abobo"] },
+            { commune: "Adjamé", fee: 1500, quartiers: ["Adjamé-Centre", "Williamsville", "Bracodi", "Liberté", "220 Logements"], reperes: ["Grand Marché d'Adjamé", "Marché Gouro", "Gare UTB"] },
+            { commune: "Anyama", fee: 2000, quartiers: ["Anyama-Centre", "Anyama-Gare", "Ebimpé", "Zossonkoi"], reperes: ["Stade Olympique d'Ebimpé", "Grand Marché d'Anyama"] },
+            { commune: "Attécoubé", fee: 1500, quartiers: ["Attécoubé-Centre", "Locodjro", "Santé", "Abobo-Doumé"], reperes: ["Parc du Banco", "Mairie d'Attécoubé"] },
+            { commune: "Bingerville", fee: 2000, quartiers: ["Bingerville-Centre", "Gbagba", "Akandjé", "Anna"], reperes: ["Jardin Botanique", "Hôpital Mère-Enfant"] },
+            { commune: "Cocody", fee: 1500, quartiers: ["Cocody-Centre", "Deux-Plateaux", "Angré", "Riviera 2", "Riviera Palmeraie", "Bonoumin", "M'Pouto"], reperes: ["Université FHB", "CHU d'Angré", "Abidjan Mall", "Playce Palmeraie"] },
+            { commune: "Koumassi", fee: 1500, quartiers: ["Koumassi-Centre", "Remblais", "Grand Campement", "Sopim"], reperes: ["Grand Carrefour de Koumassi", "Marché de Koumassi"] },
+            { commune: "Marcory", fee: 1500, quartiers: ["Marcory-Centre", "Zone 4", "Biétry", "Anoumabo"], reperes: ["Cap Sud", "Playce Marcory", "Pont HKB"] },
+            { commune: "Le Plateau", fee: 1500, quartiers: ["Plateau-Centre", "Cité Administrative", "Sorbonne"], reperes: ["Cathédrale Saint-Paul", "Gare lagunaire"] },
+            { commune: "Port-Bouët", fee: 1500, quartiers: ["Port-Bouët Centre", "Vridi", "Gonzagueville", "Adjouffou"], reperes: ["Aéroport FHB", "Parc des Expositions"] },
+            { commune: "Songon", fee: 2000, quartiers: ["Songon-Agban", "Adiapodoumé", "Km 17"], reperes: ["Autoroute du Nord", "CNRA"] },
+            { commune: "Treichville", fee: 1500, quartiers: ["Treichville-Centre", "Arras", "Biafra", "Rue 12"], reperes: ["Palais de la Culture", "Grand Marché de Treichville"] },
+            { commune: "Yopougon", fee: 1500, quartiers: ["Selmer", "Wassakara", "Siporex", "Niangon", "Maroc", "Gesco", "Andokoi"], reperes: ["Rue Princesse", "Place Ficgayo", "CHU de Yopougon"] }
         ];
 
         function resolveZoneFee(labelOrText, communeName) {
             const hay = `${labelOrText || ''} ${communeName || ''}`.toLowerCase();
-            if (TWO_THOUSAND_ZONES.some(z => hay.includes(z))) {
-                return 2000;
-            }
+            if (TWO_THOUSAND_ZONES.some(z => hay.includes(z))) return 2000;
             if (communeName && appSettings.communeFees && typeof appSettings.communeFees[communeName] === 'number') {
                 return appSettings.communeFees[communeName];
             }
@@ -1339,20 +1326,14 @@ revoir<!DOCTYPE html>
             ABIDJAN_SEARCH_INDEX.length = 0;
             ABIDJAN_COMMUNES_DATA.forEach(c => {
                 const communeFee = resolveZoneFee(c.commune, c.commune);
-                ABIDJAN_SEARCH_INDEX.push({
-                    label: c.commune, commune: c.commune, type: "Commune", fee: communeFee, searchKey: c.commune.toLowerCase()
-                });
+                ABIDJAN_SEARCH_INDEX.push({ label: c.commune, commune: c.commune, type: "Commune", fee: communeFee, searchKey: c.commune.toLowerCase() });
                 c.quartiers.forEach(q => {
                     const qLabel = `${q} (${c.commune})`;
-                    ABIDJAN_SEARCH_INDEX.push({
-                        label: qLabel, commune: c.commune, type: "Quartier", fee: resolveZoneFee(qLabel, c.commune), searchKey: `${q} ${c.commune}`.toLowerCase()
-                    });
+                    ABIDJAN_SEARCH_INDEX.push({ label: qLabel, commune: c.commune, type: "Quartier", fee: resolveZoneFee(qLabel, c.commune), searchKey: `${q} ${c.commune}`.toLowerCase() });
                 });
                 c.reperes.forEach(r => {
                     const rLabel = `${r} (${c.commune})`;
-                    ABIDJAN_SEARCH_INDEX.push({
-                        label: rLabel, commune: c.commune, type: "Repère", fee: resolveZoneFee(rLabel, c.commune), searchKey: `${r} ${c.commune}`.toLowerCase()
-                    });
+                    ABIDJAN_SEARCH_INDEX.push({ label: rLabel, commune: c.commune, type: "Repère", fee: resolveZoneFee(rLabel, c.commune), searchKey: `${r} ${c.commune}`.toLowerCase() });
                 });
             });
         }
@@ -1360,42 +1341,69 @@ revoir<!DOCTYPE html>
 
         const DEFAULT_PRODUCTS = [
             {
-                id: 1, name: "Lapin d'élevage naturel, 1,5 kg", category: "Lapins", price: 9800, unit: "1,5 kg", status: "En stock",
+                id: 1, name: "Lapin d'élevage naturel, 1,5 kg", category: "Lapins", price: 9800, unit: "1,5 kg", stock: 2, status: "En stock",
                 desc: "Lapin élevé en plein air avec fourrage frais et céréales sans additifs.",
                 image: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=900&q=80",
                 addedAt: "Catalogue initial", visible: true, featured: true
             },
             {
-                id: 2, name: "Poulet local fermier, 1,8 kg", category: "Volailles", price: 5500, unit: "1,8 kg", status: "En stock",
+                id: 2, name: "Poulet local fermier, 1,8 kg", category: "Volailles", price: 5500, unit: "1,8 kg", stock: 2, status: "En stock",
                 desc: "Élevé lentement en liberté à Anyama, nourri aux céréales locales sans accélérateurs chimiques.",
                 image: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=900&q=80",
                 addedAt: "Catalogue initial", visible: true
             },
             {
-                id: 3, name: "Canard fermier naturel, 2,4 kg", category: "Canards & Pintades", price: 10000, unit: "2,4 kg", status: "En cours d'élevage",
+                id: 3, name: "Canard fermier naturel, 2,4 kg", category: "Canards & Pintades", price: 10000, unit: "2,4 kg", stock: 0, status: "En cours d'élevage",
                 desc: "Canard élevé au grand air avec parcours herbeux et alimentation 100 % naturelle.",
                 image: "https://images.unsplash.com/photo-1555852095-64e7428df0fa?auto=format&fit=crop&w=900&q=80",
                 addedAt: "Catalogue initial", visible: true
             },
             {
-                id: 4, name: "Poule Brahma de race, 3,2 kg", category: "Volailles", price: 15000, unit: "3,2 kg", status: "En cours d'élevage",
+                id: 4, name: "Poule Brahma de race, 3,2 kg", category: "Volailles", price: 15000, unit: "3,2 kg", stock: 0, status: "En cours d'élevage",
                 desc: "Volaille majestueuse élevée naturellement sans hormones ni stimulateurs.",
                 image: "https://images.unsplash.com/photo-1563281577-a7be47e20db9?auto=format&fit=crop&w=900&q=80",
                 addedAt: "Catalogue initial", visible: true
             },
             {
-                id: 5, name: "Pintade fermière locale, 1,4 kg", category: "Canards & Pintades", price: 6500, unit: "1,4 kg", status: "En cours d'élevage",
+                id: 5, name: "Pintade fermière locale, 1,4 kg", category: "Canards & Pintades", price: 6500, unit: "1,4 kg", stock: 0, status: "En cours d'élevage",
                 desc: "Chair ferme et savoureuse, élevée au rythme de la nature.",
                 image: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=900&q=80",
                 addedAt: "Catalogue initial", visible: true
             },
             {
-                id: 6, name: "Lot de 6 Cailles fermières", category: "Volailles", price: 6000, unit: "lot de 6", status: "En cours d'élevage",
+                id: 6, name: "Lot de 6 Cailles fermières", category: "Volailles", price: 6000, unit: "lot de 6", stock: 0, status: "En cours d'élevage",
                 desc: "Cailles tendres élevées naturellement sans additifs chimiques.",
                 image: "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=80",
                 addedAt: "Catalogue initial", visible: true
             }
         ];
+
+        function getProductStock(product) {
+            if (!product) return 0;
+            if (typeof product.stock === 'number' && !Number.isNaN(product.stock)) {
+                return Math.max(0, Math.floor(product.stock));
+            }
+            return product.status === 'En stock' ? 2 : 0;
+        }
+
+        function normalizeProductsStock() {
+            products = (products || []).map(p => {
+                const stockVal = getProductStock(p);
+                let nextStatus = p.status || (stockVal > 0 ? 'En stock' : "En cours d'élevage");
+                if (stockVal <= 0 && nextStatus === 'En stock') {
+                    nextStatus = "En cours d'élevage";
+                }
+                return { ...p, stock: stockVal, status: nextStatus };
+            });
+        }
+
+        function canOrderProduct(product) {
+            if (!product || product.visible === false) return false;
+            const stockQty = getProductStock(product);
+            // Autorise la commande si en stock (> 0) ou si le produit est "En cours d'élevage" / "Sur commande"
+            if (stockQty > 0) return true;
+            return product.status === "En cours d'élevage" || product.status === "Sur commande";
+        }
 
         function safeCreateIcons() {
             if (window.lucide && typeof window.lucide.createIcons === 'function') {
@@ -1479,57 +1487,6 @@ revoir<!DOCTYPE html>
             renderClientOrders();
         }
 
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredInstallPrompt = e;
-            document.getElementById('install-native-btn-wrap')?.classList.remove('hidden');
-        });
-
-        function openInstallAppModal() {
-            const titleEl = document.getElementById('install-modal-title');
-            if (titleEl) titleEl.textContent = `Télécharger ${appSettings.brandName} ${appSettings.brandSubtitle}`;
-            document.getElementById('install-app-modal')?.classList.remove('hidden');
-            safeCreateIcons();
-        }
-
-        function closeInstallAppModal() {
-            document.getElementById('install-app-modal')?.classList.add('hidden');
-        }
-
-        async function triggerNativeInstallPrompt() {
-            if (!deferredInstallPrompt) return;
-            deferredInstallPrompt.prompt();
-            await deferredInstallPrompt.userChoice;
-            deferredInstallPrompt = null;
-            document.getElementById('install-native-btn-wrap')?.classList.add('hidden');
-            closeInstallAppModal();
-        }
-
-        function updateAppInstallManifest(iconDataUrl) {
-            const finalIcon = iconDataUrl || NATURAL_LOGO_IMAGE_SRC;
-            const fav = document.getElementById('dynamic-favicon');
-            const apple = document.getElementById('dynamic-apple-icon');
-            if (fav) fav.href = finalIcon;
-            if (apple) apple.href = finalIcon;
-
-            const manifestObj = {
-                name: `${appSettings.brandName} ${appSettings.brandSubtitle} — ${appSettings.brandTagline}`,
-                short_name: `${appSettings.brandName} ${appSettings.brandSubtitle}`,
-                start_url: window.location.href,
-                display: 'standalone',
-                background_color: '#161B17',
-                theme_color: '#161B17',
-                icons: [
-                    { src: finalIcon, sizes: '192x192', type: 'image/jpeg' },
-                    { src: finalIcon, sizes: '512x512', type: 'image/jpeg' }
-                ]
-            };
-            const manifestLink = document.getElementById('dynamic-manifest');
-            if (manifestLink) {
-                manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
-            }
-        }
-
         function switchTab(tabName) {
             if (tabName === 'admin' && !isAdminUnlocked) {
                 openAdminPinModal();
@@ -1577,50 +1534,51 @@ revoir<!DOCTYPE html>
         }
 
         function openDirectMessenger() {
-            switchTab('contact');
-            setTimeout(() => { document.getElementById('direct-chat-input')?.focus(); }, 150);
-        }
-
-        function sendQuickChatPreset(text) {
-            const inp = document.getElementById('direct-chat-input');
-            if (inp) { inp.value = text; inp.focus(); }
-        }
-
-        function sendDirectChatMessage(e) {
-            e.preventDefault();
-            const inp = document.getElementById('direct-chat-input');
-            const box = document.getElementById('direct-chat-messages');
-            if (!inp || !box) return;
-            const msg = sanitizeInput(inp.value, 300);
-            if (!msg) return;
-
-            const userBubble = document.createElement('div');
-            userBubble.className = 'p-2.5 rounded-2xl bg-ferme-green text-white text-xs ml-auto max-w-[85%]';
-            userBubble.textContent = msg;
-            box.appendChild(userBubble);
-            inp.value = '';
-            box.scrollTop = box.scrollHeight;
-
             const cleanWa = String(appSettings.waNumber || '2250595860581').replace(/\D/g, '') || '2250595860581';
-            const waUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent(msg)}`;
+            const phoneLabel = appSettings.phoneDisplay || '+225 05 95 86 05 81';
+            const greeting = encodeURIComponent(`Bonjour ${appSettings.brandName} ${appSettings.brandSubtitle}, je souhaite avoir des informations.`);
 
-            const replyBubble = document.createElement('div');
-            replyBubble.className = 'p-2.5 rounded-2xl bg-ferme-card border border-ferme-border text-xs text-stone-200 max-w-[90%] space-y-1.5';
-            replyBubble.innerHTML = `
-                <p>Votre message est prêt à être transmis directement sur notre ligne WhatsApp :</p>
-                <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ferme-badgeBg text-ferme-badgeText font-semibold text-[11px]">
-                    Continuer sur WhatsApp →
-                </a>
-            `;
-            box.appendChild(replyBubble);
-            box.scrollTop = box.scrollHeight;
+            const phoneTextEl = document.getElementById('direct-msg-phone-text');
+            const waLinkEl = document.getElementById('direct-msg-wa-link');
+            const smsLinkEl = document.getElementById('direct-msg-sms-link');
+
+            if (phoneTextEl) phoneTextEl.textContent = phoneLabel;
+            if (waLinkEl) waLinkEl.href = `https://wa.me/${cleanWa}?text=${greeting}`;
+            if (smsLinkEl) smsLinkEl.href = `sms:+${cleanWa}?body=${greeting}`;
+
+            document.getElementById('direct-message-channel-modal')?.classList.remove('hidden');
+            safeCreateIcons();
+        }
+
+        function fillDirectFermePrompt(promptText) {
+            const input = document.getElementById('direct-ferme-message-input');
+            if (!input) return;
+            input.value = promptText;
+            input.focus();
+        }
+
+        function sendDirectFermeMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('direct-ferme-message-input');
+            const cleanMsg = sanitizeInput(input?.value || '', 250);
+            if (!cleanMsg) {
+                showToast("Écrivez un message avant d'envoyer");
+                input?.focus();
+                return;
+            }
+            const cleanWa = String(appSettings.waNumber || '2250595860581').replace(/\D/g, '') || '2250595860581';
+            if (input) input.value = '';
+            window.open(`https://wa.me/${cleanWa}?text=${encodeURIComponent(cleanMsg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function closeDirectMessageChannelModal() {
+            document.getElementById('direct-message-channel-modal')?.classList.add('hidden');
         }
 
         function renderHomeGrowthAndFeatured() {
             const visibleProds = products.filter(p => p.visible !== false);
-            const inStockCount = visibleProds.filter(p => p.status === 'En stock').length;
-            const raisingCount = visibleProds.filter(p => p.status !== 'En stock').length;
+            const inStockCount = visibleProds.filter(p => getProductStock(p) > 0).length;
+            const raisingCount = visibleProds.filter(p => getProductStock(p) <= 0).length;
 
             const totalEl = document.getElementById('home-stat-total');
             const stockEl = document.getElementById('home-stat-instock');
@@ -1638,7 +1596,9 @@ revoir<!DOCTYPE html>
             }
 
             featuredContainer.innerHTML = visibleProds.map(p => {
-                const isStock = p.status === 'En stock';
+                const stockQty = getProductStock(p);
+                const isStock = stockQty > 0;
+                const statusLabel = isStock ? `en stock (${stockQty})` : p.status.toLowerCase();
                 const statusClass = isStock ? 'bg-ferme-badgeBg text-ferme-badgeText' : 'bg-[#1D3557] text-[#90CDF4]';
                 return `
                     <article onclick="addToCart(${p.id}, 1); switchTab('order')" class="cursor-pointer space-y-2.5 group">
@@ -1651,7 +1611,7 @@ revoir<!DOCTYPE html>
                             <div class="flex items-center justify-between gap-2">
                                 <h4 class="text-[15px] font-semibold text-white truncate">${escapeHTML(p.name)}</h4>
                                 <span class="px-3 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${statusClass}">
-                                    ${escapeHTML(p.status.toLowerCase())}
+                                    ${escapeHTML(statusLabel)}
                                 </span>
                             </div>
                             <p class="text-sm text-stone-400">${formatPrice(p.price)} • ${escapeHTML(p.unit)}</p>
@@ -1677,11 +1637,7 @@ revoir<!DOCTYPE html>
             const baseFee = getDeliveryFeeForText(cleanLoc);
             const threshold = Math.max(1000, Number(appSettings.freeDeliveryThreshold || 20000));
             const isFree = Boolean(appSettings.freeDeliveryEnabled) && Number(subtotal || 0) >= threshold;
-            return {
-                baseFee,
-                finalFee: isFree ? 0 : baseFee,
-                isFree
-            };
+            return { baseFee, finalFee: isFree ? 0 : baseFee, isFree };
         }
 
         function showAbidjanSuggestions(target) {
@@ -1767,14 +1723,9 @@ revoir<!DOCTYPE html>
                 const savedSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
                 if (savedSettings) {
                     const parsed = JSON.parse(savedSettings);
-                    appSettings = {
-                        ...DEFAULT_APP_SETTINGS,
-                        ...parsed,
-                        communeFees: { ...DEFAULT_COMMUNE_FEES, ...(parsed.communeFees || {}) }
-                    };
+                    appSettings = { ...DEFAULT_APP_SETTINGS, ...parsed, communeFees: { ...DEFAULT_COMMUNE_FEES, ...(parsed.communeFees || {}) } };
                 }
                 if (!appSettings.logoUrl) appSettings.logoUrl = NATURAL_LOGO_IMAGE_SRC;
-                if (appSettings.adminPin) { delete appSettings.adminPin; saveAppSettingsState(); }
             } catch (e) {
                 appSettings = { ...DEFAULT_APP_SETTINGS, communeFees: { ...DEFAULT_COMMUNE_FEES } };
             }
@@ -1783,6 +1734,7 @@ revoir<!DOCTYPE html>
                 const savedProds = localStorage.getItem(STORAGE_KEY_PRODUCTS);
                 products = savedProds ? JSON.parse(savedProds) : [...DEFAULT_PRODUCTS];
             } catch (e) { products = [...DEFAULT_PRODUCTS]; }
+            normalizeProductsStock();
             try {
                 const savedOrders = localStorage.getItem(STORAGE_KEY_ORDERS);
                 orderHistory = savedOrders ? JSON.parse(savedOrders) : [];
@@ -1799,39 +1751,26 @@ revoir<!DOCTYPE html>
 
         function applyLogoToUI(logoUrl) {
             const finalUrl = String(logoUrl || '').trim() || NATURAL_LOGO_IMAGE_SRC;
-            ['top-brand-logo-img', 'home-brand-logo-img', 'admin-logo-preview', 'install-modal-logo-img'].forEach(imgId => {
+            ['top-brand-logo-img', 'home-brand-logo-img', 'admin-logo-preview'].forEach(imgId => {
                 const img = document.getElementById(imgId);
                 if (img) {
                     img.onerror = function() { this.onerror = null; this.src = FALLBACK_NISSUN_LOGO; };
                     img.src = finalUrl;
                 }
             });
-            updateAppInstallManifest(finalUrl);
         }
 
         function applyPromoAndFreeDeliveryUI() {
             const threshold = Math.max(1000, Number(appSettings.freeDeliveryThreshold || 20000));
             const freeEnabled = Boolean(appSettings.freeDeliveryEnabled);
             const promoEnabled = Boolean(appSettings.promoEnabled);
-
             const shopStrip = document.getElementById('shop-promo-strip');
-            const showAnyPromo = promoEnabled || freeEnabled;
-
-            if (shopStrip) shopStrip.classList.toggle('hidden', !showAnyPromo);
-
-            const periodLabel = appSettings.promoPeriod || 'Offre de la semaine';
-            const titleLabel = promoEnabled
-                ? (appSettings.promoTitle || `Livraison Offerte dès ${formatPrice(threshold)}`)
-                : `Livraison Offerte dès ${formatPrice(threshold)}`;
-            const descLabel = promoEnabled
-                ? (appSettings.promoDesc || `Commandez vos produits naturels et profitez de la livraison gratuite dès ${formatPrice(threshold)}.`)
-                : `La livraison est automatiquement offerte dès ${formatPrice(threshold)} d'achat.`;
+            if (shopStrip) shopStrip.classList.toggle('hidden', !(promoEnabled || freeEnabled));
 
             const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-
-            setText('shop-promo-period-tag', promoEnabled ? periodLabel : 'Avantage Client');
-            setText('shop-promo-title-text', titleLabel);
-            setText('shop-promo-desc-text', descLabel);
+            setText('shop-promo-period-tag', promoEnabled ? (appSettings.promoPeriod || 'Offre de la semaine') : 'Avantage Client');
+            setText('shop-promo-title-text', promoEnabled ? (appSettings.promoTitle || `Livraison Offerte dès ${formatPrice(threshold)}`) : `Livraison Offerte dès ${formatPrice(threshold)}`);
+            setText('shop-promo-desc-text', promoEnabled ? (appSettings.promoDesc || '') : `La livraison est automatiquement offerte dès ${formatPrice(threshold)} d'achat.`);
 
             const shopFreeTag = document.getElementById('shop-free-delivery-tag');
             if (shopFreeTag) {
@@ -1858,7 +1797,6 @@ revoir<!DOCTYPE html>
             setText('ui-quality-1-desc', appSettings.q1Desc);
             setText('ui-quality-2-title', appSettings.q2Title);
             setText('ui-quality-2-desc', appSettings.q2Desc);
-
             applyPromoAndFreeDeliveryUI();
 
             const cleanWa = String(appSettings.waNumber || '2250595860581').replace(/\D/g, '') || '2250595860581';
@@ -1881,19 +1819,9 @@ revoir<!DOCTYPE html>
 
         function openAdminPinModal() {
             const modal = document.getElementById('admin-pin-modal');
-            const localPinBox = document.getElementById('admin-local-pin-fields');
             const pinInput = document.getElementById('admin-pin-input');
             const lockMsg = document.getElementById('admin-pin-lock-msg');
             if (lockMsg) lockMsg.classList.add('hidden');
-            if (localPinBox) localPinBox.classList.remove('hidden');
-
-            const lock = getLockoutInfo();
-            if (lock.lockedUntil && Date.now() < lock.lockedUntil && lockMsg) {
-                const secs = Math.ceil((lock.lockedUntil - Date.now()) / 1000);
-                lockMsg.textContent = `Accès temporairement bloqué (${secs}s restantes)`;
-                lockMsg.classList.remove('hidden');
-            }
-
             if (modal) {
                 if (pinInput) pinInput.value = '';
                 modal.classList.remove('hidden');
@@ -1909,22 +1837,16 @@ revoir<!DOCTYPE html>
         async function verifyAdminPin() {
             const lockMsg = document.getElementById('admin-pin-lock-msg');
             if (lockMsg) lockMsg.classList.add('hidden');
-
             const lock = getLockoutInfo();
             if (lock.lockedUntil && Date.now() < lock.lockedUntil) {
                 const secs = Math.ceil((lock.lockedUntil - Date.now()) / 1000);
-                if (lockMsg) {
-                    lockMsg.textContent = `Trop d'essais ratés. Réessayez dans ${secs}s.`;
-                    lockMsg.classList.remove('hidden');
-                }
+                if (lockMsg) { lockMsg.textContent = `Trop d'essais ratés. Réessayez dans ${secs}s.`; lockMsg.classList.remove('hidden'); }
                 return;
             }
-
             const val = document.getElementById('admin-pin-input').value.trim();
             if (!val) return;
             const inputHash = await hashAdminPin(val);
             const expectedHash = appSettings.adminPinHash || await hashAdminPin('2026');
-
             if (inputHash === expectedHash) {
                 setLockoutInfo({ attempts: 0, lockedUntil: 0 });
                 isAdminUnlocked = true;
@@ -1937,16 +1859,10 @@ revoir<!DOCTYPE html>
                 const attempts = (lock.attempts || 0) + 1;
                 if (attempts >= 3) {
                     setLockoutInfo({ attempts: 0, lockedUntil: Date.now() + 60000 });
-                    if (lockMsg) {
-                        lockMsg.textContent = "3 essais ratés : accès bloqué 60 secondes.";
-                        lockMsg.classList.remove('hidden');
-                    }
+                    if (lockMsg) { lockMsg.textContent = "3 essais ratés : accès bloqué 60 secondes."; lockMsg.classList.remove('hidden'); }
                 } else {
                     setLockoutInfo({ attempts, lockedUntil: 0 });
-                    if (lockMsg) {
-                        lockMsg.textContent = `Code PIN incorrect (${3 - attempts} essai(s) restant(s))`;
-                        lockMsg.classList.remove('hidden');
-                    }
+                    if (lockMsg) { lockMsg.textContent = `Code PIN incorrect (${3 - attempts} essai(s) restant(s))`; lockMsg.classList.remove('hidden'); }
                 }
                 document.getElementById('admin-pin-input').value = '';
             }
@@ -1992,11 +1908,23 @@ revoir<!DOCTYPE html>
             const prod = products.find(p => p.id === pid && p.visible !== false);
             if (!prod) return;
 
+            const stockQty = getProductStock(prod);
+            if (step > 0 && !canOrderProduct(prod)) {
+                showToast("Cet article est épuisé pour le moment");
+                return;
+            }
+
+            const maxAllowed = stockQty > 0 ? stockQty : 50;
             const idx = orderCart.findIndex(i => i.productId === pid);
             if (idx === -1 && step > 0) {
-                orderCart.push({ productId: pid, qty: Math.min(50, step) });
+                orderCart.push({ productId: pid, qty: Math.min(maxAllowed, step) });
             } else if (idx !== -1) {
-                orderCart[idx].qty = Math.min(50, orderCart[idx].qty + step);
+                const nextQty = orderCart[idx].qty + step;
+                if (step > 0 && nextQty > maxAllowed) {
+                    showToast(`Stock disponible : ${maxAllowed} maximum`);
+                    return;
+                }
+                orderCart[idx].qty = nextQty;
                 if (orderCart[idx].qty <= 0) orderCart.splice(idx, 1);
             }
             updateCartBadges();
@@ -2025,6 +1953,11 @@ revoir<!DOCTYPE html>
 
         function buildProductCardHTML(p) {
             const qty = getCartQty(p.id);
+            const stockQty = getProductStock(p);
+            const orderable = canOrderProduct(p);
+            const statusText = stockQty > 0 ? `En stock : ${stockQty}` : p.status;
+            const btnLabel = stockQty > 0 ? '+ Ajouter' : 'Commander / Précommander';
+
             return `
                 <article class="p-2.5 rounded-3xl bg-ferme-card border border-ferme-border flex flex-col justify-between gap-2.5 hover:border-ferme-green/60 transition">
                     <div>
@@ -2036,16 +1969,23 @@ revoir<!DOCTYPE html>
                                 ${escapeHTML(p.category)}
                             </span>
                         </div>
-                        <span class="block text-[10px] text-stone-400 truncate">${escapeHTML(p.status)} • ${escapeHTML(p.unit)}</span>
+                        <span class="block text-[10px] ${stockQty > 0 ? 'text-ferme-badgeText font-semibold' : 'text-sky-300'} truncate">
+                            ${escapeHTML(statusText)} • ${escapeHTML(p.unit)}
+                        </span>
                         <h4 class="text-xs font-semibold text-white leading-snug line-clamp-2 mt-0.5">${escapeHTML(p.name)}</h4>
                         <p class="text-[10px] text-stone-400 line-clamp-2 mt-1">${escapeHTML(p.desc)}</p>
                     </div>
                     <div class="pt-2 border-t border-ferme-border/70 space-y-2">
                         <span class="block text-xs font-bold text-ferme-badgeText">${formatPrice(p.price)}</span>
-                        ${qty === 0 ? `
+                        ${!orderable ? `
+                            <button type="button" disabled
+                                    class="w-full py-2 rounded-full bg-ferme-bg border border-ferme-border text-stone-500 text-[11px] font-semibold cursor-not-allowed">
+                                Épuisé
+                            </button>
+                        ` : (qty === 0 ? `
                             <button type="button" onclick="addToCart(${p.id}, 1)"
                                     class="w-full py-2 rounded-full bg-ferme-green hover:bg-ferme-greenHover text-white text-[11px] font-semibold transition">
-                                + Ajouter
+                                ${btnLabel}
                             </button>
                         ` : `
                             <div class="w-full flex items-center justify-between bg-ferme-bg border border-ferme-green/50 rounded-full px-2 py-1">
@@ -2053,7 +1993,7 @@ revoir<!DOCTYPE html>
                                 <span class="text-xs font-bold text-ferme-badgeText">${qty}</span>
                                 <button type="button" onclick="addToCart(${p.id}, 1)" class="w-6 h-6 rounded-full bg-ferme-green text-white font-bold text-xs">+</button>
                             </div>
-                        `}
+                        `)}
                     </div>
                 </article>
             `;
@@ -2179,8 +2119,12 @@ revoir<!DOCTYPE html>
         function populateOrderSelect() {
             const sel = document.getElementById('order-add-product-select');
             if (!sel) return;
-            const visibleProds = products.filter(p => p.visible !== false);
-            sel.innerHTML = visibleProds.map(p => `<option value="${p.id}">${escapeHTML(p.name)} — ${formatPrice(p.price)}</option>`).join('');
+            const availableProds = products.filter(p => canOrderProduct(p));
+            sel.innerHTML = availableProds.map(p => {
+                const stockQty = getProductStock(p);
+                const info = stockQty > 0 ? `Stock: ${stockQty}` : p.status;
+                return `<option value="${p.id}">${escapeHTML(p.name)} — ${formatPrice(p.price)} (${escapeHTML(info)})</option>`;
+            }).join('');
         }
 
         function addSelectedProductFromDropdown() {
@@ -2322,18 +2266,23 @@ revoir<!DOCTYPE html>
             const phone = phoneCheck.formatted;
             const items = [];
             let subtotal = 0;
-            orderCart.forEach(item => {
+            for (const item of orderCart) {
                 const p = products.find(prod => prod.id === item.productId && prod.visible !== false);
-                if (!p) return;
-                const unitPrice = Math.max(100, Number(p.price || 0));
+                if (!p) continue;
+                const stockQty = getProductStock(p);
                 const qty = Math.min(50, Math.max(1, parseInt(item.qty || 1, 10)));
+                if (stockQty > 0 && qty > stockQty) {
+                    showToast(`Stock insuffisant pour ${p.name} (${stockQty} disponible)`);
+                    return null;
+                }
+                const unitPrice = Math.max(100, Number(p.price || 0));
                 const lineTotal = unitPrice * qty;
                 subtotal += lineTotal;
                 items.push({
                     productId: p.id, name: p.name, category: p.category || 'Ferme', unit: p.unit || 'unité',
                     status: p.status || 'En stock', image: p.image || '', price: unitPrice, qty, lineTotal
                 });
-            });
+            }
 
             if (items.length === 0) {
                 showToast("Aucun article valide dans le panier");
@@ -2457,10 +2406,35 @@ revoir<!DOCTYPE html>
             completeValidatedOrder(order);
         }
 
+        function decrementStockForOrderItems(items) {
+            let changed = false;
+            (items || []).forEach(item => {
+                const prod = products.find(p => p.id === item.productId);
+                if (!prod) return;
+                const orderedQty = Math.max(0, parseInt(item.qty || 0, 10));
+                const currentStock = getProductStock(prod);
+                if (currentStock > 0) {
+                    const nextStock = Math.max(0, currentStock - orderedQty);
+                    prod.stock = nextStock;
+                    if (nextStock === 0 && prod.status === 'En stock') {
+                        prod.status = "En cours d'élevage";
+                    }
+                    changed = true;
+                }
+            });
+            if (changed) {
+                saveProductsState();
+                renderHomeGrowthAndFeatured();
+                renderShop();
+            }
+        }
+
         async function completeValidatedOrder(order) {
+            decrementStockForOrderItems(order.items);
             orderHistory.unshift(order);
             saveOrdersState();
             notifyAdminOfConfirmedOrder(order);
+            sendTelegramOrderAlert(order);
 
             orderCart = [];
             updateCartBadges();
@@ -2541,9 +2515,11 @@ revoir<!DOCTYPE html>
         function sendOrderToWhatsApp() {
             const order = buildOrderPayload();
             if (!order) return;
+            decrementStockForOrderItems(order.items);
             orderHistory.unshift(order);
             saveOrdersState();
             notifyAdminOfConfirmedOrder(order);
+            sendTelegramOrderAlert(order);
             const url = buildWhatsAppOrderUrl(order);
             window.open(url, '_blank', 'noopener,noreferrer');
         }
@@ -2578,15 +2554,6 @@ revoir<!DOCTYPE html>
             if (saveBtn) saveBtn.classList.toggle('hidden', hasSavedProfile);
             if (editAction) editAction.classList.toggle('hidden', !hasSavedProfile);
             if (headerLabel) headerLabel.textContent = hasSavedProfile ? clientProfile.name.split(' ')[0] : 'Compte';
-
-            const orderName = document.getElementById('order-client-name');
-            const orderPhone = document.getElementById('order-client-phone');
-            const orderLoc = document.getElementById('order-location-input');
-            const orderDetail = document.getElementById('order-location-detail');
-            if (orderName && !orderName.value && clientProfile.name) orderName.value = clientProfile.name;
-            if (orderPhone && !orderPhone.value && clientProfile.phone) orderPhone.value = clientProfile.phone;
-            if (orderLoc && !orderLoc.value && clientProfile.location) orderLoc.value = clientProfile.location;
-            if (orderDetail && !orderDetail.value && clientProfile.locationDetail) orderDetail.value = clientProfile.locationDetail;
         }
 
         function saveClientProfile(e) {
@@ -2638,25 +2605,6 @@ revoir<!DOCTYPE html>
             `).join('');
         }
 
-        async function pushRemoteSettingsToSupabase() {
-            if (!supabaseClient || !supabaseAdminSession || !supabaseSchemaReady) return;
-            try {
-                await supabaseClient.from('app_settings').upsert({
-                    id: 1,
-                    brand_tagline: appSettings.brandTagline,
-                    brand_name: appSettings.brandName,
-                    brand_subtitle: appSettings.brandSubtitle,
-                    hero_badge: appSettings.heroBadge,
-                    hero_title: appSettings.heroTitle,
-                    hero_desc: appSettings.heroDesc,
-                    wa_number: appSettings.waNumber,
-                    phone_display: appSettings.phoneDisplay,
-                    contact_subtitle: appSettings.contactSubtitle,
-                    commune_fees: appSettings.communeFees
-                });
-            } catch (err) {}
-        }
-
         function switchAdminSection(sec) {
             const sectionMap = {
                 catalog: 'admin-sec-catalog',
@@ -2681,10 +2629,6 @@ revoir<!DOCTYPE html>
             if (!isAdminUnlocked) return;
             const file = e.target.files && e.target.files[0];
             if (!file) return;
-            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-                showToast("Format image non autorisé");
-                return;
-            }
             const reader = new FileReader();
             reader.onload = function(ev) {
                 const dataUrl = ev.target.result;
@@ -2798,7 +2742,6 @@ revoir<!DOCTYPE html>
             appSettings.heroTitle = sanitizeInput(document.getElementById('set-hero-title').value, 90);
             appSettings.heroDesc = sanitizeInput(document.getElementById('set-hero-desc').value, 300);
             saveAppSettingsState();
-            await pushRemoteSettingsToSupabase();
             applyAppSettingsToUI();
             showToast("Logo et page d'accueil mis à jour");
         }
@@ -2813,7 +2756,6 @@ revoir<!DOCTYPE html>
             });
             appSettings.communeFees = newFees;
             saveAppSettingsState();
-            await pushRemoteSettingsToSupabase();
             rebuildAbidjanSearchIndex();
             updateOrderEstimate();
             showToast("Tarifs des 13 communes mis à jour");
@@ -2841,7 +2783,6 @@ revoir<!DOCTYPE html>
             }
 
             saveAppSettingsState();
-            await pushRemoteSettingsToSupabase();
             applyAppSettingsToUI();
             showToast("Paramètres et sécurité enregistrés");
         }
@@ -2852,24 +2793,9 @@ revoir<!DOCTYPE html>
             const visitsEl = document.getElementById('admin-stat-visits');
             const ordersEl = document.getElementById('admin-stat-orders');
             const prodsEl = document.getElementById('admin-stat-products');
-            const badgeEl = document.getElementById('admin-session-badge');
 
-            if (badgeEl) {
-                badgeEl.textContent = remoteVisitorStats
-                    ? 'Compteur visiteurs en direct connecté'
-                    : 'Compteur visiteurs actif';
-            }
-
-            if (usersEl) {
-                usersEl.textContent = remoteVisitorStats
-                    ? remoteVisitorStats.uniqueVisitors
-                    : ((appAnalytics.visitors || []).length || 1);
-            }
-            if (visitsEl) {
-                visitsEl.textContent = remoteVisitorStats
-                    ? remoteVisitorStats.totalVisits
-                    : (appAnalytics.totalVisits || 1);
-            }
+            if (usersEl) usersEl.textContent = remoteVisitorStats ? remoteVisitorStats.uniqueVisitors : ((appAnalytics.visitors || []).length || 1);
+            if (visitsEl) visitsEl.textContent = remoteVisitorStats ? remoteVisitorStats.totalVisits : (appAnalytics.totalVisits || 1);
             if (ordersEl) ordersEl.textContent = orderHistory.length;
             if (prodsEl) prodsEl.textContent = products.length;
 
@@ -2885,13 +2811,15 @@ revoir<!DOCTYPE html>
             const grid = document.getElementById('admin-products-grid');
             if (!grid) return;
 
-            grid.innerHTML = products.map(p => `
+            grid.innerHTML = products.map(p => {
+                const stockQty = getProductStock(p);
+                return `
                 <div class="p-2.5 rounded-2xl bg-ferme-card border border-ferme-border flex flex-col justify-between gap-2">
                     <div>
                         <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}"
                              onerror="this.src='https://placehold.co/300x200/1F2620/5CD68D?text=Produit'"
                              class="w-full h-24 rounded-xl object-cover border border-ferme-border mb-2">
-                        <span class="inline-block px-2 py-0.5 rounded-full bg-ferme-badgeBg text-ferme-badgeText text-[9px] font-semibold">${escapeHTML(p.status)}</span>
+                        <span class="inline-block px-2 py-0.5 rounded-full bg-ferme-badgeBg text-ferme-badgeText text-[9px] font-semibold">${escapeHTML(p.status)} • Stock: ${stockQty}</span>
                         <h4 class="text-xs font-semibold text-white line-clamp-2 mt-1">${escapeHTML(p.name)}</h4>
                         <p class="text-xs font-bold text-ferme-badgeText mt-0.5">${formatPrice(p.price)}</p>
                         <p class="text-[10px] text-stone-400 mt-1">Ajouté : ${escapeHTML(p.addedAt || 'Catalogue initial')}</p>
@@ -2907,17 +2835,14 @@ revoir<!DOCTYPE html>
                         </button>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
 
         function handleAdminImageUpload(e) {
             if (!isAdminUnlocked) return;
             const file = e.target.files && e.target.files[0];
             if (!file) return;
-            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-                showToast("Format image non autorisé");
-                return;
-            }
             const reader = new FileReader();
             reader.onload = function(ev) {
                 document.getElementById('admin-prod-image').value = ev.target.result;
@@ -2934,6 +2859,7 @@ revoir<!DOCTYPE html>
             const category = document.getElementById('admin-prod-category').value;
             const price = Math.max(100, Math.min(1000000, Number(document.getElementById('admin-prod-price').value)));
             const unit = sanitizeInput(document.getElementById('admin-prod-unit').value, 40);
+            const stock = Math.max(0, Math.min(9999, parseInt(document.getElementById('admin-prod-stock')?.value || '0', 10)));
             const status = document.getElementById('admin-prod-status').value;
             const image = document.getElementById('admin-prod-image').value.trim() || 'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=900&q=80';
             const desc = sanitizeInput(document.getElementById('admin-prod-desc').value, 250);
@@ -2942,13 +2868,13 @@ revoir<!DOCTYPE html>
                 const numId = Number(idVal);
                 const idx = products.findIndex(p => p.id === numId);
                 if (idx !== -1) {
-                    products[idx] = { ...products[idx], name, category, price, unit, status, image, desc };
+                    products[idx] = { ...products[idx], name, category, price, unit, stock, status, image, desc };
                 }
                 showToast("Produit mis à jour");
             } else {
                 const newId = Date.now();
                 const addedAt = formatNowDateTime();
-                products.unshift({ id: newId, name, category, price, unit, status, desc, image, addedAt, visible: true });
+                products.unshift({ id: newId, name, category, price, unit, stock, status, desc, image, addedAt, visible: true });
                 showToast("Produit ajouté au catalogue");
             }
 
@@ -2970,6 +2896,8 @@ revoir<!DOCTYPE html>
             document.getElementById('admin-prod-category').value = p.category;
             document.getElementById('admin-prod-price').value = p.price;
             document.getElementById('admin-prod-unit').value = p.unit;
+            const stockInp = document.getElementById('admin-prod-stock');
+            if (stockInp) stockInp.value = getProductStock(p);
             document.getElementById('admin-prod-status').value = p.status;
             document.getElementById('admin-prod-image').value = p.image;
             document.getElementById('admin-prod-desc').value = p.desc || '';
@@ -3001,63 +2929,19 @@ revoir<!DOCTYPE html>
                 return;
             }
             list.innerHTML = orderHistory.map((o, idx) => {
-                const isNew = idx < unreadAdminOrdersCount;
                 const waUrl = buildWhatsAppOrderUrl(o);
-                const detailedItems = enrichOrderItemsMetadata(o.items);
-
-                const itemsCardsHtml = detailedItems.map(item => `
-                    <div class="p-2 rounded-xl bg-ferme-bg border border-ferme-border/90 flex items-start gap-2.5">
-                        <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}"
-                             onerror="this.src='https://placehold.co/100x100/1F2620/5CD68D?text=NF'"
-                             class="w-12 h-12 rounded-lg object-cover border border-ferme-border shrink-0">
-                        <div class="flex-1 min-w-0 space-y-0.5">
-                            <div class="flex items-center justify-between gap-1.5">
-                                <p class="text-[11px] font-bold text-white truncate">${escapeHTML(item.name)}</p>
-                                <span class="text-[11px] font-extrabold text-ferme-badgeText shrink-0">${formatPrice(item.lineTotal)}</span>
-                            </div>
-                            <p class="text-[10px] text-stone-300">
-                                Réf. <strong class="text-amber-300">#${escapeHTML(item.productId)}</strong> • Qté : <strong class="text-white">${item.qty}</strong> • PU : <strong class="text-white">${formatPrice(item.price)}</strong>
-                            </p>
-                            <div class="flex items-center justify-between gap-2 pt-0.5">
-                                <span class="text-[10px] text-stone-400 truncate">
-                                    ${escapeHTML(item.category)} • ${escapeHTML(item.unit)} • <span class="text-ferme-badgeText">${escapeHTML(item.status)}</span>
-                                </span>
-                                <button type="button" onclick="locateProductInAdmin('${escapeHTML(item.productId)}')"
-                                        class="px-2 py-0.5 rounded-full bg-ferme-card border border-ferme-green/50 text-[9px] font-semibold text-ferme-badgeText hover:bg-ferme-green hover:text-white transition shrink-0">
-                                    Retrouver
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
-
                 return `
-                    <div class="p-3.5 rounded-2xl bg-ferme-card border ${isNew ? 'border-ferme-green' : 'border-ferme-border'} space-y-2.5">
+                    <div class="p-3.5 rounded-2xl bg-ferme-card border border-ferme-border space-y-2">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
-                                <div class="flex items-center gap-1.5 flex-wrap">
-                                    <p class="text-xs font-bold text-white truncate">${escapeHTML(o.client)} • ${escapeHTML(o.id)}</p>
-                                    ${isNew ? '<span class="px-2 py-0.5 rounded-full bg-ferme-badgeBg text-ferme-badgeText text-[9px] font-bold shrink-0">Nouveau</span>' : ''}
-                                </div>
+                                <p class="text-xs font-bold text-white truncate">${escapeHTML(o.client)} • ${escapeHTML(o.id)}</p>
                                 <p class="text-[11px] text-stone-400 truncate">${escapeHTML(o.date)} • ${escapeHTML(o.location)}</p>
-                                <p class="text-xs font-bold text-ferme-badgeText mt-0.5">Total : ${formatPrice(o.total)} • ${escapeHTML(o.payment || '')}</p>
+                                <p class="text-xs font-bold text-ferme-badgeText mt-0.5">Total : ${formatPrice(o.total)}</p>
                             </div>
                             <div class="flex flex-col gap-1.5 shrink-0">
-                                <button type="button" onclick="openOrderDetailsModal(${idx})"
-                                        class="px-3 py-1.5 rounded-full bg-ferme-badgeBg text-ferme-badgeText text-[10px] font-bold">
-                                    Voir infos
-                                </button>
-                                <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
-                                   class="px-3 py-1.5 rounded-full bg-[#25D366]/20 border border-[#25D366]/50 text-[#5CD68D] text-[10px] font-bold text-center">
-                                    WhatsApp
-                                </a>
+                                <button type="button" onclick="openOrderDetailsModal(${idx})" class="px-3 py-1.5 rounded-full bg-ferme-badgeBg text-ferme-badgeText text-[10px] font-bold">Voir infos</button>
+                                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[#25D366]/20 border border-[#25D366]/50 text-[#5CD68D] text-[10px] font-bold text-center">WhatsApp</a>
                             </div>
-                        </div>
-                        <div class="space-y-1.5 pt-1 border-t border-ferme-border/70">
-                            <p class="text-[10px] font-semibold uppercase tracking-wider text-stone-400">
-                                Produits commandés (${detailedItems.reduce((s, x) => s + x.qty, 0)})
-                            </p>
-                            ${itemsCardsHtml}
                         </div>
                     </div>
                 `;
@@ -3068,43 +2952,16 @@ revoir<!DOCTYPE html>
             if (!isAdminUnlocked) return;
             const o = orderHistory[idx];
             if (!o) return;
-            const detailedItems = enrichOrderItemsMetadata(o.items);
-            const feeModalLabel = o.fee === 0 ? '0 FCFA (OFFERTE)' : formatPrice(o.fee);
             const body = document.getElementById('order-details-body');
             if (body) {
                 body.innerHTML = `
                     <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border space-y-1">
                         <p><strong class="text-white">Référence :</strong> ${escapeHTML(o.id)}</p>
-                        <p><strong class="text-white">Date &amp; Heure :</strong> ${escapeHTML(o.date)}</p>
                         <p><strong class="text-white">Client :</strong> ${escapeHTML(o.client)}</p>
                         <p><strong class="text-white">Téléphone :</strong> ${escapeHTML(o.phone)}</p>
-                        <p><strong class="text-white">Lieu de livraison :</strong> ${escapeHTML(o.location)}</p>
+                        <p><strong class="text-white">Lieu :</strong> ${escapeHTML(o.location)}</p>
                         <p><strong class="text-white">Paiement :</strong> ${escapeHTML(o.payment)}</p>
-                    </div>
-                    <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border space-y-2">
-                        <p class="font-bold text-white">Articles commandés (identification complète) :</p>
-                        ${detailedItems.map(i => `
-                            <div class="p-2 rounded-xl bg-ferme-card border border-ferme-border flex items-start gap-2.5">
-                                <img src="${escapeHTML(i.image)}" alt="${escapeHTML(i.name)}"
-                                     onerror="this.src='https://placehold.co/100x100/1F2620/5CD68D?text=NF'"
-                                     class="w-12 h-12 rounded-lg object-cover border border-ferme-border shrink-0">
-                                <div class="flex-1 min-w-0 space-y-0.5 text-[11px]">
-                                    <p class="font-bold text-white">${escapeHTML(i.name)}</p>
-                                    <p class="text-stone-300">ID produit : <strong class="text-amber-300">#${escapeHTML(i.productId)}</strong> • Catégorie : <strong class="text-white">${escapeHTML(i.category)}</strong></p>
-                                    <p class="text-stone-300">Format : <strong class="text-white">${escapeHTML(i.unit)}</strong> • Statut : <strong class="text-ferme-badgeText">${escapeHTML(i.status)}</strong></p>
-                                    <p class="text-stone-300">Quantité : <strong class="text-white">${i.qty}</strong> × ${formatPrice(i.price)} = <strong class="text-ferme-badgeText">${formatPrice(i.lineTotal)}</strong></p>
-                                    <button type="button" onclick="locateProductInAdmin('${escapeHTML(i.productId)}')"
-                                            class="mt-1 px-2.5 py-1 rounded-full bg-ferme-badgeBg text-ferme-badgeText text-[10px] font-bold">
-                                        Retrouver ce produit dans le catalogue
-                                    </button>
-                                </div>
-                            </div>
-                        `).join('')}
-                        <div class="pt-2 border-t border-ferme-border space-y-1">
-                            <p>Sous-total : <strong class="text-white">${formatPrice(o.subtotal)}</strong></p>
-                            <p>Livraison : <strong class="text-white">${feeModalLabel}</strong></p>
-                            <p class="text-sm text-ferme-badgeText font-bold">Total : ${formatPrice(o.total)}</p>
-                        </div>
+                        <p><strong class="text-white">Total :</strong> ${formatPrice(o.total)}</p>
                     </div>
                 `;
             }
@@ -3116,17 +2973,15 @@ revoir<!DOCTYPE html>
         }
 
         function renderInitialUI() {
-            try {
-                applyAppSettingsToUI();
-                applyClientProfileToUI();
-                updateCartBadges();
-                renderHomeGrowthAndFeatured();
-                renderShop();
-                populateOrderSelect();
-                renderOrderCart();
-                syncPaymentSelectionUI();
-                safeCreateIcons();
-            } catch (err) {}
+            applyAppSettingsToUI();
+            applyClientProfileToUI();
+            updateCartBadges();
+            renderHomeGrowthAndFeatured();
+            renderShop();
+            populateOrderSelect();
+            renderOrderCart();
+            syncPaymentSelectionUI();
+            safeCreateIcons();
         }
 
         async function initApp() {
@@ -3134,10 +2989,7 @@ revoir<!DOCTYPE html>
             loadState();
             renderInitialUI();
             try {
-                await Promise.race([
-                    syncSupabaseStateOnLoad(),
-                    new Promise(resolve => setTimeout(resolve, 2500))
-                ]);
+                await Promise.race([syncSupabaseStateOnLoad(), new Promise(resolve => setTimeout(resolve, 2500))]);
             } catch (err) {}
             renderInitialUI();
         }
@@ -3149,4 +3001,4 @@ revoir<!DOCTYPE html>
         }
     </script>
 </body>
-</html> le fichet a coller
+</html>
