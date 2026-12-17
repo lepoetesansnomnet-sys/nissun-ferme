@@ -479,7 +479,7 @@
                             <i data-lucide="message-circle" class="w-4 h-4"></i>
                             Envoyer sur WhatsApp (0595860581)
                         </a>
-                        <button type="button" onclick="resetQuickOrderForm()"
+                        <button type="button" onclick="resetQuickOrderForm(true)"
                                 class="w-full py-2.5 px-5 rounded-full bg-ferme-green text-white text-xs font-bold">
                             Passer une autre commande
                         </button>
@@ -2524,7 +2524,7 @@
             window.open(url, '_blank', 'noopener,noreferrer');
         }
 
-        function resetQuickOrderForm() {
+        function resetQuickOrderForm(goToShop = false) {
             pendingPrepaidOrder = null;
             const senderInput = document.getElementById('order-payment-sender');
             if (senderInput) senderInput.value = '';
@@ -2533,6 +2533,7 @@
             document.getElementById('order-confirmation-card')?.classList.add('hidden');
             syncPaymentSelectionUI();
             renderOrderCart();
+            if (goToShop) switchTab('shop');
         }
 
         function applyClientProfileToUI() {
@@ -2954,14 +2955,60 @@
             if (!o) return;
             const body = document.getElementById('order-details-body');
             if (body) {
+                const detailedItems = enrichOrderItemsMetadata(o.items);
+                const feeLabel = o.fee === 0 ? '0 FCFA (OFFERTE)' : formatPrice(o.fee);
+                const itemsHtml = detailedItems.map((i, itemIdx) => `
+                    <div class="p-2.5 rounded-xl bg-ferme-card border border-ferme-border space-y-2">
+                        <div class="flex items-start gap-2.5">
+                            <img src="${escapeHTML(i.image)}" alt="${escapeHTML(i.name)}"
+                                 onerror="this.src='https://placehold.co/100x100/1F2620/5CD68D?text=NF'"
+                                 class="w-12 h-12 rounded-xl object-cover border border-ferme-border shrink-0">
+                            <div class="min-w-0 flex-1 space-y-0.5">
+                                <p class="text-xs font-bold text-white leading-snug">${itemIdx + 1}. ${escapeHTML(i.name)}</p>
+                                <p class="text-[10px] text-stone-400">
+                                    ID #${escapeHTML(i.productId)} • ${escapeHTML(i.category)} • ${escapeHTML(i.unit)}
+                                </p>
+                                <p class="text-[10px] text-stone-300">
+                                    Statut : <span class="text-ferme-badgeText font-semibold">${escapeHTML(i.status)}</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-1.5 border-t border-ferme-border/70 text-[11px]">
+                            <span class="text-stone-300">${i.qty} × ${formatPrice(i.price)} = <strong class="text-ferme-badgeText">${formatPrice(i.lineTotal)}</strong></span>
+                            <button type="button" onclick="locateProductInAdmin('${escapeHTML(i.productId)}')"
+                                    class="px-2.5 py-1 rounded-full bg-ferme-badgeBg border border-ferme-green/40 text-ferme-badgeText text-[10px] font-bold hover:bg-ferme-green hover:text-white transition">
+                                Voir fiche produit
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
                 body.innerHTML = `
                     <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border space-y-1">
                         <p><strong class="text-white">Référence :</strong> ${escapeHTML(o.id)}</p>
+                        <p><strong class="text-white">Date :</strong> ${escapeHTML(o.date)}</p>
                         <p><strong class="text-white">Client :</strong> ${escapeHTML(o.client)}</p>
                         <p><strong class="text-white">Téléphone :</strong> ${escapeHTML(o.phone)}</p>
                         <p><strong class="text-white">Lieu :</strong> ${escapeHTML(o.location)}</p>
                         <p><strong class="text-white">Paiement :</strong> ${escapeHTML(o.payment)}</p>
-                        <p><strong class="text-white">Total :</strong> ${formatPrice(o.total)}</p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-ferme-badgeText">Produits commandés (${detailedItems.length})</p>
+                        ${itemsHtml}
+                    </div>
+                    <div class="p-3 rounded-2xl bg-ferme-bg border border-ferme-border space-y-1 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-stone-400">Sous-total</span>
+                            <span class="font-semibold text-white">${formatPrice(o.subtotal)}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-stone-400">Livraison</span>
+                            <span class="font-semibold text-ferme-badgeText">${feeLabel}</span>
+                        </div>
+                        <div class="flex justify-between pt-1.5 border-t border-ferme-border text-sm">
+                            <span class="font-bold text-white">Total</span>
+                            <span class="font-extrabold text-ferme-badgeText">${formatPrice(o.total)}</span>
+                        </div>
                     </div>
                 `;
             }
