@@ -1077,11 +1077,8 @@
         const SUPABASE_URL = 'https://uqhhuoghuihfclujrgtl.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_2fXz4o5gXSq6aduUexZ4cg_4JdolsdP';
 
-        const TELEGRAM_BOT_TOKEN = '9235954816:AAGZdE9pJgjaEJjnl6neTMevq9g29okjGmk';
-        const TELEGRAM_CHAT_ID = '7765433808';
-
         async function sendTelegramOrderAlert(order) {
-            if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID || !order) return;
+            if (!order) return;
             try {
                 const feeText = order.fee === 0 ? '0 FCFA (OFFERTE)' : formatPrice(order.fee);
                 const msgLines = [
@@ -1099,11 +1096,10 @@
                     `Livraison : ${feeText}`,
                     `💰 TOTAL : ${formatPrice(order.total)}`
                 ];
-                await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                await fetch('/api/telegram', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        chat_id: TELEGRAM_CHAT_ID,
                         text: msgLines.join('\n')
                     })
                 });
@@ -1111,7 +1107,6 @@
                 console.warn('Alerte Telegram non envoyée :', err);
             }
         }
-
         let supabaseClient = null;
         let supabaseAdminSession = null;
         let remoteVisitorStats = null;
