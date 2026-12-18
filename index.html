@@ -2814,15 +2814,24 @@
             return { label: 'En attente', badgeClass: 'bg-amber-500/20 text-amber-300 border border-amber-400/50' };
         }
 
-        function updateOrderDeliveryStatus(idx, newStatus) {
+function updateOrderDeliveryStatus(idx, newStatus) {
             if (!isAdminUnlocked) return;
-            if (!orderHistory[idx]) return;
-            orderHistory[idx].deliveryStatus = newStatus;
+            const order = orderHistory[idx];
+            if (!order) return;
+
+            const currentStatus = order.deliveryStatus || 'En attente';
+            if (currentStatus === newStatus) return;
+
+            const confirmed = window.confirm(
+                `Voulez-vous vraiment passer la commande ${order.id} (${order.client}) au statut « ${newStatus} » ?`
+            );
+            if (!confirmed) return;
+
+            order.deliveryStatus = newStatus;
             saveOrdersState();
             renderAdminOrdersList();
             showToast(`Statut mis à jour : ${newStatus}`);
         }
-
         function renderAdminProductsGrid() {
             const grid = document.getElementById('admin-products-grid');
             if (!grid) return;
