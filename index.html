@@ -1079,9 +1079,6 @@
         const SUPABASE_URL = 'https://uqhhuoghuihfclujrgtl.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_2fXz4o5gXSq6aduUexZ4cg_4JdolsdP';
 
-        const TELEGRAM_BOT_TOKEN = '9235954816:AAGZdE9pJgjaEJjnl6neTMevq9g29okjGmk';
-        const TELEGRAM_CHAT_ID = '7765433808';
-
         const NATURAL_LOGO_IMAGE_SRC = 'WhatsApp Image 2026-11-28 at 16.22.16.jpeg';
         const FALLBACK_NISSUN_LOGO = 'https://placehold.co/160x160/193C27/5CD68D?text=NF';
 
@@ -1253,21 +1250,14 @@
                     `Livraison : ${feeText}`,
                     `💰 TOTAL : ${formatPrice(order.total)}`
                 ];
-                // Appel via l'API serveur Vercel (/api/telegram) en priorité pour cacher les secrets
+                // Appel exclusif via l'API serveur Vercel (/api/telegram) : aucun secret exposé côté client
                 const apiRes = await fetch('/api/telegram', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ text: msgLines.join('\n') })
                 });
-                if (!apiRes.ok && TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
-                    await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            chat_id: TELEGRAM_CHAT_ID,
-                            text: msgLines.join('\n')
-                        })
-                    });
+                if (!apiRes.ok) {
+                    console.warn('Alerte Telegram refusée par /api/telegram :', apiRes.status);
                 }
             } catch (err) {
                 console.warn('Alerte Telegram non envoyée :', err);
