@@ -1032,16 +1032,18 @@
                     </button>
                 </div>
 
-                <div id="admin-local-pin-fields" class="space-y-2">
-                    <p class="text-xs text-stone-400">Saisissez votre code PIN personnel pour gérer la ferme.</p>
-                    <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="8" placeholder="Code PIN"
+                <div id="admin-supabase-auth-fields" class="space-y-2.5">
+                    <p class="text-xs text-stone-400">Connectez-vous avec votre compte Admin Supabase pour synchroniser tous vos appareils en temps réel.</p>
+                    <input type="email" id="admin-email-input" autocomplete="username" placeholder="E-mail administrateur"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white placeholder-stone-500 focus:outline-none focus:border-ferme-green">
+                    <input type="password" id="admin-password-input" autocomplete="current-password" placeholder="Mot de passe"
                            onkeydown="if(event.key==='Enter'){event.preventDefault();verifyAdminPin();}"
-                           class="w-full px-4 py-3 rounded-xl bg-ferme-bg border border-ferme-border text-center text-base font-bold tracking-widest text-white focus:outline-none focus:border-ferme-green">
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white placeholder-stone-500 focus:outline-none focus:border-ferme-green">
                 </div>
 
                 <p id="admin-pin-lock-msg" class="hidden text-xs text-rose-400 text-center font-medium"></p>
                 <button type="button" id="admin-unlock-btn" onclick="verifyAdminPin()" class="w-full py-3 rounded-full bg-ferme-green text-white font-bold text-xs">
-                    Déverrouiller
+                    Se connecter
                 </button>
             </div>
         </div>
@@ -1077,6 +1079,161 @@
         const SUPABASE_URL = 'https://uqhhuoghuihfclujrgtl.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_2fXz4o5gXSq6aduUexZ4cg_4JdolsdP';
 
+        const TELEGRAM_BOT_TOKEN = '9235954816:AAGZdE9pJgjaEJjnl6neTMevq9g29okjGmk';
+        const TELEGRAM_CHAT_ID = '7765433808';
+
+        const NATURAL_LOGO_IMAGE_SRC = 'WhatsApp Image 2026-11-28 at 16.22.16.jpeg';
+        const FALLBACK_NISSUN_LOGO = 'https://placehold.co/160x160/193C27/5CD68D?text=NF';
+
+        const TWO_THOUSAND_ZONES = ['anyama', 'bingerville', 'songon', "n'dotré", 'ndotre'];
+
+        const DEFAULT_COMMUNE_FEES = {
+            'Abobo': 1500, 'Adjamé': 1500, 'Anyama': 2000, 'Attécoubé': 1500,
+            'Bingerville': 2000, 'Cocody': 1500, 'Koumassi': 1500, 'Marcory': 1500,
+            'Plateau': 1500, 'Port-Bouët': 1500, 'Songon': 2000, 'Treichville': 1500,
+            'Yopougon': 1500
+        };
+
+        const ABIDJAN_COMMUNES_DATA = Object.keys(DEFAULT_COMMUNE_FEES).map(commune => ({
+            commune,
+            fee: DEFAULT_COMMUNE_FEES[commune],
+            quartiers: []
+        }));
+
+        const DEFAULT_APP_SETTINGS = {
+            logoUrl: NATURAL_LOGO_IMAGE_SRC,
+            brandTagline: 'BIO • NATURE',
+            brandName: 'NISSUN',
+            brandSubtitle: 'FERME',
+            heroBadge: 'Élevage 100 % naturel',
+            heroTitle: 'Du bio, sans accélérateurs chimiques',
+            heroDesc: "Nous élevons nos volailles lentement, au rythme de la nature. Chaque croissance est progressive, sans additifs : c'est ce qui donne une chair savoureuse et des œufs pleins de goût.",
+            waNumber: '2250595860581',
+            phoneDisplay: '+225 05 95 86 05 81',
+            contactSubtitle: "Ferme située à Anyama • Livraison dans les 13 communes d'Abidjan",
+            q1Title: '100 % Sans accélérateurs chimiques',
+            q1Desc: 'Croissance lente, alimentation naturelle aux céréales et fourrage frais.',
+            q2Title: "Partenaires & Restaurants d'Abidjan",
+            q2Desc: 'Approvisionnement régulier à Anyama, Cocody, Riviera, Marcory et Yopougon.',
+            promoEnabled: true,
+            promoPeriod: 'Offre de la semaine',
+            promoTitle: 'Pack Découverte Fermier & Livraison Offerte dès 20 000 FCFA',
+            promoDesc: 'Commandez nos volailles naturelles et profitez de la livraison offerte dès le seuil atteint.',
+            freeDeliveryEnabled: true,
+            freeDeliveryThreshold: 20000,
+            communeFees: { ...DEFAULT_COMMUNE_FEES }
+        };
+
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 1, name: "Lapin d'élevage naturel, 1,5 kg", category: "Lapins", price: 9800, unit: "1,5 kg", stock: 2, status: "En stock",
+                desc: "Lapin élevé en plein air avec fourrage frais et céréales sans additifs.",
+                image: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=900&q=80",
+                addedAt: "Catalogue initial", visible: true, featured: true
+            },
+            {
+                id: 2, name: "Poulet local fermier, 1,8 kg", category: "Volailles", price: 5500, unit: "1,8 kg", stock: 2, status: "En stock",
+                desc: "Élevé lentement en liberté à Anyama, nourri aux céréales locales sans accélérateurs chimiques.",
+                image: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=900&q=80",
+                addedAt: "Catalogue initial", visible: true
+            },
+            {
+                id: 3, name: "Canard fermier naturel, 2,4 kg", category: "Canards & Pintades", price: 10000, unit: "2,4 kg", stock: 0, status: "En cours d'élevage",
+                desc: "Canard élevé au grand air avec parcours herbeux et alimentation 100 % naturelle.",
+                image: "https://images.unsplash.com/photo-1555852095-64e7428df0fa?auto=format&fit=crop&w=900&q=80",
+                addedAt: "Catalogue initial", visible: true
+            },
+            {
+                id: 4, name: "Poule Brahma de race, 3,2 kg", category: "Volailles", price: 15000, unit: "3,2 kg", stock: 0, status: "En cours d'élevage",
+                desc: "Volaille majestueuse élevée naturellement sans hormones ni stimulateurs.",
+                image: "https://images.unsplash.com/photo-1563281577-a7be47e20db9?auto=format&fit=crop&w=900&q=80",
+                addedAt: "Catalogue initial", visible: true
+            },
+            {
+                id: 5, name: "Pintade fermière locale, 1,4 kg", category: "Canards & Pintades", price: 6500, unit: "1,4 kg", stock: 0, status: "En cours d'élevage",
+                desc: "Chair ferme et savoureuse, élevée au rythme de la nature.",
+                image: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=900&q=80",
+                addedAt: "Catalogue initial", visible: true
+            },
+            {
+                id: 6, name: "Lot de 6 Cailles fermières", category: "Volailles", price: 6000, unit: "lot de 6", stock: 0, status: "En cours d'élevage",
+                desc: "Cailles tendres élevées naturellement sans additifs chimiques.",
+                image: "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=80",
+                addedAt: "Catalogue initial", visible: true
+            }
+        ];
+
+        let products = [...DEFAULT_PRODUCTS];
+        let orderHistory = [];
+        let orderCart = [];
+        let clientProfile = {};
+        let appSettings = { ...DEFAULT_APP_SETTINGS, communeFees: { ...DEFAULT_COMMUNE_FEES } };
+        let appAnalytics = { visitors: [], totalVisits: 0 };
+        let selectedShopCategory = 'ALL';
+        let isAdminUnlocked = false;
+        let adminIdleTimer = null;
+        let brandTapCount = 0;
+        let brandTapTimer = null;
+        let unreadAdminOrdersCount = 0;
+        let pendingPrepaidOrder = null;
+        let ABIDJAN_SEARCH_INDEX = [];
+
+        function safeCreateIcons() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (e) {}
+        }
+
+        function resetAdminIdleTimer() {
+            clearTimeout(adminIdleTimer);
+            adminIdleTimer = setTimeout(() => {
+                if (isAdminUnlocked) lockAdminSession();
+            }, 15 * 60 * 1000);
+        }
+
+        function getProductStock(product) {
+            if (!product) return 0;
+            if (typeof product.stock === 'number' && !Number.isNaN(product.stock)) {
+                return Math.max(0, Math.floor(product.stock));
+            }
+            return product.status === 'En stock' ? 2 : 0;
+        }
+
+        function canOrderProduct(product) {
+            if (!product || product.visible === false) return false;
+            return true;
+        }
+
+        function normalizeProductsStock() {
+            products = (products || []).map(p => {
+                const stockVal = getProductStock(p);
+                let nextStatus = p.status || (stockVal > 0 ? 'En stock' : "En cours d'élevage");
+                if (stockVal <= 0 && nextStatus === 'En stock') nextStatus = "En cours d'élevage";
+                return { ...p, stock: stockVal, status: nextStatus };
+            });
+        }
+
+        function rebuildAbidjanSearchIndex() {
+            const fees = (appSettings && appSettings.communeFees) ? appSettings.communeFees : DEFAULT_COMMUNE_FEES;
+            ABIDJAN_SEARCH_INDEX = ABIDJAN_COMMUNES_DATA.map(c => ({
+                label: c.commune,
+                commune: c.commune,
+                type: 'Commune',
+                fee: typeof fees[c.commune] === 'number' ? fees[c.commune] : c.fee,
+                searchKey: c.commune.toLowerCase()
+            }));
+        }
+
+        function validateCIPhone(rawPhone) {
+            const digits = String(rawPhone || '').replace(/\D/g, '');
+            const local = digits.startsWith('225') && digits.length >= 13 ? digits.slice(3) : digits;
+            const valid = /^(01|05|07)\d{8}$/.test(local);
+            const formatted = valid ? local.replace(/(\d{2})(?=\d)/g, '$1 ').trim() : String(rawPhone || '').trim();
+            return { valid, digits: local, formatted };
+        }
+
         async function sendTelegramOrderAlert(order) {
             if (!order) return;
             try {
@@ -1096,17 +1253,27 @@
                     `Livraison : ${feeText}`,
                     `💰 TOTAL : ${formatPrice(order.total)}`
                 ];
-                await fetch('/api/telegram', {
+                // Appel via l'API serveur Vercel (/api/telegram) en priorité pour cacher les secrets
+                const apiRes = await fetch('/api/telegram', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        text: msgLines.join('\n')
-                    })
+                    body: JSON.stringify({ text: msgLines.join('\n') })
                 });
+                if (!apiRes.ok && TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
+                    await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: TELEGRAM_CHAT_ID,
+                            text: msgLines.join('\n')
+                        })
+                    });
+                }
             } catch (err) {
                 console.warn('Alerte Telegram non envoyée :', err);
             }
         }
+
         let supabaseClient = null;
         let supabaseAdminSession = null;
         let remoteVisitorStats = null;
@@ -1188,221 +1355,179 @@
                     isAdminUnlocked = true;
                     resetAdminIdleTimer();
                     document.getElementById('admin-shortcut-btn')?.classList.remove('hidden');
+                    const badgeEl = document.getElementById('admin-session-badge');
+                    if (badgeEl && supabaseAdminSession.user?.email) {
+                        badgeEl.textContent = `Connecté : ${supabaseAdminSession.user.email}`;
+                    }
                 }
             } catch (err) {
                 supabaseAdminSession = null;
             }
-            await syncRemoteVisitCounter();
+            await Promise.all([
+                loadProductsFromSupabase(),
+                supabaseAdminSession ? loadOrdersFromSupabase() : Promise.resolve(),
+                syncRemoteVisitCounter()
+            ]);
         }
 
-        const NATURAL_LOGO_IMAGE_SRC = 'WhatsApp Image 2026-11-28 at 16.22.16.jpeg';
-        const FALLBACK_NISSUN_LOGO = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
-            '<circle cx="100" cy="100" r="96" fill="#242D2C" stroke="#E7B643" stroke-width="5"/>' +
-            '<path d="M100 38 C76 54, 68 78, 84 95 C92 78, 98 62, 100 38 Z" fill="#2E9E5B"/>' +
-            '<path d="M100 38 C124 54, 132 78, 116 95 C108 78, 102 62, 100 38 Z" fill="#5CD68D"/>' +
-            '<text x="100" y="126" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="24" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">NISSUN</text>' +
-            '<text x="100" y="148" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="14" fill="#5CD68D" text-anchor="middle" letter-spacing="3">FERME</text>' +
-            '</svg>'
-        );
-
-        async function hashAdminPin(pinText) {
-            const clean = String(pinText || '').trim();
-            if (window.crypto && window.crypto.subtle) {
-                const buf = new TextEncoder().encode('NISSUN_FERME_CI:' + clean);
-                const digest = await window.crypto.subtle.digest('SHA-256', buf);
-                return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
-            }
-            let h = 2166136261;
-            const s = 'NISSUN_FERME_CI:' + clean;
-            for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-            return (h >>> 0).toString(16);
+        function mapSupabaseProductToLocal(row) {
+            return {
+                id: Number(row.id),
+                name: row.name || '',
+                category: row.category || 'Volailles',
+                price: Number(row.price || 0),
+                unit: row.unit || 'unité',
+                stock: Number(row.stock || 0),
+                status: row.status || 'En stock',
+                desc: row.desc || '',
+                image: row.image || '',
+                addedAt: row.added_at || 'Catalogue initial',
+                visible: row.visible !== false,
+                featured: Boolean(row.featured)
+            };
         }
 
-        function validateCIPhone(rawPhone) {
-            const digits = String(rawPhone || '').replace(/\D/g, '');
-            if (digits.length === 10 && /^(01|05|07)/.test(digits)) {
-                return { valid: true, formatted: digits.replace(/(\d{2})(?=\d)/g, '$1 ').trim() };
-            }
-            if (digits.length === 13 && digits.startsWith('225') && /^(01|05|07)/.test(digits.slice(3))) {
-                return { valid: true, formatted: digits.slice(3).replace(/(\d{2})(?=\d)/g, '$1 ').trim() };
-            }
-            return { valid: false, formatted: rawPhone };
+        function mapLocalProductToSupabase(p) {
+            return {
+                id: Number(p.id),
+                name: String(p.name || '').trim(),
+                category: String(p.category || 'Volailles'),
+                price: Math.max(0, Math.round(Number(p.price || 0))),
+                unit: String(p.unit || 'unité'),
+                stock: Math.max(0, Math.floor(Number(p.stock || 0))),
+                status: String(p.status || 'En stock'),
+                desc: String(p.desc || ''),
+                image: String(p.image || ''),
+                added_at: String(p.addedAt || 'Catalogue initial'),
+                visible: p.visible !== false,
+                featured: Boolean(p.featured),
+                updated_at: new Date().toISOString()
+            };
         }
 
-        const DEFAULT_COMMUNE_FEES = {
-            "Abobo": 1500, "Adjamé": 1500, "Anyama": 2000, "Attécoubé": 1500,
-            "Bingerville": 2000, "Cocody": 1500, "Koumassi": 1500, "Marcory": 1500,
-            "Le Plateau": 1500, "Port-Bouët": 1500, "Songon": 2000, "Treichville": 1500,
-            "Yopougon": 1500
-        };
-
-        const TWO_THOUSAND_ZONES = ["anyama", "bingerville", "n'dotre", "ndotre", "n'dotré", "songon"];
-
-        const DEFAULT_APP_SETTINGS = {
-            logoUrl: NATURAL_LOGO_IMAGE_SRC,
-            brandTagline: 'BIO • NATURE',
-            brandName: 'NISSUN',
-            brandSubtitle: 'FERME',
-            heroBadge: 'Élevage 100 % naturel',
-            heroTitle: 'Du bio, sans accélérateurs chimiques',
-            heroDesc: "Nous élevons nos volailles lentement, au rythme de la nature. Chaque croissance est progressive, sans additifs : c'est ce qui donne une chair savoureuse et des œufs pleins de goût.",
-            waNumber: '2250595860581',
-            phoneDisplay: '+225 05 95 86 05 81',
-            contactSubtitle: "Ferme située à Anyama • Livraison dans les 13 communes d'Abidjan",
-            q1Title: '100 % Sans accélérateurs chimiques',
-            q1Desc: 'Croissance lente, alimentation naturelle aux céréales et fourrage frais.',
-            q2Title: "Partenaires & Restaurants d'Abidjan",
-            q2Desc: 'Approvisionnement régulier à Anyama, Cocody, Riviera, Marcory et Yopougon.',
-            promoEnabled: true,
-            promoPeriod: 'Offre de la semaine',
-            promoTitle: 'Pack Découverte Fermier & Livraison Offerte dès 20 000 FCFA',
-            promoDesc: "Profitez de nos volailles élevées naturellement sans additifs et bénéficiez de la livraison gratuite dans tout Abidjan dès 20 000 FCFA d'achat.",
-            freeDeliveryEnabled: true,
-            freeDeliveryThreshold: 20000,
-            adminPinHash: '',
-            communeFees: { ...DEFAULT_COMMUNE_FEES }
-        };
-
-        let appSettings = { ...DEFAULT_APP_SETTINGS, communeFees: { ...DEFAULT_COMMUNE_FEES } };
-        let isAdminUnlocked = false;
-        let adminIdleTimer = null;
-        let brandTapCount = 0;
-        let brandTapTimer = null;
-        let selectedShopCategory = 'ALL';
-        let unreadAdminOrdersCount = 0;
-        let pendingPrepaidOrder = null;
-
-        let products = [];
-        let orderHistory = [];
-        let orderCart = [];
-        let clientProfile = { name: '', phone: '', location: '', locationDetail: '' };
-        let appAnalytics = { visitors: [], totalVisits: 0 };
-
-        function resetAdminIdleTimer() {
-            if (!isAdminUnlocked) return;
-            clearTimeout(adminIdleTimer);
-            adminIdleTimer = setTimeout(() => {
-                if (isAdminUnlocked) {
-                    lockAdminSession();
-                    showToast("Session Admin verrouillée après 15 min d'inactivité");
+        async function loadProductsFromSupabase() {
+            initSupabaseClient();
+            if (!supabaseClient) return;
+            try {
+                const { data, error } = await supabaseClient
+                    .from('products')
+                    .select('*')
+                    .order('id', { ascending: true });
+                if (!error && Array.isArray(data) && data.length > 0) {
+                    products = data.map(mapSupabaseProductToLocal);
+                    normalizeProductsStock();
+                    saveProductsState();
+                    renderHomeGrowthAndFeatured();
+                    renderShop();
+                    if (isAdminUnlocked) renderAdminProductsGrid();
                 }
-            }, 15 * 60 * 1000);
-        }
-        ['click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, resetAdminIdleTimer, { passive: true }));
-
-        const ABIDJAN_COMMUNES_DATA = [
-            { commune: "Abobo", fee: 1500, quartiers: ["Abobo-Baoulé", "Abobo-Té", "Avocatier", "Anador", "N'Dotré", "PK 18"], reperes: ["Mairie d'Abobo", "Gare routière d'Abobo", "Grand Marché d'Abobo"] },
-            { commune: "Adjamé", fee: 1500, quartiers: ["Adjamé-Centre", "Williamsville", "Bracodi", "Liberté", "220 Logements"], reperes: ["Grand Marché d'Adjamé", "Marché Gouro", "Gare UTB"] },
-            { commune: "Anyama", fee: 2000, quartiers: ["Anyama-Centre", "Anyama-Gare", "Ebimpé", "Zossonkoi"], reperes: ["Stade Olympique d'Ebimpé", "Grand Marché d'Anyama"] },
-            { commune: "Attécoubé", fee: 1500, quartiers: ["Attécoubé-Centre", "Locodjro", "Santé", "Abobo-Doumé"], reperes: ["Parc du Banco", "Mairie d'Attécoubé"] },
-            { commune: "Bingerville", fee: 2000, quartiers: ["Bingerville-Centre", "Gbagba", "Akandjé", "Anna"], reperes: ["Jardin Botanique", "Hôpital Mère-Enfant"] },
-            { commune: "Cocody", fee: 1500, quartiers: ["Cocody-Centre", "Deux-Plateaux", "Angré", "Riviera 2", "Riviera Palmeraie", "Bonoumin", "M'Pouto"], reperes: ["Université FHB", "CHU d'Angré", "Abidjan Mall", "Playce Palmeraie"] },
-            { commune: "Koumassi", fee: 1500, quartiers: ["Koumassi-Centre", "Remblais", "Grand Campement", "Sopim"], reperes: ["Grand Carrefour de Koumassi", "Marché de Koumassi"] },
-            { commune: "Marcory", fee: 1500, quartiers: ["Marcory-Centre", "Zone 4", "Biétry", "Anoumabo"], reperes: ["Cap Sud", "Playce Marcory", "Pont HKB"] },
-            { commune: "Le Plateau", fee: 1500, quartiers: ["Plateau-Centre", "Cité Administrative", "Sorbonne"], reperes: ["Cathédrale Saint-Paul", "Gare lagunaire"] },
-            { commune: "Port-Bouët", fee: 1500, quartiers: ["Port-Bouët Centre", "Vridi", "Gonzagueville", "Adjouffou"], reperes: ["Aéroport FHB", "Parc des Expositions"] },
-            { commune: "Songon", fee: 2000, quartiers: ["Songon-Agban", "Adiapodoumé", "Km 17"], reperes: ["Autoroute du Nord", "CNRA"] },
-            { commune: "Treichville", fee: 1500, quartiers: ["Treichville-Centre", "Arras", "Biafra", "Rue 12"], reperes: ["Palais de la Culture", "Grand Marché de Treichville"] },
-            { commune: "Yopougon", fee: 1500, quartiers: ["Selmer", "Wassakara", "Siporex", "Niangon", "Maroc", "Gesco", "Andokoi"], reperes: ["Rue Princesse", "Place Ficgayo", "CHU de Yopougon"] }
-        ];
-
-        function resolveZoneFee(labelOrText, communeName) {
-            const hay = `${labelOrText || ''} ${communeName || ''}`.toLowerCase();
-            if (TWO_THOUSAND_ZONES.some(z => hay.includes(z))) return 2000;
-            if (communeName && appSettings.communeFees && typeof appSettings.communeFees[communeName] === 'number') {
-                return appSettings.communeFees[communeName];
+            } catch (err) {
+                console.warn('Lecture produits Supabase échouée :', err);
             }
-            return 1500;
         }
 
-        const ABIDJAN_SEARCH_INDEX = [];
-        function rebuildAbidjanSearchIndex() {
-            ABIDJAN_SEARCH_INDEX.length = 0;
-            ABIDJAN_COMMUNES_DATA.forEach(c => {
-                const communeFee = resolveZoneFee(c.commune, c.commune);
-                ABIDJAN_SEARCH_INDEX.push({ label: c.commune, commune: c.commune, type: "Commune", fee: communeFee, searchKey: c.commune.toLowerCase() });
-                c.quartiers.forEach(q => {
-                    const qLabel = `${q} (${c.commune})`;
-                    ABIDJAN_SEARCH_INDEX.push({ label: qLabel, commune: c.commune, type: "Quartier", fee: resolveZoneFee(qLabel, c.commune), searchKey: `${q} ${c.commune}`.toLowerCase() });
+        async function upsertProductToSupabase(product) {
+            initSupabaseClient();
+            if (!supabaseClient || !supabaseAdminSession) return;
+            try {
+                const { error } = await supabaseClient
+                    .from('products')
+                    .upsert(mapLocalProductToSupabase(product), { onConflict: 'id' });
+                if (error) showToast('Erreur sync produit : ' + error.message);
+            } catch (err) {
+                console.warn('Sauvegarde produit Supabase échouée :', err);
+            }
+        }
+
+        async function deleteProductFromSupabase(productId) {
+            initSupabaseClient();
+            if (!supabaseClient || !supabaseAdminSession) return;
+            try {
+                const { error } = await supabaseClient
+                    .from('products')
+                    .delete()
+                    .eq('id', Number(productId));
+                if (error) showToast('Erreur suppression : ' + error.message);
+            } catch (err) {
+                console.warn('Suppression produit Supabase échouée :', err);
+            }
+        }
+
+        async function saveOrderToSupabase(order) {
+            initSupabaseClient();
+            if (!supabaseClient || !order) return;
+            try {
+                const { error } = await supabaseClient.from('orders').insert({
+                    id: String(order.id),
+                    date_label: String(order.date || ''),
+                    client_name: String(order.client || ''),
+                    phone: String(order.phone || ''),
+                    zone: String(order.zone || ''),
+                    location_detail: String(order.locationDetail || ''),
+                    location: String(order.location || ''),
+                    payment: String(order.payment || ''),
+                    payment_ref: String(order.paymentRef || ''),
+                    is_prepaid: Boolean(order.isPrepaid),
+                    is_free_delivery: Boolean(order.isFreeDelivery),
+                    delivery_status: String(order.deliveryStatus || 'En attente'),
+                    items: order.items || [],
+                    subtotal: Number(order.subtotal || 0),
+                    fee: Number(order.fee || 0),
+                    total: Number(order.total || 0)
                 });
-                c.reperes.forEach(r => {
-                    const rLabel = `${r} (${c.commune})`;
-                    ABIDJAN_SEARCH_INDEX.push({ label: rLabel, commune: c.commune, type: "Repère", fee: resolveZoneFee(rLabel, c.commune), searchKey: `${r} ${c.commune}`.toLowerCase() });
-                });
-            });
-        }
-        rebuildAbidjanSearchIndex();
-
-        const DEFAULT_PRODUCTS = [
-            {
-                id: 1, name: "Lapin d'élevage naturel, 1,5 kg", category: "Lapins", price: 9800, unit: "1,5 kg", stock: 2, status: "En stock",
-                desc: "Lapin élevé en plein air avec fourrage frais et céréales sans additifs.",
-                image: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=900&q=80",
-                addedAt: "Catalogue initial", visible: true, featured: true
-            },
-            {
-                id: 2, name: "Poulet local fermier, 1,8 kg", category: "Volailles", price: 5500, unit: "1,8 kg", stock: 2, status: "En stock",
-                desc: "Élevé lentement en liberté à Anyama, nourri aux céréales locales sans accélérateurs chimiques.",
-                image: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=900&q=80",
-                addedAt: "Catalogue initial", visible: true
-            },
-            {
-                id: 3, name: "Canard fermier naturel, 2,4 kg", category: "Canards & Pintades", price: 10000, unit: "2,4 kg", stock: 0, status: "En cours d'élevage",
-                desc: "Canard élevé au grand air avec parcours herbeux et alimentation 100 % naturelle.",
-                image: "https://images.unsplash.com/photo-1555852095-64e7428df0fa?auto=format&fit=crop&w=900&q=80",
-                addedAt: "Catalogue initial", visible: true
-            },
-            {
-                id: 4, name: "Poule Brahma de race, 3,2 kg", category: "Volailles", price: 15000, unit: "3,2 kg", stock: 0, status: "En cours d'élevage",
-                desc: "Volaille majestueuse élevée naturellement sans hormones ni stimulateurs.",
-                image: "https://images.unsplash.com/photo-1563281577-a7be47e20db9?auto=format&fit=crop&w=900&q=80",
-                addedAt: "Catalogue initial", visible: true
-            },
-            {
-                id: 5, name: "Pintade fermière locale, 1,4 kg", category: "Canards & Pintades", price: 6500, unit: "1,4 kg", stock: 0, status: "En cours d'élevage",
-                desc: "Chair ferme et savoureuse, élevée au rythme de la nature.",
-                image: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=900&q=80",
-                addedAt: "Catalogue initial", visible: true
-            },
-            {
-                id: 6, name: "Lot de 6 Cailles fermières", category: "Volailles", price: 6000, unit: "lot de 6", stock: 0, status: "En cours d'élevage",
-                desc: "Cailles tendres élevées naturellement sans additifs chimiques.",
-                image: "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=80",
-                addedAt: "Catalogue initial", visible: true
+                if (error) console.warn('Enregistrement commande Supabase :', error.message);
+            } catch (err) {
+                console.warn('Enregistrement commande Supabase échoué :', err);
             }
-        ];
-
-        function getProductStock(product) {
-            if (!product) return 0;
-            if (typeof product.stock === 'number' && !Number.isNaN(product.stock)) {
-                return Math.max(0, Math.floor(product.stock));
-            }
-            return product.status === 'En stock' ? 2 : 0;
         }
 
-        function normalizeProductsStock() {
-            products = (products || []).map(p => {
-                const stockVal = getProductStock(p);
-                let nextStatus = p.status || (stockVal > 0 ? 'En stock' : "En cours d'élevage");
-                if (stockVal <= 0 && nextStatus === 'En stock') {
-                    nextStatus = "En cours d'élevage";
+        async function loadOrdersFromSupabase() {
+            initSupabaseClient();
+            if (!supabaseClient || !supabaseAdminSession) return;
+            try {
+                const { data, error } = await supabaseClient
+                    .from('orders')
+                    .select('*')
+                    .order('created_at', { ascending: false })
+                    .limit(100);
+                if (!error && Array.isArray(data)) {
+                    orderHistory = data.map(row => ({
+                        id: row.id,
+                        date: row.date_label,
+                        client: row.client_name,
+                        phone: row.phone,
+                        zone: row.zone,
+                        locationDetail: row.location_detail,
+                        location: row.location,
+                        payment: row.payment,
+                        paymentRef: row.payment_ref,
+                        isPrepaid: Boolean(row.is_prepaid),
+                        isFreeDelivery: Boolean(row.is_free_delivery),
+                        deliveryStatus: row.delivery_status || 'En attente',
+                        items: Array.isArray(row.items) ? row.items : [],
+                        subtotal: Number(row.subtotal || 0),
+                        fee: Number(row.fee || 0),
+                        total: Number(row.total || 0)
+                    }));
+                    saveOrdersState();
+                    if (isAdminUnlocked) renderAdminOrdersList();
                 }
-                return { ...p, stock: stockVal, status: nextStatus };
-            });
+            } catch (err) {
+                console.warn('Lecture commandes Supabase échouée :', err);
+            }
         }
 
-        function canOrderProduct(product) {
-            if (!product || product.visible === false) return false;
-            const stockQty = getProductStock(product);
-            // Autorise la commande si en stock (> 0) ou si le produit est "En cours d'élevage" / "Sur commande"
-            if (stockQty > 0) return true;
-            return product.status === "En cours d'élevage" || product.status === "Sur commande";
-        }
-
-        function safeCreateIcons() {
-            if (window.lucide && typeof window.lucide.createIcons === 'function') {
-                window.lucide.createIcons();
+        async function updateOrderStatusInSupabase(orderId, newStatus) {
+            initSupabaseClient();
+            if (!supabaseClient || !supabaseAdminSession) return;
+            try {
+                const { error } = await supabaseClient
+                    .from('orders')
+                    .update({ delivery_status: newStatus })
+                    .eq('id', String(orderId));
+                if (error) showToast('Erreur statut : ' + error.message);
+            } catch (err) {
+                console.warn('Mise à jour statut Supabase échouée :', err);
             }
         }
 
@@ -1814,13 +1939,14 @@
 
         function openAdminPinModal() {
             const modal = document.getElementById('admin-pin-modal');
-            const pinInput = document.getElementById('admin-pin-input');
+            const emailInput = document.getElementById('admin-email-input');
+            const pwdInput = document.getElementById('admin-password-input');
             const lockMsg = document.getElementById('admin-pin-lock-msg');
             if (lockMsg) lockMsg.classList.add('hidden');
             if (modal) {
-                if (pinInput) pinInput.value = '';
+                if (pwdInput) pwdInput.value = '';
                 modal.classList.remove('hidden');
-                setTimeout(() => { if (pinInput) pinInput.focus(); }, 100);
+                setTimeout(() => { if (emailInput) emailInput.focus(); }, 100);
             }
             safeCreateIcons();
         }
@@ -1831,35 +1957,43 @@
 
         async function verifyAdminPin() {
             const lockMsg = document.getElementById('admin-pin-lock-msg');
+            const btn = document.getElementById('admin-unlock-btn');
             if (lockMsg) lockMsg.classList.add('hidden');
-            const lock = getLockoutInfo();
-            if (lock.lockedUntil && Date.now() < lock.lockedUntil) {
-                const secs = Math.ceil((lock.lockedUntil - Date.now()) / 1000);
-                if (lockMsg) { lockMsg.textContent = `Trop d'essais ratés. Réessayez dans ${secs}s.`; lockMsg.classList.remove('hidden'); }
+
+            const email = (document.getElementById('admin-email-input')?.value || '').trim();
+            const password = (document.getElementById('admin-password-input')?.value || '').trim();
+            if (!email || !password) {
+                if (lockMsg) { lockMsg.textContent = 'Entrez votre e-mail et votre mot de passe.'; lockMsg.classList.remove('hidden'); }
                 return;
             }
-            const val = document.getElementById('admin-pin-input').value.trim();
-            if (!val) return;
-            const inputHash = await hashAdminPin(val);
-            const expectedHash = appSettings.adminPinHash || await hashAdminPin('2026');
-            if (inputHash === expectedHash) {
-                setLockoutInfo({ attempts: 0, lockedUntil: 0 });
+
+            initSupabaseClient();
+            if (!supabaseClient) {
+                if (lockMsg) { lockMsg.textContent = 'Connexion Supabase indisponible.'; lockMsg.classList.remove('hidden'); }
+                return;
+            }
+
+            if (btn) { btn.disabled = true; btn.textContent = 'Connexion...'; }
+            try {
+                const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+                if (error || !data?.session) {
+                    if (lockMsg) { lockMsg.textContent = 'E-mail ou mot de passe incorrect.'; lockMsg.classList.remove('hidden'); }
+                    return;
+                }
+                supabaseAdminSession = data.session;
                 isAdminUnlocked = true;
                 resetAdminIdleTimer();
                 closeAdminPinModal();
                 document.getElementById('admin-shortcut-btn')?.classList.remove('hidden');
-                showToast("Espace Administration déverrouillé");
+                const badgeEl = document.getElementById('admin-session-badge');
+                if (badgeEl && data.user?.email) badgeEl.textContent = `Connecté : ${data.user.email}`;
+                await Promise.all([loadProductsFromSupabase(), loadOrdersFromSupabase()]);
+                showToast('Espace Administration connecté en temps réel');
                 switchTab('admin');
-            } else {
-                const attempts = (lock.attempts || 0) + 1;
-                if (attempts >= 3) {
-                    setLockoutInfo({ attempts: 0, lockedUntil: Date.now() + 60000 });
-                    if (lockMsg) { lockMsg.textContent = "3 essais ratés : accès bloqué 60 secondes."; lockMsg.classList.remove('hidden'); }
-                } else {
-                    setLockoutInfo({ attempts, lockedUntil: 0 });
-                    if (lockMsg) { lockMsg.textContent = `Code PIN incorrect (${3 - attempts} essai(s) restant(s))`; lockMsg.classList.remove('hidden'); }
-                }
-                document.getElementById('admin-pin-input').value = '';
+            } catch (err) {
+                if (lockMsg) { lockMsg.textContent = 'Erreur réseau. Réessayez.'; lockMsg.classList.remove('hidden'); }
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = 'Se connecter'; }
             }
         }
 
@@ -2429,6 +2563,7 @@
             orderHistory.unshift(order);
             saveOrdersState();
             notifyAdminOfConfirmedOrder(order);
+            saveOrderToSupabase(order);
             sendTelegramOrderAlert(order);
 
             orderCart = [];
@@ -2514,6 +2649,7 @@
             orderHistory.unshift(order);
             saveOrdersState();
             notifyAdminOfConfirmedOrder(order);
+            saveOrderToSupabase(order);
             sendTelegramOrderAlert(order);
             const url = buildWhatsAppOrderUrl(order);
             window.open(url, '_blank', 'noopener,noreferrer');
@@ -2814,24 +2950,16 @@
             return { label: 'En attente', badgeClass: 'bg-amber-500/20 text-amber-300 border border-amber-400/50' };
         }
 
-function updateOrderDeliveryStatus(idx, newStatus) {
+        function updateOrderDeliveryStatus(idx, newStatus) {
             if (!isAdminUnlocked) return;
-            const order = orderHistory[idx];
-            if (!order) return;
-
-            const currentStatus = order.deliveryStatus || 'En attente';
-            if (currentStatus === newStatus) return;
-
-            const confirmed = window.confirm(
-                `Voulez-vous vraiment passer la commande ${order.id} (${order.client}) au statut « ${newStatus} » ?`
-            );
-            if (!confirmed) return;
-
-            order.deliveryStatus = newStatus;
+            if (!orderHistory[idx]) return;
+            orderHistory[idx].deliveryStatus = newStatus;
             saveOrdersState();
+            updateOrderStatusInSupabase(orderHistory[idx].id, newStatus);
             renderAdminOrdersList();
             showToast(`Statut mis à jour : ${newStatus}`);
         }
+
         function renderAdminProductsGrid() {
             const grid = document.getElementById('admin-products-grid');
             if (!grid) return;
@@ -2899,12 +3027,15 @@ function updateOrderDeliveryStatus(idx, newStatus) {
                 const idx = products.findIndex(p => p.id === numId);
                 if (idx !== -1) {
                     products[idx] = { ...products[idx], name, category, price, unit, stock, status, image, desc };
+                    await upsertProductToSupabase(products[idx]);
                 }
                 showToast("Produit mis à jour");
             } else {
                 const newId = Date.now();
                 const addedAt = formatNowDateTime();
-                products.unshift({ id: newId, name, category, price, unit, stock, status, desc, image, addedAt, visible: true });
+                const newProd = { id: newId, name, category, price, unit, stock, status, desc, image, addedAt, visible: true };
+                products.unshift(newProd);
+                await upsertProductToSupabase(newProd);
                 showToast("Produit ajouté au catalogue");
             }
 
@@ -2937,6 +3068,7 @@ function updateOrderDeliveryStatus(idx, newStatus) {
         async function deleteAdminProduct(id) {
             if (!isAdminUnlocked) return;
             products = products.filter(p => p.id !== id);
+            await deleteProductFromSupabase(id);
             saveProductsState();
             renderHomeGrowthAndFeatured();
             renderShop();
