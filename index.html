@@ -1187,7 +1187,7 @@
             clearTimeout(adminIdleTimer);
             adminIdleTimer = setTimeout(() => {
                 if (isAdminUnlocked) lockAdminSession();
-            }, 15 * 60 * 1000);
+            }, 5 * 60 * 1000);
         }
 
         function getProductStock(product) {
