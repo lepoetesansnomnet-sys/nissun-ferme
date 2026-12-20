@@ -2733,13 +2733,23 @@
                 return;
             }
 
-            clientProfile = { name, phone: phoneCheck.formatted, location, locationDetail };
-            try { localStorage.setItem(STORAGE_KEY_CLIENT_PROFILE, JSON.stringify(clientProfile)); } catch (err) {}
+            const isEditingSameAccount = Boolean(
+                clientProfile.phone && validateCIPhone(clientProfile.phone).digits === phoneCheck.digits
+            );
 
             // Synchronisation Supabase : 1 numéro = 1 seul compte unique
             initSupabaseClient();
             if (supabaseClient) {
                 try {
+                    // Vérifier si ce numéro possède déjà un compte dans Supabase
+                    const existing = await syncClientAccountFromSupabase(phoneCheck.digits);
+                    if (existing && existing.exists && existing.client && !isEditingSameAccount) {
+                        showToast("Compte existant retrouvé pour ce numéro !");
+                        applyClientProfileToUI();
+                        updateOrderEstimate();
+                        return;
+                    }
+
                     const { data, error } = await supabaseClient.rpc('upsert_client_account', {
                         p_phone: phoneCheck.digits,
                         p_full_name: name,
@@ -2747,15 +2757,25 @@
                         p_location_detail: locationDetail
                     });
                     if (!error && data && data.ok) {
+                        clientProfile = { name, phone: phoneCheck.formatted, location, locationDetail };
+                        try { localStorage.setItem(STORAGE_KEY_CLIENT_PROFILE, JSON.stringify(clientProfile)); } catch (err) {}
                         await syncClientAccountFromSupabase(phoneCheck.digits);
-                        showToast("Compte synchronisé (1 numéro = 1 compte unique)");
+                        showToast(isEditingSameAccount
+                            ? "Compte mis à jour avec succès"
+                            : "Compte créé et synchronisé (1 numéro = 1 compte)");
                     } else {
+                        clientProfile = { name, phone: phoneCheck.formatted, location, locationDetail };
+                        try { localStorage.setItem(STORAGE_KEY_CLIENT_PROFILE, JSON.stringify(clientProfile)); } catch (err) {}
                         showToast("Profil enregistré localement");
                     }
                 } catch (err) {
+                    clientProfile = { name, phone: phoneCheck.formatted, location, locationDetail };
+                    try { localStorage.setItem(STORAGE_KEY_CLIENT_PROFILE, JSON.stringify(clientProfile)); } catch (err) {}
                     showToast("Profil enregistré localement");
                 }
             } else {
+                clientProfile = { name, phone: phoneCheck.formatted, location, locationDetail };
+                try { localStorage.setItem(STORAGE_KEY_CLIENT_PROFILE, JSON.stringify(clientProfile)); } catch (err) {}
                 showToast("Profil enregistré");
             }
 
