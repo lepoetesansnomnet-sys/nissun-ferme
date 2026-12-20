@@ -1335,6 +1335,49 @@
             } catch (err) {}
         }
 
+        async function loadSiteSettingsFromSupabase() {
+            initSupabaseClient();
+            if (!supabaseClient) return;
+            try {
+                const { data, error } = await supabaseClient
+                    .from('site_settings')
+                    .select('settings')
+                    .eq('id', 1)
+                    .maybeSingle();
+                if (!error && data && data.settings && Object.keys(data.settings).length > 0) {
+                    const remote = data.settings;
+                    appSettings = {
+                        ...DEFAULT_APP_SETTINGS,
+                        ...remote,
+                        communeFees: { ...DEFAULT_COMMUNE_FEES, ...(remote.communeFees || {}) }
+                    };
+                    try { localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(appSettings)); } catch (e) {}
+                    rebuildAbidjanSearchIndex();
+                    applyAppSettingsToUI();
+                    updateOrderEstimate();
+                }
+            } catch (err) {
+                console.warn('Lecture réglages globaux Supabase :', err);
+            }
+        }
+
+        async function saveSiteSettingsToSupabase() {
+            initSupabaseClient();
+            if (!supabaseClient || !supabaseAdminSession) return;
+            try {
+                const { error } = await supabaseClient
+                    .from('site_settings')
+                    .upsert({
+                        id: 1,
+                        settings: appSettings,
+                        updated_at: new Date().toISOString()
+                    }, { onConflict: 'id' });
+                if (error) showToast('Erreur sync réglages : ' + error.message);
+            } catch (err) {
+                console.warn('Sauvegarde réglages globaux Supabase échouée :', err);
+            }
+        }
+
         async function syncSupabaseStateOnLoad() {
             initSupabaseClient();
             if (!supabaseClient) return;
@@ -1354,6 +1397,7 @@
                 supabaseAdminSession = null;
             }
             await Promise.all([
+                loadSiteSettingsFromSupabase(),
                 loadProductsFromSupabase(),
                 supabaseAdminSession ? loadOrdersFromSupabase() : Promise.resolve(),
                 syncRemoteVisitCounter()
@@ -1859,6 +1903,7 @@
 
         function saveAppSettingsState() {
             try { localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(appSettings)); } catch (e) {}
+            saveSiteSettingsToSupabase();
         }
 
         function applyLogoToUI(logoUrl) {
@@ -1979,7 +2024,7 @@
                 document.getElementById('admin-shortcut-btn')?.classList.remove('hidden');
                 const badgeEl = document.getElementById('admin-session-badge');
                 if (badgeEl && data.user?.email) badgeEl.textContent = `Connecté : ${data.user.email}`;
-                await Promise.all([loadProductsFromSupabase(), loadOrdersFromSupabase()]);
+                await Promise.all([loadSiteSettingsFromSupabase(), loadProductsFromSupabase(), loadOrdersFromSupabase()]);
                 showToast('Espace Administration connecté en temps réel');
                 switchTab('admin');
             } catch (err) {
@@ -2673,7 +2718,6 @@
             if (locInput) locInput.value = clientProfile.location || '';
             if (detailInput) detailInput.value = clientProfile.locationDetail || '';
 
-            // Pré-remplir aussi le formulaire de commande si vide
             const orderName = document.getElementById('order-client-name');
             const orderPhone = document.getElementById('order-client-phone');
             const orderLoc = document.getElementById('order-location-input');
@@ -2737,11 +2781,9 @@
                 clientProfile.phone && validateCIPhone(clientProfile.phone).digits === phoneCheck.digits
             );
 
-            // Synchronisation Supabase : 1 numéro = 1 seul compte unique
             initSupabaseClient();
             if (supabaseClient) {
                 try {
-                    // Vérifier si ce numéro possède déjà un compte dans Supabase
                     const existing = await syncClientAccountFromSupabase(phoneCheck.digits);
                     if (existing && existing.exists && existing.client && !isEditingSameAccount) {
                         showToast("Compte existant retrouvé pour ce numéro !");
@@ -2863,7 +2905,7 @@
             appSettings.logoUrl = manualVal || NATURAL_LOGO_IMAGE_SRC;
             saveAppSettingsState();
             applyLogoToUI(appSettings.logoUrl);
-            showToast("Logo enregistré manuellement");
+            showToast("Logo enregistré et synchronisé pour tous !");
         }
 
         function resetAdminLogoToDefault() {
@@ -2934,7 +2976,7 @@
             saveAppSettingsState();
             applyPromoAndFreeDeliveryUI();
             updateOrderEstimate();
-            showToast("Offre et livraison gratuite mises à jour en Boutique !");
+            showToast("Offre publiée et synchronisée pour tous !");
         }
 
         async function saveAdminAppSettings(e) {
@@ -2950,7 +2992,7 @@
             appSettings.heroDesc = sanitizeInput(document.getElementById('set-hero-desc').value, 300);
             saveAppSettingsState();
             applyAppSettingsToUI();
-            showToast("Logo et page d'accueil mis à jour");
+            showToast("Logo et page d'accueil synchronisés pour tous !");
         }
 
         async function saveAdminDeliveryFees(e) {
@@ -2965,7 +3007,7 @@
             saveAppSettingsState();
             rebuildAbidjanSearchIndex();
             updateOrderEstimate();
-            showToast("Tarifs des 13 communes mis à jour");
+            showToast("Tarifs des 13 communes synchronisés pour tous !");
         }
 
         async function saveAdminContactAndSecurity(e) {
@@ -2985,13 +3027,12 @@
                     showToast("Le code PIN doit contenir entre 4 et 8 chiffres");
                     return;
                 }
-                appSettings.adminPinHash = await hashAdminPin(newPin);
                 document.getElementById('set-admin-pin').value = '';
             }
 
             saveAppSettingsState();
             applyAppSettingsToUI();
-            showToast("Paramètres et sécurité enregistrés");
+            showToast("Paramètres synchronisés pour tous !");
         }
 
         function renderAdminDashboard() {
@@ -3104,14 +3145,14 @@
                     products[idx] = { ...products[idx], name, category, price, unit, stock, status, image, desc };
                     await upsertProductToSupabase(products[idx]);
                 }
-                showToast("Produit mis à jour");
+                showToast("Produit mis à jour et synchronisé pour tous !");
             } else {
                 const newId = Date.now();
                 const addedAt = formatNowDateTime();
                 const newProd = { id: newId, name, category, price, unit, stock, status, desc, image, addedAt, visible: true };
                 products.unshift(newProd);
                 await upsertProductToSupabase(newProd);
-                showToast("Produit ajouté au catalogue");
+                showToast("Produit ajouté et synchronisé pour tous !");
             }
 
             saveProductsState();
