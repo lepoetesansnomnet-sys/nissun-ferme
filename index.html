@@ -1447,11 +1447,13 @@
             initSupabaseClient();
             if (!supabaseClient || !order) return;
             try {
+                const phoneCheck = validateCIPhone(order.phone);
                 const { error } = await supabaseClient.from('orders').insert({
                     id: String(order.id),
                     date_label: String(order.date || ''),
                     client_name: String(order.client || ''),
                     phone: String(order.phone || ''),
+                    phone_key: phoneCheck.valid ? phoneCheck.digits : null,
                     zone: String(order.zone || ''),
                     location_detail: String(order.locationDetail || ''),
                     location: String(order.location || ''),
@@ -2671,6 +2673,16 @@
             if (locInput) locInput.value = clientProfile.location || '';
             if (detailInput) detailInput.value = clientProfile.locationDetail || '';
 
+            // Pré-remplir aussi le formulaire de commande si vide
+            const orderName = document.getElementById('order-client-name');
+            const orderPhone = document.getElementById('order-client-phone');
+            const orderLoc = document.getElementById('order-location-input');
+            const orderDetail = document.getElementById('order-location-detail');
+            if (orderName && !orderName.value && clientProfile.name) orderName.value = clientProfile.name;
+            if (orderPhone && !orderPhone.value && clientProfile.phone) orderPhone.value = clientProfile.phone;
+            if (orderLoc && !orderLoc.value && clientProfile.location) orderLoc.value = clientProfile.location;
+            if (orderDetail && !orderDetail.value && clientProfile.locationDetail) orderDetail.value = clientProfile.locationDetail;
+
             const hasSavedProfile = Boolean(clientProfile.name && clientProfile.phone);
             [nameInput, phoneInput, locInput, detailInput].forEach(el => { if (el) el.disabled = hasSavedProfile; });
             if (saveBtn) saveBtn.classList.toggle('hidden', hasSavedProfile);
@@ -2678,24 +2690,77 @@
             if (headerLabel) headerLabel.textContent = hasSavedProfile ? clientProfile.name.split(' ')[0] : 'Compte';
         }
 
-        function saveClientProfile(e) {
+        async function syncClientAccountFromSupabase(rawPhone) {
+            initSupabaseClient();
+            if (!supabaseClient) return null;
+            const phoneCheck = validateCIPhone(rawPhone);
+            if (!phoneCheck.valid) return null;
+            try {
+                const { data, error } = await supabaseClient.rpc('get_client_account_and_orders', {
+                    p_phone: phoneCheck.digits
+                });
+                if (error || !data || !data.ok) return null;
+                if (Array.isArray(data.orders)) {
+                    orderHistory = data.orders;
+                    saveOrdersState();
+                }
+                if (data.exists && data.client) {
+                    clientProfile = {
+                        name: data.client.name || clientProfile.name || '',
+                        phone: data.client.phone || phoneCheck.formatted,
+                        location: data.client.location || clientProfile.location || '',
+                        locationDetail: data.client.locationDetail || clientProfile.locationDetail || ''
+                    };
+                    try { localStorage.setItem(STORAGE_KEY_CLIENT_PROFILE, JSON.stringify(clientProfile)); } catch (e) {}
+                    applyClientProfileToUI();
+                }
+                return data;
+            } catch (err) {
+                console.warn('Sync compte client Supabase échouée :', err);
+                return null;
+            }
+        }
+
+        async function saveClientProfile(e) {
             e.preventDefault();
+            const name = sanitizeInput(document.getElementById('client-profile-name').value, 80);
             const rawPhone = sanitizeInput(document.getElementById('client-profile-phone').value, 30);
+            const location = sanitizeInput(document.getElementById('client-profile-location').value, 80);
+            const locationDetail = sanitizeInput(document.getElementById('client-profile-location-detail').value, 120);
             const phoneCheck = validateCIPhone(rawPhone);
             if (!phoneCheck.valid) {
                 showToast("Entrez un numéro CI valide à 10 chiffres (01, 05 ou 07...)");
                 return;
             }
-            clientProfile = {
-                name: sanitizeInput(document.getElementById('client-profile-name').value, 80),
-                phone: phoneCheck.formatted,
-                location: sanitizeInput(document.getElementById('client-profile-location').value, 80),
-                locationDetail: sanitizeInput(document.getElementById('client-profile-location-detail').value, 120)
-            };
+
+            clientProfile = { name, phone: phoneCheck.formatted, location, locationDetail };
             try { localStorage.setItem(STORAGE_KEY_CLIENT_PROFILE, JSON.stringify(clientProfile)); } catch (err) {}
+
+            // Synchronisation Supabase : 1 numéro = 1 seul compte unique
+            initSupabaseClient();
+            if (supabaseClient) {
+                try {
+                    const { data, error } = await supabaseClient.rpc('upsert_client_account', {
+                        p_phone: phoneCheck.digits,
+                        p_full_name: name,
+                        p_location: location,
+                        p_location_detail: locationDetail
+                    });
+                    if (!error && data && data.ok) {
+                        await syncClientAccountFromSupabase(phoneCheck.digits);
+                        showToast("Compte synchronisé (1 numéro = 1 compte unique)");
+                    } else {
+                        showToast("Profil enregistré localement");
+                    }
+                } catch (err) {
+                    showToast("Profil enregistré localement");
+                }
+            } else {
+                showToast("Profil enregistré");
+            }
+
             applyClientProfileToUI();
             updateOrderEstimate();
-            showToast("Profil enregistré");
         }
 
         function enableClientProfileEdit() {
