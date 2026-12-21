@@ -500,6 +500,22 @@
                     </button>
                 </div>
 
+                <!-- Retrouver un compte existant sur un nouveau téléphone -->
+                <div id="account-lookup-box" class="p-3.5 rounded-2xl bg-ferme-badgeBg/40 border border-ferme-green/40 space-y-2">
+                    <p class="text-[11px] font-semibold text-ferme-badgeText flex items-center gap-1.5">
+                        <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                        Déjà client ? Retrouvez votre compte avec votre numéro
+                    </p>
+                    <div class="flex gap-2">
+                        <input type="tel" id="account-lookup-phone" maxlength="20" placeholder="Ex. 07 00 00 00 00"
+                               class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-ferme-bg border border-ferme-border text-xs text-white placeholder-stone-500 focus:outline-none focus:border-ferme-green">
+                        <button type="button" onclick="lookupExistingClientAccount()"
+                                class="px-3.5 py-2 rounded-xl bg-ferme-green hover:bg-ferme-greenHover text-white text-xs font-bold shrink-0 transition">
+                            Retrouver
+                        </button>
+                    </div>
+                </div>
+
                 <form onsubmit="saveClientProfile(event)" class="p-4 rounded-3xl bg-ferme-card border border-ferme-border space-y-3">
                     <h3 class="text-sm font-bold text-white flex items-center gap-2">
                         <i data-lucide="user-check" class="w-4 h-4 text-ferme-badgeText"></i>
@@ -540,11 +556,15 @@
                     </div>
 
                     <button type="submit" id="save-profile-btn"
-                            class="w-full py-3 rounded-full bg-ferme-green hover:bg-ferme-greenHover text-white font-semibold text-xs transition">
-                        Enregistrer mon profil
+                            class="w-full py-3.5 rounded-full bg-ferme-green hover:bg-ferme-greenHover text-white font-semibold text-sm transition shadow-md">
+                        Enregistrer mon compte
                     </button>
 
-                    <div id="edit-profile-action" class="hidden pt-1 text-right">
+                    <div id="edit-profile-action" class="hidden pt-1 flex items-center justify-between gap-2">
+                        <button type="button" onclick="logoutClientProfileLocal()"
+                                class="text-[11px] font-medium text-stone-400 hover:text-rose-300 transition">
+                            Changer de compte
+                        </button>
                         <button type="button" onclick="enableClientProfileEdit()"
                                 class="text-[11px] font-medium text-ferme-badgeText hover:underline">
                             Modifier mes informations
@@ -2680,6 +2700,7 @@
             const detailInput = document.getElementById('client-profile-location-detail');
             const saveBtn = document.getElementById('save-profile-btn');
             const editAction = document.getElementById('edit-profile-action');
+            const lookupBox = document.getElementById('account-lookup-box');
             const headerLabel = document.getElementById('header-account-label');
 
             if (nameInput) nameInput.value = clientProfile.name || '';
@@ -2700,7 +2721,36 @@
             [nameInput, phoneInput, locInput, detailInput].forEach(el => { if (el) el.disabled = hasSavedProfile; });
             if (saveBtn) saveBtn.classList.toggle('hidden', hasSavedProfile);
             if (editAction) editAction.classList.toggle('hidden', !hasSavedProfile);
+            if (lookupBox) lookupBox.classList.toggle('hidden', hasSavedProfile);
             if (headerLabel) headerLabel.textContent = hasSavedProfile ? clientProfile.name.split(' ')[0] : 'Compte';
+        }
+
+        async function lookupExistingClientAccount() {
+            const input = document.getElementById('account-lookup-phone');
+            const rawPhone = sanitizeInput(input?.value || '', 20);
+            const phoneCheck = validateCIPhone(rawPhone);
+            if (!phoneCheck.valid) {
+                showToast("Entrez un numéro CI valide à 10 chiffres (01, 05 ou 07...)");
+                input?.focus();
+                return;
+            }
+            const res = await syncClientAccountFromSupabase(phoneCheck.digits);
+            if (res && res.exists && res.client) {
+                showToast(`Bienvenue ${res.client.name} ! Compte retrouvé.`);
+                if (input) input.value = '';
+                renderClientOrders();
+                updateOrderEstimate();
+            } else {
+                showToast("Aucun compte trouvé pour ce numéro. Créez-le ci-dessous.");
+            }
+        }
+
+        function logoutClientProfileLocal() {
+            clientProfile = {};
+            try { localStorage.removeItem(STORAGE_KEY_CLIENT_PROFILE); } catch (e) {}
+            applyClientProfileToUI();
+            renderClientOrders();
+            showToast("Déconnecté sur cet appareil");
         }
 
         async function syncClientAccountFromSupabase(rawPhone) {
