@@ -3163,22 +3163,22 @@
                     <div class="p-2.5 rounded-2xl bg-ferme-card border border-ferme-border flex flex-col justify-between gap-2">
                         <div>
                             <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}"
-                        <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-ferme-border/70">
-                            <button type="button" onclick="requestOrderDeliveryStatusChange(${idx}, 'En attente')"
-                                    class="py-1.5 rounded-full text-[10px] font-bold transition ${currentStatus === 'En attente' ? 'bg-amber-500/25 text-amber-300 border border-amber-400/60' : 'bg-ferme-bg text-stone-400 border border-ferme-border'}">
-                                En attente
+                                 onerror="this.src='https://placehold.co/240x150/1F2620/5CD68D?text=NF'"
+                                 class="w-full h-24 rounded-xl object-cover border border-ferme-border mb-1.5">
+                            <span class="block text-[9px] font-semibold ${stockQty > 0 ? 'text-ferme-badgeText' : 'text-sky-300'} truncate">
+                                ${escapeHTML(statusBadge)}
+                            </span>
+                            <p class="text-xs font-bold text-white truncate mt-0.5">${escapeHTML(p.name)}</p>
+                            <p class="text-[10px] text-stone-400 truncate">${escapeHTML(p.unit || 'unité')} • ${formatPrice(p.price)}</p>
+                        </div>
+                        <div class="flex gap-1.5 pt-1 border-t border-ferme-border/70">
+                            <button type="button" onclick="editAdminProduct(${p.id})"
+                                    class="flex-1 py-1.5 rounded-full bg-ferme-bg border border-ferme-border text-[10px] font-bold text-ferme-badgeText hover:border-ferme-green transition">
+                                Modifier
                             </button>
-                            <button type="button" onclick="requestOrderDeliveryStatusChange(${idx}, 'En cours')"
-                                    class="py-1.5 rounded-full text-[10px] font-bold transition ${currentStatus === 'En cours' ? 'bg-sky-500/25 text-sky-300 border border-sky-400/60' : 'bg-ferme-bg text-stone-400 border border-ferme-border'}">
-                                En cours
-                            </button>
-                            <button type="button" onclick="requestOrderDeliveryStatusChange(${idx}, 'Livré')"
-                                    class="py-1.5 rounded-full text-[10px] font-bold transition ${currentStatus === 'Livré' ? 'bg-ferme-badgeBg text-ferme-badgeText border border-ferme-green/60' : 'bg-ferme-bg text-stone-400 border border-ferme-border'}">
-                                ✓ Livré
-                            </button>
-                            <button type="button" onclick="requestOrderDeliveryStatusChange(${idx}, 'Annulée')"
-                                    class="py-1.5 rounded-full text-[10px] font-bold transition ${currentStatus === 'Annulée' ? 'bg-rose-500/25 text-rose-300 border border-rose-500/60' : 'bg-ferme-bg text-stone-400 border border-ferme-border'}">
-                                ✕ Annulée
+                            <button type="button" onclick="deleteAdminProduct(${p.id})"
+                                    class="px-2.5 py-1.5 rounded-full bg-rose-500/15 border border-rose-500/40 text-[10px] font-bold text-rose-300 hover:bg-rose-500/25 transition">
+                                ✕
                             </button>
                         </div>
                     </div>
@@ -3335,22 +3335,22 @@
                                 </button>
                                 <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
                                    class="px-3 py-1.5 rounded-full bg-[#25D366]/20 border border-[#25D366]/50 text-[#5CD68D] text-[10px] font-bold text-center">
-                                    WhatsApp
-                                </a>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-1.5 pt-1 border-t border-ferme-border/70">
-                            <button type="button" onclick="updateOrderDeliveryStatus(${idx}, 'En attente')"
-                                    class="flex-1 py-1.5 rounded-full text-[10px] font-bold transition ${currentStatus === 'En attente' ? 'bg-amber-500/25 text-amber-300 border border-amber-400/60' : 'bg-ferme-bg text-stone-400 border border-ferme-border'}">
+                        <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-ferme-border/70">
+                            <button type="button" onclick="requestOrderDeliveryStatusChange(${idx}, 'En attente')"
+                                    class="py-1.5 rounded-full text-[10px] font-bold transition ${currentStatus === 'En attente' ? 'bg-amber-500/25 text-amber-300 border border-amber-400/60' : 'bg-ferme-bg text-stone-400 border border-ferme-border'}">
                                 En attente
                             </button>
-                            <button type="button" onclick="updateOrderDeliveryStatus(${idx}, 'En cours')"
-                                    class="flex-1 py-1.5 rounded-full text-[10px] font-bold transition ${currentStatus === 'En cours' ? 'bg-sky-500/25 text-sky-300 border border-sky-400/60' : 'bg-ferme-bg text-stone-400 border border-ferme-border'}">
+                            <button type="button" onclick="requestOrderDeliveryStatusChange(${idx}, 'En cours')"
+                                    class="py-1.5 rounded-full text-[10px] font-bold transition ${currentStatus === 'En cours' ? 'bg-sky-500/25 text-sky-300 border border-sky-400/60' : 'bg-ferme-bg text-stone-400 border border-ferme-border'}">
                                 En cours
                             </button>
-                            <button type="button" onclick="updateOrderDeliveryStatus(${idx}, 'Livré')"
-                                    class="flex-1 py-1.5 rounded-full text-[10px] font-bold transition ${currentStatus === 'Livré' ? 'bg-ferme-badgeBg text-ferme-badgeText border border-ferme-green/60' : 'bg-ferme-bg text-stone-400 border border-ferme-border'}">
+                            <button type="button" onclick="requestOrderDeliveryStatusChange(${idx}, 'Livré')"
+                                    class="py-1.5 rounded-full text-[10px] font-bold transition ${currentStatus === 'Livré' ? 'bg-ferme-badgeBg text-ferme-badgeText border border-ferme-green/60' : 'bg-ferme-bg text-stone-400 border border-ferme-border'}">
                                 ✓ Livré
+                            </button>
+                            <button type="button" onclick="requestOrderDeliveryStatusChange(${idx}, 'Annulée')"
+                                    class="py-1.5 rounded-full text-[10px] font-bold transition ${currentStatus === 'Annulée' ? 'bg-rose-500/25 text-rose-300 border border-rose-500/60' : 'bg-ferme-bg text-stone-400 border border-ferme-border'}">
+                                ✕ Annulée
                             </button>
                         </div>
                         <div class="space-y-1.5 pt-1 border-t border-ferme-border/70">
