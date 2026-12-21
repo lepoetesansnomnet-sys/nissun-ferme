@@ -1269,6 +1269,7 @@
         let remoteVisitorStats = null;
 
         function initSupabaseClient() {
+            if (supabaseClient) return;
             try {
                 if (window.supabase && typeof window.supabase.createClient === 'function' && SUPABASE_URL && SUPABASE_ANON_KEY) {
                     supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
