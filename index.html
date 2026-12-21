@@ -1064,8 +1064,48 @@
             </div>
         </div>
 
+        <!-- Modale Confirmation Changement de Statut (Admin) -->
+        <div id="status-confirm-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="w-full max-w-xs p-5 rounded-3xl bg-ferme-card border border-ferme-border space-y-4 text-center">
+                <div class="w-11 h-11 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center mx-auto">
+                    <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-sm font-bold text-white">Confirmer le changement</h3>
+                    <p id="status-confirm-msg" class="text-xs text-stone-300 leading-relaxed"></p>
+                </div>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="closeStatusConfirmModal()"
+                            class="flex-1 py-2.5 rounded-full bg-ferme-bg border border-ferme-border text-xs font-bold text-stone-300 hover:text-white transition">
+                        Non, garder
+                    </button>
+                    <button type="button" id="status-confirm-btn" onclick="executeOrderDeliveryStatusChange()"
+                            class="flex-1 py-2.5 rounded-full bg-ferme-green hover:bg-ferme-greenHover text-xs font-bold text-white transition">
+                        Oui, confirmer
+                    </button>
+                </div>
+            </div>
+        </div>
+
         <!-- Notification Toast -->
         <div id="toast-box" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-ferme-green text-white text-xs font-semibold shadow-xl"></div>
+    </div>
+                <div class="space-y-1">
+                    <h3 class="text-sm font-bold text-white">Confirmer le changement</h3>
+                    <p id="status-confirm-text" class="text-xs text-stone-300 leading-relaxed"></p>
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeStatusConfirmModal()"
+                            class="flex-1 py-2.5 rounded-full bg-ferme-bg border border-ferme-border text-xs font-semibold text-stone-200 hover:text-white transition">
+                        Annuler
+                    </button>
+                    <button type="button" id="status-confirm-btn" onclick="confirmOrderStatusChange()"
+                            class="flex-1 py-2.5 rounded-full bg-ferme-green hover:bg-ferme-greenHover text-xs font-bold text-white transition">
+                        Confirmer
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -1075,6 +1115,7 @@
         const STORAGE_KEY_ANALYTICS = 'nissun_ferme_analytics_v3';
         const STORAGE_KEY_SETTINGS = 'nissun_ferme_settings_v4';
         const STORAGE_KEY_LOCKOUT = 'nissun_ferme_lockout_v1';
+        const STORAGE_KEY_LAST_SEEN_ORDER = 'nissun_ferme_last_seen_order_v1';
 
         const SUPABASE_URL = 'https://uqhhuoghuihfclujrgtl.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_2fXz4o5gXSq6aduUexZ4cg_4JdolsdP';
@@ -1173,6 +1214,7 @@
         let brandTapTimer = null;
         let unreadAdminOrdersCount = 0;
         let pendingPrepaidOrder = null;
+        let pendingStatusChange = null;
         let ABIDJAN_SEARCH_INDEX = [];
 
         function safeCreateIcons() {
@@ -1546,8 +1588,17 @@
                         fee: Number(row.fee || 0),
                         total: Number(row.total || 0)
                     }));
+                    // Détecter les nouvelles commandes passées depuis un autre appareil
+                    const lastSeenId = localStorage.getItem(STORAGE_KEY_LAST_SEEN_ORDER) || '';
+                    if (orderHistory.length > 0 && lastSeenId !== orderHistory[0].id) {
+                        const unseenIdx = orderHistory.findIndex(o => o.id === lastSeenId);
+                        unreadAdminOrdersCount = unseenIdx === -1 ? orderHistory.length : unseenIdx;
+                    }
                     saveOrdersState();
-                    if (isAdminUnlocked) renderAdminOrdersList();
+                    if (isAdminUnlocked) {
+                        renderAdminOrdersList();
+                        updateAdminNotificationBanner();
+                    }
                 }
             } catch (err) {
                 console.warn('Lecture commandes Supabase échouée :', err);
@@ -2540,6 +2591,9 @@
 
         function acknowledgeAdminOrderNotifications() {
             unreadAdminOrdersCount = 0;
+            if (orderHistory.length > 0) {
+                try { localStorage.setItem(STORAGE_KEY_LAST_SEEN_ORDER, orderHistory[0].id); } catch (e) {}
+            }
             updateAdminNotificationBanner();
             showToast("Notifications marquées comme lues");
         }
@@ -2574,7 +2628,7 @@
         }
 
         function decrementStockForOrderItems(items) {
-            let changed = false;
+            const changedProducts = [];
             (items || []).forEach(item => {
                 const prod = products.find(p => p.id === item.productId);
                 if (!prod) return;
@@ -2586,11 +2640,12 @@
                     if (nextStock === 0 && prod.status === 'En stock') {
                         prod.status = "En cours d'élevage";
                     }
-                    changed = true;
+                    changedProducts.push(prod);
                 }
             });
-            if (changed) {
+            if (changedProducts.length > 0) {
                 saveProductsState();
+                changedProducts.forEach(p => upsertProductToSupabase(p));
                 renderHomeGrowthAndFeatured();
                 renderShop();
             }
@@ -3064,7 +3119,44 @@
             if (clean === 'En cours') {
                 return { label: 'En cours', badgeClass: 'bg-sky-500/20 text-sky-300 border border-sky-400/50' };
             }
+            if (clean === 'Annulée') {
+                return { label: '✕ Annulée', badgeClass: 'bg-rose-500/20 text-rose-300 border border-rose-500/50' };
+            }
             return { label: 'En attente', badgeClass: 'bg-amber-500/20 text-amber-300 border border-amber-400/50' };
+        }
+
+        function requestOrderDeliveryStatusChange(idx, newStatus) {
+            if (!isAdminUnlocked) return;
+            const order = orderHistory[idx];
+            if (!order) return;
+            const currentStatus = order.deliveryStatus || 'En attente';
+            if (currentStatus === newStatus) return;
+
+            pendingStatusChange = { idx, newStatus };
+            const msgEl = document.getElementById('status-confirm-msg');
+            const confirmBtn = document.getElementById('status-confirm-btn');
+            if (msgEl) {
+                msgEl.innerHTML = `Voulez-vous passer la commande <strong class="text-white">${escapeHTML(order.id)}</strong> (${escapeHTML(order.client)}) au statut <strong class="${newStatus === 'Annulée' ? 'text-rose-400' : 'text-ferme-badgeText'}">${escapeHTML(newStatus)}</strong> ?`;
+            }
+            if (confirmBtn) {
+                confirmBtn.className = newStatus === 'Annulée'
+                    ? 'flex-1 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white transition'
+                    : 'flex-1 py-2.5 rounded-full bg-ferme-green hover:bg-ferme-greenHover text-xs font-bold text-white transition';
+            }
+            document.getElementById('status-confirm-modal')?.classList.remove('hidden');
+            safeCreateIcons();
+        }
+
+        function closeStatusConfirmModal() {
+            pendingStatusChange = null;
+            document.getElementById('status-confirm-modal')?.classList.add('hidden');
+        }
+
+        function executeOrderDeliveryStatusChange() {
+            if (!pendingStatusChange) return;
+            const { idx, newStatus } = pendingStatusChange;
+            closeStatusConfirmModal();
+            updateOrderDeliveryStatus(idx, newStatus);
         }
 
         function updateOrderDeliveryStatus(idx, newStatus) {
@@ -3088,21 +3180,22 @@
                     <div class="p-2.5 rounded-2xl bg-ferme-card border border-ferme-border flex flex-col justify-between gap-2">
                         <div>
                             <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}"
-                                 onerror="this.src='https://placehold.co/300x200/1F2620/5CD68D?text=Produit'"
-                                 class="w-full h-24 rounded-xl object-cover border border-ferme-border mb-2">
-                            <span class="inline-block px-2 py-0.5 rounded-full bg-ferme-badgeBg text-ferme-badgeText text-[9px] font-semibold">${escapeHTML(statusBadge)}</span>
-                            <h4 class="text-xs font-semibold text-white line-clamp-2 mt-1">${escapeHTML(p.name)}</h4>
-                            <p class="text-xs font-bold text-ferme-badgeText mt-0.5">${formatPrice(p.price)}</p>
-                            <p class="text-[10px] text-stone-400 mt-1">Ajouté : ${escapeHTML(p.addedAt || 'Catalogue initial')}</p>
-                        </div>
-                        <div class="flex gap-1.5 pt-1.5 border-t border-ferme-border">
-                            <button type="button" onclick="editAdminProduct(${p.id})"
-                                    class="flex-1 py-1.5 rounded-full bg-ferme-bg border border-ferme-border text-[10px] font-semibold text-white hover:border-ferme-green">
-                                Modifier
+                        <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-ferme-border/70">
+                            <button type="button" onclick="requestOrderDeliveryStatusChange(${idx}, 'En attente')"
+                                    class="py-1.5 rounded-full text-[10px] font-bold transition ${currentStatus === 'En attente' ? 'bg-amber-500/25 text-amber-300 border border-amber-400/60' : 'bg-ferme-bg text-stone-400 border border-ferme-border'}">
+                                En attente
                             </button>
-                            <button type="button" onclick="deleteAdminProduct(${p.id})"
-                                    class="px-2.5 py-1.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-[10px] font-semibold text-rose-300">
-                                Suppr.
+                            <button type="button" onclick="requestOrderDeliveryStatusChange(${idx}, 'En cours')"
+                                    class="py-1.5 rounded-full text-[10px] font-bold transition ${currentStatus === 'En cours' ? 'bg-sky-500/25 text-sky-300 border border-sky-400/60' : 'bg-ferme-bg text-stone-400 border border-ferme-border'}">
+                                En cours
+                            </button>
+                            <button type="button" onclick="requestOrderDeliveryStatusChange(${idx}, 'Livré')"
+                                    class="py-1.5 rounded-full text-[10px] font-bold transition ${currentStatus === 'Livré' ? 'bg-ferme-badgeBg text-ferme-badgeText border border-ferme-green/60' : 'bg-ferme-bg text-stone-400 border border-ferme-border'}">
+                                ✓ Livré
+                            </button>
+                            <button type="button" onclick="requestOrderDeliveryStatusChange(${idx}, 'Annulée')"
+                                    class="py-1.5 rounded-full text-[10px] font-bold transition ${currentStatus === 'Annulée' ? 'bg-rose-500/25 text-rose-300 border border-rose-500/60' : 'bg-ferme-bg text-stone-400 border border-ferme-border'}">
+                                ✕ Annulée
                             </button>
                         </div>
                     </div>
